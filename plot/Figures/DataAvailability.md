@@ -2,7 +2,7 @@
 
 ## Datasets
 
-### Parasitism (parasitism1)
+### Parasitism
 
 - **Organisms**: *Arabidopsis thaliana* (At) × *Phelipanche aegyptiaca* (Pa)
 - **Source**: 共同研究者（NAIST）より提供

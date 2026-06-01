@@ -5,7 +5,7 @@
 ### Fig4A — Task overview (TO BE CREATED)
 - **File**: Fig4A_task_overview.pdf/png
 - **Candidate panel**: Fig.4a
-- **Dataset**: grafting + parasitism1 (schematic)
+- **Dataset**: grafting + parasitism (schematic)
 - **Guide Z**: experimental condition labels (time-point, treatment)
 - **Evaluation label**: DEG sets per condition
 - **Method comparison**: N/A (diagram)
@@ -27,7 +27,7 @@
 ### Fig4C — Quantitative performance (factor specificity + concordance)
 - **File**: Fig4C_quantitative_performance.pdf/png
 - **Candidate panel**: Fig.4c
-- **Dataset**: grafting + parasitism1
+- **Dataset**: grafting + parasitism
 - **Guide Z**: condition labels
 - **Evaluation label**: DEG-derived factor assignment per dimension
 - **Method comparison**: guided-PLS vs RBH-PLS vs guided-PCA vs PCA
@@ -38,7 +38,7 @@
 ### Fig4C alt — Dimension-factor correspondence heatmap
 - **File**: Fig4C_dimension_factor_heatmap.pdf/png
 - **Candidate panel**: Fig.4c (alternative or additional panel)
-- **Dataset**: parasitism1 + grafting
+- **Dataset**: parasitism + grafting
 - **Guide Z**: condition labels
 - **Evaluation label**: -log10(p) enrichment score per dimension × condition
 - **Method comparison**: guided-PLS only
@@ -61,23 +61,23 @@
 
 ### Factor specificity per dataset
 - **File**: factor_specificity_{dataset}.png
-- **Dataset**: grafting, parasitism1 (separate)
+- **Dataset**: grafting, parasitism (separate)
 - **What it shows**: Per-species (At/Pj) factor specificity bar charts for all 4 methods.
 
 ### Factor concordance per dataset
 - **File**: factor_concordance_{dataset}.png
-- **Dataset**: grafting, parasitism1 (separate)
+- **Dataset**: grafting, parasitism (separate)
 - **What it shows**: Cross-species dimension concordance rate for all 4 methods.
 
 ### DEG × Loading heatmaps
 - **File**: heatmap_{dataset}_{method}.png
-- **Dataset**: grafting, parasitism1
+- **Dataset**: grafting, parasitism
 - **Method**: guided_pls, rbh_pls, guided_pca, pca
 - **What it shows**: Jaccard overlap between DEG sets and loading-based gene sets per dimension. Reveals which dimensions capture which biological signals.
 
-### Score scatter plots (parasitism1)
-- **File**: scatter_parasitism1_{method}_1_2.png
-- **Dataset**: parasitism1
+### Score scatter plots (parasitism)
+- **File**: scatter_parasitism_{method}_1_2.png
+- **Dataset**: parasitism
 - **Method**: guided_pls, rbh_pls, guided_pca, pca
 - **What it shows**: Latent score scatter (Dim1 vs Dim2) for the second dataset.
 

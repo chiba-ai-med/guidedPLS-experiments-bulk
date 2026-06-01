@@ -38,8 +38,12 @@ common_theme <- theme_minimal() +
 # Factor specificity — average over species
 spec_avg <- aggregate(mean_specificity ~ method + sample, data = spec_df, FUN = mean)
 
+# Display name for filenames (parasitism1 -> parasitism)
+sample_label <- c(parasitism1 = "parasitism", grafting = "grafting")
+
 # Save individual plots
 for (sample in samples) {
+    slabel <- sample_label[sample]
     # Factor specificity
     d_spec <- spec_avg[spec_avg$sample == sample, ]
     g <- ggplot(d_spec, aes(x = method, y = mean_specificity, fill = method)) +
@@ -50,9 +54,9 @@ for (sample in samples) {
         xlab("") +
         geom_hline(yintercept = 0.5, linetype = "dashed", color = "grey50", linewidth = 0.4)
 
-    ggsave(file = paste0(outdir, "/Fig4D_factor_specificity_", sample, ".png"),
+    ggsave(file = paste0(outdir, "/Fig4D_factor_specificity_", slabel, ".png"),
         plot = g, width = 5.5, height = 4, dpi = 300)
-    ggsave(file = paste0(outdir, "/Fig4D_factor_specificity_", sample, ".pdf"),
+    ggsave(file = paste0(outdir, "/Fig4D_factor_specificity_", slabel, ".pdf"),
         plot = g, width = 5.5, height = 4)
 
     # Cross-species concordance
@@ -71,9 +75,9 @@ for (sample in samples) {
         xlab("") +
         ylim(0, 1.1)
 
-    ggsave(file = paste0(outdir, "/Fig4D_concordance_", sample, ".png"),
+    ggsave(file = paste0(outdir, "/Fig4D_concordance_", slabel, ".png"),
         plot = g, width = 5.5, height = 4, dpi = 300)
-    ggsave(file = paste0(outdir, "/Fig4D_concordance_", sample, ".pdf"),
+    ggsave(file = paste0(outdir, "/Fig4D_concordance_", slabel, ".pdf"),
         plot = g, width = 5.5, height = 4)
 }
 

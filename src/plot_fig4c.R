@@ -6,7 +6,10 @@ dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
 samples <- c("parasitism1", "grafting")
 
+sample_label <- c(parasitism1 = "parasitism", grafting = "grafting")
+
 for (sample in samples) {
+    slabel <- sample_label[sample]
     df <- read.csv(paste0("output/", sample, "/evaluation/factor_specificity.csv"))
     sub <- df[df$method == "guided_pls", ]
 
@@ -35,7 +38,7 @@ for (sample in samples) {
                   legend.position = "none") +
             xlab("") + ylab("")
 
-        fname <- paste0("Fig4C_heatmap_", sample, "_", sp)
+        fname <- paste0("Fig4C_heatmap_", slabel, "_", sp)
         ggsave(file = paste0(outdir, "/", fname, ".png"),
             plot = g, width = fig_width, height = fig_height, dpi = 300)
         ggsave(file = paste0(outdir, "/", fname, ".pdf"),

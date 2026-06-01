@@ -1,6 +1,6 @@
 source("src/Functions.R")
 
-# Fig4A: parasitism1 (guided_pls, rbh_pls) + legend
+# Fig4A: parasitism (guided_pls, rbh_pls) + legend
 # Fig4B: grafting (guided_pls, rbh_pls) + legend
 
 panels <- list(
