@@ -26,6 +26,7 @@ include: 'workflow/preprocess.smk'
 include: 'workflow/analysis.smk'
 include: 'workflow/evaluation.smk'
 include: 'workflow/plot.smk'
+include: 'workflow/revision.smk'
 
 #
 # Target rule

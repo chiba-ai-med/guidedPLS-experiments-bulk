@@ -1,0 +1,11 @@
+"sample","condition","n_samples_in_At","n_samples_in_Pj","n_deg_At","n_deg_Pj"
+"grafting","0d",4,4,2707,2532
+"grafting","1d",4,4,622,428
+"grafting","2d",4,4,1,25
+"grafting","3d",4,4,0,0
+"grafting","4d",4,4,4,1
+"grafting","5d",4,4,1,1
+"grafting","6d",4,4,1,0
+"grafting","7d",4,4,57,35
+"grafting","14d",4,4,334,193
+"grafting","graft",32,32,2707,2532

@@ -1,0 +1,23 @@
+"sample","check","value","ok"
+"grafting","guided_pls_vs_original_min_abs_cor","1",TRUE
+"grafting","guided_pca_vs_original_min_abs_cor_dim1to4","1",TRUE
+"grafting","guided_pca_original_n_dims_At","11",TRUE
+"grafting","rank_Yc_At","8",TRUE
+"grafting","pca_vs_original_min_abs_cor","1",TRUE
+"grafting","cca_tau1_equals_guided_pls_min_abs_cor","1",TRUE
+"grafting","cca_lowrank_vs_dense_min_abs_cor","1",TRUE
+"grafting","lw_tau_At","0.2134017",TRUE
+"grafting","lw_tau_Pj","0.2574979",TRUE
+"grafting","FS_reproduced_guided_pls_maxabsdiff","2.22e-16",TRUE
+"grafting","CFC_reproduced_guided_pls_absdiff","0",TRUE
+"grafting","FS_guided_pca_all_dims_absdiff_INFO_null_dims_arbitrary","1.11e-16",TRUE
+"grafting","enrichment_guided_pca_dims_le_rank_maxabsdiff","3.91e-14",TRUE
+"grafting","CFC_reproduced_guided_pca_absdiff","4.44e-16",TRUE
+"grafting","FS_reproduced_pca_maxabsdiff","4.44e-16",TRUE
+"grafting","CFC_reproduced_pca_absdiff","0",TRUE
+"grafting","FS_reproduced_rbh_pls_maxabsdiff","0",TRUE
+"grafting","CFC_reproduced_rbh_pls_absdiff","0",TRUE
+"grafting","DEG_reproduced_at_0d_n","2707",TRUE
+"grafting","DEG_reproduced_at_graft_n","2707",TRUE
+"grafting","evaluation_condition_groups_At","0d|graft, 1d, 2d, 3d, 4d, 5d, 6d, 7d, 14d",TRUE
+"grafting","deg_0d_graft_identical","TRUE",TRUE

@@ -67,6 +67,16 @@ snakemake -j 32 --cluster qsub --latency-wait 600 --use-singularity
 snakemake -j 32 --cluster sbatch --latency-wait 600 --use-singularity
 ```
 
+### Revision analyses (BIOINF-2026-2613)
+
+Additional baselines (metadata-aggregated PCA, metadata-guided regularised CCA), leave-one-replicate-out sensitivity analysis and metadata granularity/imbalance analyses. Outputs go only to `output/*/revision/`, `output/revision/` and `plot/revision/`; existing outputs are protected with `ancient()`.
+
+```bash
+snakemake revision --use-singularity -j 8 --rerun-triggers mtime
+```
+
+Definitions and results: `plot/Figures/revision_bulk.md`.
+
 ## License
 
 Copyright (c) 2026 Koki Tsuyuzaki and Artificial Intelligence Medicine, released under the [MIT License](https://opensource.org/licenses/MIT).

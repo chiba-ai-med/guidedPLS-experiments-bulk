@@ -1,0 +1,23 @@
+"sample","check","value","ok"
+"parasitism1","guided_pls_vs_original_min_abs_cor","1",TRUE
+"parasitism1","guided_pca_vs_original_min_abs_cor_dim1to4","1",TRUE
+"parasitism1","guided_pca_original_n_dims_At","7",TRUE
+"parasitism1","rank_Yc_At","4",TRUE
+"parasitism1","pca_vs_original_min_abs_cor","1",TRUE
+"parasitism1","cca_tau1_equals_guided_pls_min_abs_cor","1",TRUE
+"parasitism1","cca_lowrank_vs_dense_min_abs_cor","1",TRUE
+"parasitism1","lw_tau_At","0.3438254",TRUE
+"parasitism1","lw_tau_Pj","0.4426054",TRUE
+"parasitism1","FS_reproduced_guided_pls_maxabsdiff","3.33e-16",TRUE
+"parasitism1","CFC_reproduced_guided_pls_absdiff","0",TRUE
+"parasitism1","FS_guided_pca_all_dims_absdiff_INFO_null_dims_arbitrary","2.22e-16",TRUE
+"parasitism1","enrichment_guided_pca_dims_le_rank_maxabsdiff","4.26e-14",TRUE
+"parasitism1","CFC_reproduced_guided_pca_absdiff","1.39e-16",TRUE
+"parasitism1","FS_reproduced_pca_maxabsdiff","4.44e-16",TRUE
+"parasitism1","CFC_reproduced_pca_absdiff","0",TRUE
+"parasitism1","FS_reproduced_rbh_pls_maxabsdiff","4.44e-16",TRUE
+"parasitism1","CFC_reproduced_rbh_pls_absdiff","0",TRUE
+"parasitism1","DEG_reproduced_at_1d_n","587",TRUE
+"parasitism1","DEG_reproduced_at_parasm_n","1418",TRUE
+"parasitism1","evaluation_condition_groups_At","1d, 3d, 7d, wol, parasm",TRUE
+"parasitism1","deg_0d_graft_identical","NA",TRUE
