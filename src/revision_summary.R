@@ -9,20 +9,19 @@ pdir <- "plot/revision"; dir.create(pdir, recursive=TRUE, showWarnings=FALSE)
 
 mlab <- c(
     guided_pls="guided-PLS",
-    agg_pca="metadata-aggregated PCA",
-    guided_cca_lw="metadata-guided CCA (LW tau)",
+    aggpca="metadata-aggregated PCA",
+    aggpca_ls="metadata-aggregated PCA (LS)",
     rbh_pls="RBH-PLS",
     guided_pca_k4="guided-PCA (k=4)",
     pca="PCA",
     guided_pca_all="guided-PCA (all dims, original)",
     guided_pls_classnorm="[sens.] guided-PLS, class-size-normalised Y",
-    guided_cca_lw_structure="[sens.] metadata-guided CCA, structure coef.",
-    "guided_cca_tau0.01"="[sens.] metadata-guided CCA tau=0.01",
-    "guided_cca_tau0.1"="[sens.] metadata-guided CCA tau=0.1",
-    "guided_cca_tau0.5"="[sens.] metadata-guided CCA tau=0.5",
-    "guided_cca_tau0.9"="[sens.] metadata-guided CCA tau=0.9",
+    aggpca_genestd="[sens.] metadata-aggregated PCA + gene-wise standardisation",
+    agg_pca_yx="[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)",
     label_contrast_ref="[ref.] label-only contrast (k = #conditions)")
-main_methods <- c("guided_pls", "agg_pca", "guided_cca_lw", "rbh_pls", "guided_pca_k4", "pca")
+# metadata-guided CCA is not part of the comparison (v2); v1 results are in
+# output/revision/archive_v1_with_guided_cca
+main_methods <- c("guided_pls", "aggpca", "aggpca_ls", "rbh_pls", "guided_pca_k4", "pca")
 metrics <- c("FS", "CFC_index", "CFC_set")
 save_plot <- function(g, name, w, h){
     ggsave(file.path(pdir, paste0(name, ".png")), g, width=w, height=h, dpi=300)
@@ -134,27 +133,13 @@ g <- ggplot(dd, aes(x=comparator, y=diff)) +
     labs(caption="Grey: one leave-one-replicate-out refit each (paired, same held-out library). Red diamond: full data.")
 save_plot(g, "RevFigS_bulk_paired_difference_loro", 11, 8)
 
-# (c) CCA regularisation path (tau = 1 is guided-PLS)
-tp <- full[grepl("guided_cca_tau|guided_pls$|guided_cca_lw$", full$method), ]
-tp$tau <- ifelse(tp$method == "guided_pls", 1,
-    ifelse(tp$method == "guided_cca_lw", NA, suppressWarnings(as.numeric(sub("guided_cca_tau", "", tp$method)))))
-tp <- tp[!is.na(tp$tau), ]
-tl <- reshape(tp[, c("sample", "condition_set", "tau", metrics)], direction="long",
-    varying=metrics, v.names="value", timevar="metric", times=metrics)
-tl$panel <- cond_label(tl$sample, tl$condition_set)
-g <- ggplot(tl, aes(x=tau, y=value, colour=metric)) + geom_line() + geom_point() +
-    scale_x_log10() + facet_wrap(~ panel) + th + theme(axis.text.x=element_text(angle=0)) +
-    xlab("tau (log scale; 1 = guided-PLS, ->0 = unregularised CCA)") + ylab("") +
-    labs(caption="Metadata-guided regularised CCA, full data. Ledoit-Wolf tau: see output/{sample}/revision/compare/method_conditions.csv")
-save_plot(g, "RevFigS_bulk_cca_tau_path", 9, 4)
-
 # (d) granularity
 gr <- rd("metadata/granularity_metrics.csv")
 gr <- gr[gr$condition_set == ifelse(gr$sample == "grafting", "merged_duplicates", "original"), ]
 gr$scheme_label <- paste0(gr$scheme, "\n(I=", gr$I, ", rank C=", gr$rank_C, ")")
 gl <- reshape(gr[, c("sample", "scheme_label", "I", "method", metrics)], direction="long",
     varying=metrics, v.names="value", timevar="metric", times=metrics)
-gl$method <- factor(mlab[gl$method], levels=mlab[c("guided_pls", "agg_pca", "guided_cca_lw", "guided_pls_classnorm")])
+gl$method <- factor(mlab[gl$method], levels=mlab[c("guided_pls", "aggpca", "aggpca_ls", "guided_pls_classnorm")])
 for(s in samples){
     x <- gl[gl$sample == s, ]
     x$scheme_label <- factor(x$scheme_label, levels=unique(x$scheme_label[order(x$I)]))
@@ -182,7 +167,7 @@ im <- read.csv("output/grafting/revision/metadata/imbalance_simulation.csv")
 il <- rbind(data.frame(method=im$method, what="FS (imbalanced) - FS (full)", value=im$FS - im$FS_full),
             data.frame(method=im$method, what="capture of down-sampled categories:\nimbalanced - full",
                 value=im$capture_downsampled - im$capture_same_categories_full))
-il$method <- factor(mlab[il$method], levels=mlab[c("guided_pls", "guided_pls_classnorm", "agg_pca", "guided_cca_lw")])
+il$method <- factor(mlab[il$method], levels=mlab[c("guided_pls", "guided_pls_classnorm", "aggpca", "aggpca_ls")])
 g <- ggplot(il, aes(x=method, y=value)) + geom_hline(yintercept=0, linetype="dashed", colour="grey50") +
     geom_boxplot(outlier.shape=NA) + geom_jitter(width=0.15, height=0.01, alpha=0.5, size=1) +
     facet_wrap(~ what, scales="free_y") + th + xlab("") + ylab("") +
@@ -198,8 +183,8 @@ write.csv(imsum, "output/revision/summary_imbalance.csv", row.names=FALSE)
 # (g) dimension x condition enrichment heatmaps for the new baselines
 en <- rd("compare/enrichment.csv")
 for(s in samples){
-    x <- en[en$sample == s & en$method %in% c("guided_pls", "agg_pca", "guided_cca_lw"), ]
-    x$method <- factor(mlab[x$method], levels=mlab[c("guided_pls", "agg_pca", "guided_cca_lw")])
+    x <- en[en$sample == s & en$method %in% c("guided_pls", "aggpca", "aggpca_ls"), ]
+    x$method <- factor(mlab[x$method], levels=mlab[c("guided_pls", "aggpca", "aggpca_ls")])
     x$condition <- factor(x$condition, levels=unique(x$condition))
     g <- ggplot(x, aes(x=condition, y=factor(dim, levels=rev(sort(unique(dim)))), fill=neg_log10_p)) +
         geom_tile(colour="white") + geom_text(aes(label=round(neg_log10_p, 1)), size=2.6, colour="white") +

@@ -55,6 +55,8 @@ fit_guided_pls <- function(X1, X2, Y1, Y2, k, normalize=FALSE){
 
 ####################################
 # Metadata-guided regularised CCA (same cross term as guided-PLS)
+# v2: NOT part of the comparison (see plot/Figures/revision_bulk.md). Kept so
+# the archived v1 results can be reproduced: fit_all(..., with_cca=TRUE).
 #   max tr(W1^T YX1^T YX2 W2)
 #   s.t. W_s^T B_s W_s = I,  B_s = (1 - tau) S_s / mu_s + tau * I
 #   S_s = sample covariance of X_s (genes x genes), mu_s = tr(S_s) / p
@@ -110,10 +112,67 @@ fit_guided_cca <- function(X1, X2, Y1, Y2, k, tau1, tau2, structure=FALSE){
 }
 
 ####################################
-# Metadata-aggregated PCA: SVD of the concatenation [YX1, YX2] (I x (p1+p2))
-#   = PCA of the I metadata centroids described by both species' genes.
-#   Same input as guided-PLS; differs only in the decomposition
-#   (sum of within-block Gram matrices vs. cross-product).
+# Metadata-aggregated PCA — main definition (v2), ported unchanged from
+# guidedPLS-experiments-sim src/revision/methods.R::fit_aggpca
+# (docs/revision_methods_formulation.md section 3). Orientation here:
+# X genes x samples, so A_m = D_m^{-1} Y_m^T X_m^T.
+#   1. category means A_m (I x p_m)
+#   2. centre across categories by the unweighted mean of category means mu_m
+#   3. block scaling b_m = ||A_m^c||_F,  B_m = A_m^c / b_m
+#   4. SVD  [B_1 B_2] = V S L^T,  split L into L_1 (p1 x k), L_2 (p2 x k)
+#   5. projection of samples ((x - mu_m) / b_m):
+#        proj="unit": Z_m = X~_m L_m diag(1/||l_mj||)          (aggpca)
+#        proj="ls"  : Z_m = X~_m L_m (L_m^T L_m)^{-1}           (aggpca_ls)
+#      "ls" maps the category centroids of both species to the same
+#      coordinates V S.
+# The FS / CFC metrics need a gene-level weight per dimension. We use the
+# projection matrix P_m that defines the score (L_m for unit, and
+# L_m (L_m^T L_m)^{-1} for ls), with columns scaled to unit norm. Scaling does
+# not change the |weight| ranking, and 1/b_m is a scalar. For "ls" the columns
+# are mixed, so the ranking differs from "unit".
+####################################
+# genestd=TRUE ([sens.] aggpca_genestd, NOT part of the sim definition): after
+# step 2 each gene is also scaled to unit SD across categories (as guided-PLS
+# does). This isolates the effect of gene-wise standardisation. Only used with
+# proj="unit". As in guided-PLS (this repo and the package), the gene weights
+# are the singular vectors in the standardised space (L), not L / s_g. L / s_g
+# up-weights genes with near-zero between-category SD and was rejected:
+# grafting FS = 0.50.
+fit_aggpca <- function(X1, X2, Y1, Y2, k, proj="unit", genestd=FALSE){
+    prep <- function(Xc, Y){
+        X <- t(Xc)                                   # samples x genes
+        nk <- colSums(Y)
+        A <- crossprod(Y, X) / pmax(nk, 1)           # I x p category means
+        present <- nk > 0
+        mu <- colMeans(A[present, , drop=FALSE])
+        Ac <- sweep(A, 2, mu)
+        Ac[!present, ] <- 0
+        sg <- rep(1, ncol(Ac))
+        if(genestd){
+            sg <- sqrt(colSums(Ac[present, , drop=FALSE]^2) / (sum(present) - 1))
+            sg[sg == 0] <- 1
+            Ac <- sweep(Ac, 2, sg, "/")
+        }
+        b <- sqrt(sum(Ac^2))
+        list(B=Ac / b, mu=mu, b=b, sg=sg)
+    }
+    a1 <- prep(X1, Y1); a2 <- prep(X2, Y2)
+    p1 <- nrow(X1)
+    sv <- svd(cbind(a1$B, a2$B))                     # I x (p1+p2), I small
+    if(ncol(sv$v) < k) stop("aggpca: k exceeds the number of categories")
+    L1 <- sv$v[seq_len(p1), seq_len(k), drop=FALSE]
+    L2 <- sv$v[p1 + seq_len(nrow(X2)), seq_len(k), drop=FALSE]
+    P <- function(Lm) if(proj == "unit") .unit_cols(Lm) else Lm %*% solve(crossprod(Lm))
+    P1 <- P(L1); P2 <- P(L2)
+    list(W1=.unit_cols(P1), W2=.unit_cols(P2), P1=P1, P2=P2, L1=L1, L2=L2,
+         d=sv$d, mu1=a1$mu, mu2=a2$mu, b1=a1$b, b2=a2$b, V=sv$u)
+}
+
+####################################
+# [Sensitivity, v1 definition] aggregated PCA on the guided-PLS input:
+# SVD of [YX1, YX2] (I x (p1+p2)), where YX uses category sums with each
+# gene standardised across categories. This is the v1 `agg_pca`, renamed to
+# `agg_pca_yx` in v2.
 ####################################
 fit_agg_pca <- function(X1, X2, Y1, Y2, k){
     A1 <- .YX(X1, Y1); A2 <- .YX(X2, Y2)
@@ -254,7 +313,7 @@ metrics_from_E <- function(E_at, E_pj){
 # Fit every method on one data set and return per-species loadings
 ####################################
 fit_all <- function(d, k=4, tau_grid=c(0.01, 0.1, 0.5, 0.9), with_label_ref=TRUE,
-    idx_at=NULL, idx_pj=NULL){
+    idx_at=NULL, idx_pj=NULL, with_cca=FALSE){
     X1 <- d$scaled_X_At; X2 <- d$scaled_X_Pj
     Y1 <- d$Y_At_all; Y2 <- d$Y_Pj_all
     g1 <- rownames(X1); g2 <- rownames(X2)
@@ -264,15 +323,24 @@ fit_all <- function(d, k=4, tau_grid=c(0.01, 0.1, 0.5, 0.9), with_label_ref=TRUE
     L$guided_pls <- list(At=nm(gp$W1, g1), Pj=nm(gp$W2, g2))
     gpn <- fit_guided_pls(X1, X2, Y1, Y2, k, normalize=TRUE)
     L$guided_pls_classnorm <- list(At=nm(gpn$W1, g1), Pj=nm(gpn$W2, g2))
-    ap <- fit_agg_pca(X1, X2, Y1, Y2, k)
-    L$agg_pca <- list(At=nm(ap$W1, g1), Pj=nm(ap$W2, g2))
-    t1 <- lw_tau(X1); t2 <- lw_tau(X2)
-    cc <- fit_guided_cca(X1, X2, Y1, Y2, k, t1, t2, structure=TRUE)
-    L$guided_cca_lw <- list(At=nm(cc$W1, g1), Pj=nm(cc$W2, g2))
-    L$guided_cca_lw_structure <- list(At=nm(cc$S1, g1), Pj=nm(cc$S2, g2))
-    for(tau in tau_grid){
-        cg <- fit_guided_cca(X1, X2, Y1, Y2, k, tau, tau)
-        L[[sprintf("guided_cca_tau%g", tau)]] <- list(At=nm(cg$W1, g1), Pj=nm(cg$W2, g2))
+    for(pj in c("unit", "ls")){
+        ap <- fit_aggpca(X1, X2, Y1, Y2, k, pj)
+        L[[ifelse(pj == "unit", "aggpca", "aggpca_ls")]] <- list(At=nm(ap$W1, g1), Pj=nm(ap$W2, g2))
+    }
+    ag <- fit_aggpca(X1, X2, Y1, Y2, k, "unit", genestd=TRUE)
+    L$aggpca_genestd <- list(At=nm(ag$W1, g1), Pj=nm(ag$W2, g2))
+    ay <- fit_agg_pca(X1, X2, Y1, Y2, k)
+    L$agg_pca_yx <- list(At=nm(ay$W1, g1), Pj=nm(ay$W2, g2))
+    t1 <- t2 <- NA
+    if(with_cca){   # dropped from the comparison in v2 (kept for reproducibility)
+        t1 <- lw_tau(X1); t2 <- lw_tau(X2)
+        cc <- fit_guided_cca(X1, X2, Y1, Y2, k, t1, t2, structure=TRUE)
+        L$guided_cca_lw <- list(At=nm(cc$W1, g1), Pj=nm(cc$W2, g2))
+        L$guided_cca_lw_structure <- list(At=nm(cc$S1, g1), Pj=nm(cc$S2, g2))
+        for(tau in tau_grid){
+            cg <- fit_guided_cca(X1, X2, Y1, Y2, k, tau, tau)
+            L[[sprintf("guided_cca_tau%g", tau)]] <- list(At=nm(cg$W1, g1), Pj=nm(cg$W2, g2))
+        }
     }
     L$guided_pca_k4 <- list(At=nm(fit_guided_pca(X1, Y1, k), g1),
         Pj=nm(fit_guided_pca(X2, Y2, k), g2))

@@ -1,30 +1,24 @@
-                                         method condition_set        FS
-guided_pls                           guided_pls      original 0.8439933
-guided_pls_classnorm       guided_pls_classnorm      original 0.8873369
-agg_pca                                 agg_pca      original 0.8616063
-guided_cca_lw                     guided_cca_lw      original 0.8170298
-guided_cca_lw_structure guided_cca_lw_structure      original 0.7189979
-guided_cca_tau0.01           guided_cca_tau0.01      original 0.8242342
-guided_cca_tau0.1             guided_cca_tau0.1      original 0.8208984
-guided_cca_tau0.5             guided_cca_tau0.5      original 0.8195584
-guided_cca_tau0.9             guided_cca_tau0.9      original 0.8421111
-guided_pca_k4                     guided_pca_k4      original 0.6554747
-guided_pca_all                   guided_pca_all      original 0.6950606
-pca                                         pca      original 0.7332561
-rbh_pls                                 rbh_pls      original 0.5536097
-label_contrast_ref           label_contrast_ref      original 0.7380931
-                        CFC_index   CFC_set n_distinct_At n_distinct_Pj
-guided_pls              1.0000000 1.0000000             4             4
-guided_pls_classnorm    0.7500000 0.7500000             4             3
-agg_pca                 0.7500000 0.7500000             4             4
-guided_cca_lw           1.0000000 1.0000000             4             4
-guided_cca_lw_structure 0.7500000 0.7500000             3             4
-guided_cca_tau0.01      1.0000000 1.0000000             4             4
-guided_cca_tau0.1       1.0000000 1.0000000             4             4
-guided_cca_tau0.5       1.0000000 1.0000000             4             4
-guided_cca_tau0.9       1.0000000 1.0000000             4             4
-guided_pca_k4           0.2500000 0.7500000             4             4
-guided_pca_all          0.1428571 0.4285714             4             4
-pca                     0.0000000 0.5000000             3             4
-rbh_pls                 0.0000000 0.0000000             1             1
-label_contrast_ref      0.6000000 0.6000000             4             4
+                                   method condition_set        FS CFC_index
+guided_pls                     guided_pls      original 0.8439933 1.0000000
+guided_pls_classnorm guided_pls_classnorm      original 0.8873369 0.7500000
+aggpca                             aggpca      original 0.7022922 0.2500000
+aggpca_ls                       aggpca_ls      original 0.6809744 0.2500000
+aggpca_genestd             aggpca_genestd      original 0.8990355 0.7500000
+agg_pca_yx                     agg_pca_yx      original 0.8616063 0.7500000
+guided_pca_k4               guided_pca_k4      original 0.6554747 0.2500000
+guided_pca_all             guided_pca_all      original 0.6950606 0.1428571
+pca                                   pca      original 0.7332561 0.0000000
+rbh_pls                           rbh_pls      original 0.5536097 0.0000000
+label_contrast_ref     label_contrast_ref      original 0.7380931 0.6000000
+                       CFC_set n_distinct_At n_distinct_Pj
+guided_pls           1.0000000             4             4
+guided_pls_classnorm 0.7500000             4             3
+aggpca               0.5000000             3             4
+aggpca_ls            0.5000000             4             3
+aggpca_genestd       0.7500000             4             4
+agg_pca_yx           0.7500000             4             4
+guided_pca_k4        0.7500000             4             4
+guided_pca_all       0.4285714             4             4
+pca                  0.5000000             3             4
+rbh_pls              0.0000000             1             1
+label_contrast_ref   0.6000000             4             4

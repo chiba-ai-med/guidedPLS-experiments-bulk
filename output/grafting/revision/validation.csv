@@ -4,6 +4,11 @@
 "grafting","guided_pca_original_n_dims_At","11",TRUE
 "grafting","rank_Yc_At","8",TRUE
 "grafting","pca_vs_original_min_abs_cor","1",TRUE
+"grafting","aggpca_unit_vs_sim_implementation_rel_maxdiff","0",TRUE
+"grafting","aggpca_ls_vs_sim_implementation_rel_maxdiff","6.25e-16",TRUE
+"grafting","rank_aggregated_blocks_At_Pj_joint","8 8 8",TRUE
+"grafting","aggpca_ls_centroids_coincide_k8_rel_maxdiff","4.03e-16",TRUE
+"grafting","aggpca_ls_centroids_k4_rel_maxdiff_INFO","0.0587",TRUE
 "grafting","cca_tau1_equals_guided_pls_min_abs_cor","1",TRUE
 "grafting","cca_lowrank_vs_dense_min_abs_cor","1",TRUE
 "grafting","lw_tau_At","0.2134017",TRUE

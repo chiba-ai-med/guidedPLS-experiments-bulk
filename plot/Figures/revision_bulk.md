@@ -1,8 +1,8 @@
 # Revision (BIOINF-2026-2613) — bulk RNA-seq の追加解析
 
-作成日: 2026-12-08
+作成日: 2026-12-08 / v2 改訂: 2026-12-09（比較方針の変更。§9 を参照）
 実行方法: `snakemake revision --use-singularity -j 8 --rerun-triggers mtime`。
-実行時間は、elwood000上で8並列・コンテナ `koki/guidedpls-experiments:20230502` を使い約3分（CPU時間は約25分、各ジョブのメモリは0.3 GB未満）。
+実行時間は、elwood000上で8並列・コンテナ `koki/guidedpls-experiments:20230502` を使い約3分（CPU時間は約21分、各ジョブのメモリは0.3 GB未満）。
 
 このモジュールの出力先は `output/{sample}/revision/`、`output/revision/`、`plot/revision/` だけ。
 既存の出力（`output/{sample}/*.RData`、`evaluation/`、`plot/Figures/main` など）は `ancient()` で保護しているので、上書きも再実行もされない。
@@ -12,11 +12,12 @@
 
 | 査読コメント | 今回の対応 | 主な出力 |
 |---|---|---|
-| R1-1 導出の不足（PLS/CCAとの関係） | §2で目的関数を明示した。τを使った正則化CCAの連続族を実装した（τ=1でguided-PLSに一致することを数値で確認） | `RevFigS_bulk_cca_tau_path` |
+| R1-1 導出の不足（PLS/CCAとの関係） | §2で目的関数を明示した。CCA との関係は文章で説明する（guided-CCA は v2 で比較から外した。§9） | – |
 | R1-2 スコアの定義 | §2でサンプルレベルとカテゴリレベルのスコアを区別して式にした | – |
 | R1-5 / R2-5 FS・CFCの定義 | §3に式・入力・集約方法・解釈を記載した | `compare/enrichment.csv` |
 | R1-7 / R2-1 metadataの粒度・不均衡、Cの要素表現 | §2で要素表現、§5で寄与の分解・粒度・不均衡シミュレーションを行った | `metadata/*`, `RevFigS_bulk_{granularity,category_weight,imbalance}` |
-| R2-3 metadataのみのベースライン、metadata-guided CCA | metadata-aggregated PCA、metadata-guided CCA、label-only参照を追加した | `RevFig_bulk_comparison_loro` |
+| R2-3 metadataのみのベースライン | metadata-aggregated PCA と aggregated PCA (LS) を、guidedPLS-experiments-sim と同じ定式化で追加した。label-only 参照も加えた | `RevFig_bulk_comparison_loro` |
+| R2-3 metadata-guided CCA / Multi-block PLS | 追加実験はしない。Response で理由を説明する（§9） | `output/revision/archive_v1_with_guided_cca/`（v1 の結果） |
 | R3 エラーバー・p値がない | 生物学的反復を単位にしたLORO感度解析を行った。p値は付けない（§4） | `summary_loro*.csv` |
 | R1-minor2 seed | 乱数を使うのは不均衡シミュレーションだけ。seedは 20261208 + draw で、CSVに記録している | `imbalance_simulation.csv` |
 
@@ -46,16 +47,27 @@ A_s = scale_genes(Y_s^T X̃_s^T)（I × p_s）とする。各遺伝子を I 個�
 - **スコア**: サンプルレベルのスコアは Z_s = X̃_s^T W_s（n_s × k）で、図の散布図はこちら。カテゴリレベルのスコアは A_s W_s（I × k）。
 - **rank の上限**: rank C ≤ min(rank A_1, rank A_2) ≤ I − 1。重なりのある factor を併用すると、さらに Y_c の rank まで下がる。
   実測値: parasitism は I=7 で rank 4、grafting は I=11 で rank 8。§5 の各スキームでも rank C = I − 1（time×parasitism だけ 6 → 5）。
-- **metadata-guided CCA（正則化CCA、新規）**: 交差項は guided-PLS と同じ。制約を W_s^T B_s W_s = I、B_s = (1−τ)S_s/μ_s + τI に変える（S_s は遺伝子の標本共分散、μ_s = tr S_s/p）。
-  - τ=1 は guided-PLS に一致する（数値確認済み、|r|=1）。τ→0 が CCA。
-  - p ≫ I なので τ=0 の CCA は退化する（正準相関がすべて1になる）。そのため τ が必要。
-  - 主解析では τ を評価指標で調整せず、Ledoit–Wolf 推定量を使った: parasitism At 0.344 / Pj 0.443、grafting 0.213 / 0.257。τ ∈ {0.01, 0.1, 0.5, 0.9, 1} の感度解析も行った。
-  - 計算はサンプル空間で厳密に行う。300遺伝子の密行列の直接解と一致することを確認した（|r|>1−1e−6）。
-  - パッケージ版 `sumcor=TRUE` は λ=1e−6 なので τ≈0 に相当し、この設定では退化する。
-- **metadata-aggregated PCA（新規・ラベルのみのベースライン）**: [A_1, A_2]（I × (p_1+p_2)）の SVD。右特異ベクトルを種ごとに分割して使う。
-  入力は guided-PLS と同じで、違うのは分解の仕方だけ（クロス積 A_1^T A_2 か、ブロック内 Gram 行列の和か）。カテゴリ平均だけで何が得られるかを測る対照にあたる。
+- **metadata-aggregated PCA（主比較、sim と同じ定式化）**: `guidedPLS-experiments-sim` の `src/revision/methods.R::fit_aggpca`（commit 1ddad4d、docs/revision_methods_formulation.md §3）をそのまま移植した。sim の関数を `revision_validate.R` に逐語コピーし、スコアが一致することを確認している（unit: 差 0、LS: 相対差 < 1e−15）。
+  1. カテゴリ平均 M_s = D_s^{-1} Y_s^T X̃_s^T（I × p_s）。**和ではなく平均**で、**遺伝子ごとの標準化はしない**。
+  2. カテゴリ方向の中心化。カテゴリ平均の単純平均 μ_s を引く。
+  3. ブロックスケーリング b_s = ‖M_s^c‖_F。種間のスケールの差を除く。
+  4. [M_1^c/b_1, M_2^c/b_2] = V S L^T を SVD し、L を種ごとの L_1、L_2 に分ける。
+  5. サンプルの射影: `aggpca` は Z_s = ((x − μ_s)/b_s) L_s diag(1/‖l_sj‖)。`aggpca_ls` は Z_s = ((x − μ_s)/b_s) L_s (L_s^T L_s)^{-1}（最小二乗射影）。
+  - **FS/CFC に使う遺伝子重み**: スコアを定める射影行列 P_s（unit は L_s、LS は L_s(L_s^T L_s)^{-1}）の列を単位ノルムにしたもの。b_s はスカラーなので順位に影響しない。LS では列が混ざるので、unit とは順位が変わる。
+  - **LS の重心一致の条件**: sim では「両種のカテゴリ重心が同じ座標 VS に一致する」性質があった。これが厳密に成り立つのは、k = rank[B_1 B_2] = rank B_1 = rank B_2 のときだけ。
+    - grafting は rank が 8, 8, 8 で、k=8 なら一致する（相対差 8e−16）。主解析の k=4 では一致せず、相対差は 0.059。
+    - parasitism の Y は複数の factor を並べた multi-hot なので、ブロックごとの rank は 4 だが結合 rank は 6 になる。この場合はどの k でも厳密には一致しない（k=4 で相対差 0.21）。
+    - sim は one-hot で k = K−1 だったので、この違いが出なかった。
+- **[感度] aggpca_genestd**: sim の定式化の手順2の後に、各遺伝子をカテゴリ方向に SD 1 に揃える処理だけを足したもの。guided-PLS と同じく、遺伝子重みには標準化空間の特異ベクトル L を使う。
+  - L/s_g も試したが採用しなかった。カテゴリ間の SD がほぼ 0 の遺伝子の重みが極端に大きくなり、grafting の FS が 0.50 になったため。
+- **[感度] agg_pca_yx**: v1 で `agg_pca` と呼んでいたもの。guided-PLS の入力 A_s（和、遺伝子ごとの標準化あり）を連結した [A_1, A_2] の SVD。sim の定式化とは別物なので、v2 で名前を変えた。
 - **label-only contrast（参照）**: 各評価条件について、群内平均 − 群外平均をローディングとする。評価ラベルを直接読むので競合手法ではない。指標の性質を確かめるための参照として使う。
 - **guided-PLS（クラスサイズ正規化 Y）**: Y の列を n_c で割る。既存の定義は置き換えず、感度解析としてだけ使う。
+- **metadata-guided CCA**: v2 では比較対象から外した（§9）。コード（`fit_guided_cca`、`lw_tau`、`fit_all(..., with_cca=TRUE)`）と v1 の結果（`output/revision/archive_v1_with_guided_cca/`、commit 602e829）は保存している。
+  - v1 で確認したこと:
+    - τ=1 で guided-PLS に一致する。
+    - Ledoit–Wolf τ を使うと FS は guided-PLS と同等かやや低い（parasitism 0.817、grafting merged 0.799）。
+    - パッケージ版 `sumcor=TRUE`（λ=1e−6）は p ≫ n で退化する。
 
 ## 3. 評価指標の定義（R1-5, R2-5）
 
@@ -105,13 +117,15 @@ DEG 集合は、edgeR の GLM-LRT で「条件 j のサンプル vs それ以外
 
 | | parasitism FS | CFC_index | CFC_set | grafting FS (orig / merged) | CFC_index | CFC_set |
 |---|---|---|---|---|---|---|
-| guided-PLS | 0.844 [0.78, 0.88] | 1.00 [0.75, 1] | 1.00 | 0.787 / 0.911 [0.78, 0.94] | 1.00 [0.5, 1] | 1.00 |
-| metadata-aggregated PCA | 0.862 [0.84, 0.88] | 0.75 [0.75, 1] | 0.75 | 0.784 / 0.909 | 1.00 | 1.00 |
-| metadata-guided CCA (LW) | 0.817 [0.79, 0.87] | 1.00 [0.5, 1] | 1.00 | 0.761 / 0.799 | 0.75 | 0.75 |
+| guided-PLS | 0.844 [0.78, 0.88] | 1.00 [0.75, 1] | 1.00 [0.75, 1] | 0.787 / 0.911 [0.78, 0.94] | 1.00 [0.5, 1] | 1.00 [0.5, 1] |
+| metadata-aggregated PCA | 0.702 [0.62, 0.77] | 0.25 [0, 0.5] | 0.50 [0.25, 0.5] | 0.711 / 0.796 [0.75, 0.86] | 0.75 [0.75, 1] | 0.75 [0.75, 1] |
+| metadata-aggregated PCA (LS) | 0.681 [0.57, 0.72] | 0.25 [0, 0.75] | 0.50 [0.25, 0.75] | 0.700 / 0.775 [0.74, 0.86] | 1.00 [0.75, 1] | 0.75 [0.75, 1] |
 | RBH-PLS | 0.554 | 0.00 | 0.00 | 0.500 / 0.790 | 1.00* | 0.25 |
 | guided-PCA (k=4) | 0.655 | 0.25 | 0.75 | 0.677 / 0.769 | 0.75 | 0.75 |
 | PCA | 0.733 | 0.00 | 0.50 | 0.681 / 0.739 | 0.50 | 0.75 |
 | [感度] guided-PLS, 正規化 Y | 0.887 | 0.75 | 0.75 | 0.742 / 0.867 | 1.00 | 1.00 |
+| [感度] aggregated PCA + 遺伝子標準化 | 0.899 | 0.75 | 0.75 | 0.735 / 0.860 | 1.00 | 1.00 |
+| [感度] agg_pca_yx（v1 の agg_pca） | 0.862 | 0.75 | 0.75 | 0.784 / 0.909 | 1.00 | 1.00 |
 | [参照] label-only | 0.738 | 0.60 | 0.60 | 0.647 / 0.748 | 0.70 | 0.40 |
 
 \* 全次元が 0d に偏っている。
@@ -120,18 +134,26 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
 
 - 対 RBH-PLS・guided-PCA(k=4)・PCA: parasitism 100% / 100% / 100%、grafting 100% / 100% / 93%。
 - 対 metadata-aggregated PCA:
-  - FS: parasitism 5%（95% は下回る。差は −0.06 から 0）、grafting 65%（差は ±0.06 以内）。
-  - CFC_index（parasitism）: 上 19%、同 77%、下 4%。
-- 対 metadata-guided CCA:
-  - FS: parasitism 84%、grafting 62%（merged では 95%）。
-  - CFC はほぼ同じか、ばらつく。
+  - FS: parasitism 100%（差 +0.06 から +0.24）、grafting 88%（merged では 98%、差 −0.02 から +0.14）。
+  - CFC_index: parasitism 100%。grafting では上 18%、同 43%、下 40%。
+- 対 metadata-aggregated PCA (LS):
+  - FS: parasitism 100%（差 +0.12 から +0.27）、grafting merged 98%。
+  - CFC_index: parasitism 上 91%、同 9%。grafting では上 3%、同 58%、下 40%。
+- 対 [感度] 遺伝子標準化版: FS で guided-PLS が上回ったのは parasitism 16%（84% は下回る。差 −0.11 から +0.07）、grafting 73–75%。
 
 **解釈**:
 
-- guided-PLS が種内手法（PCA、guided-PCA）や RBH-PLS より高い FS と CFC を示す結果は、反復を除いても安定している。
-- 一方、同じカテゴリ集約入力を使う metadata-aggregated PCA とは区別できない。FS は parasitism でわずかに aggregated PCA が上で、CFC は guided-PLS が同じかわずかに上。
-- したがって、この bulk データでの優位性の大部分は「共有 metadata によるカテゴリ集約」に由来する。クロス積 SVD そのものの寄与は小さい。R2 の問いへの率直な答えはこれになる。
-- 正則化 CCA は τ によらずほぼ一定だった（`RevFigS_bulk_cca_tau_path`）。
+- guided-PLS が種内手法（PCA、guided-PCA）や RBH-PLS より高い FS と CFC を示す結果は、反復を除いても安定している（v1 と同じ）。
+- sim と同じ定式化の metadata-aggregated PCA に対しては、bulk では guided-PLS が FS で明確に上回った。parasitism では CFC でも上回った。grafting の CFC はほぼ同等。
+  - sim では aggregated PCA が同等以上だった。bulk では結論が逆になる。
+- この差の大部分は、分解の仕方（クロス積 SVD か連結 SVD か）ではなく、**遺伝子ごとの標準化**で説明できる。
+  - aggregated PCA に遺伝子標準化だけを加えると、FS は parasitism 0.70 → 0.90、grafting merged 0.80 → 0.86 になり、guided-PLS と同程度になる。
+  - guided-PLS の入力をそのまま連結した v1 版（agg_pca_yx）も guided-PLS とほぼ同じ。
+  - 標準化しないと、log TPM の分散が大きい遺伝子が上位を占める。sim のデータは特徴量のスケールがほぼ揃っていたため、この差が出なかったと考えられる。
+- したがって R2 への答えは次のとおり。
+  - bulk での性能の大部分は、共有 metadata によるカテゴリ集約と、遺伝子ごとの標準化に由来する。
+  - 同じ前処理の下では、クロス積 SVD 固有の上乗せは小さい（データセットによって符号が変わる）。
+- LS 射影は bulk の FS/CFC をほとんど改善しない。sim で効いた「重心の一致」は、k=4 < rank の bulk では成り立たない（§2）。
 
 ### 5.2 metadata の構造（R1-7, R2-1）
 
@@ -142,16 +164,24 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
   - grafting は全カテゴリ n=4 で均衡しているが、重みの比率は 0.045–0.153 とばらつく。これは生物学的な効果の大きさを反映している。
   - leave-one-category-out で部分空間が最も大きく変わったのは 14d（0.25）と 1d（0.19）。
 - **不均衡シミュレーション**（grafting、9時点のうち3時点を反復1つに減らす、20回）:
-  - 減らしたカテゴリが次元の最良条件として拾われる割合（capture）は、全データの 0.40 から次のように下がった: guided-PLS 0.225、aggregated PCA 0.208、CCA 0.233（全データ 0.317 から）。
-  - クラスサイズ正規化版は 0.433 で、ほぼ影響を受けなかった。
-  - FS の平均は guided-PLS で 0.911 → 0.846（範囲 0.63–0.95）、正規化版で 0.867 → 0.903。
-  - 結論: 和で集約する定義では、反復の少ないカテゴリは過小に表現される。正規化版はそれを緩和するが、全データの parasitism では CFC が 1.00 から 0.75 に下がる。どちらにも長所と短所がある。
+  - 減らしたカテゴリが次元の最良条件として拾われる割合（capture）、全データ → 不均衡:
+
+    | 手法 | capture | FS（平均） |
+    |---|---|---|
+    | guided-PLS | 0.40 → 0.225 | 0.911 → 0.846（範囲 0.63–0.95） |
+    | 正規化版 | 0.40 → 0.433 | 0.867 → 0.903 |
+    | aggregated PCA | 0.342 → 0.433 | 0.796 → 0.817 |
+    | aggregated PCA (LS) | 0.283 → 0.458 | 0.775 → 0.817 |
+
+  - 結論: 和で集約する guided-PLS では、反復の少ないカテゴリが過小に表現される。カテゴリ平均を使う手法（正規化版、aggregated PCA）は不均衡に頑健で、この点は sim と一致する。
+  - ただし正規化版は、全データの parasitism で CFC が 1.00 から 0.75 に下がる。どちらにも長所と短所がある。
 - **粒度**（`summary_granularity.csv`）:
   - 情報を持つ成分数は rank C = I−1 で決まる。
   - 単一の2値 factor（k=1）では、その factor が両種で DEG を持っていないと CFC=0 になる。例: wol は Pj の DEG が 30 しかなく、Pj 側は 7d に対応した。
   - parasitism で time だけ（I=3）だと CFC_index は 0.5。factor を組み合わせる（I=7）と 1.0 になる。
   - 細かい time×parasitism（I=6）では 0.5（正規化版は 0.75）。
   - grafting の time9 は FS 0.825 / CFC 1、coarse3（k=2）は 0.918 / 1、graft だけ（k=1）は 0.597 / 0。
+  - aggregated PCA (unit / LS) と比べると、I=2 の単一 factor（parasitism、wol、graft）では aggregated PCA の FS が高い（例: graft で 0.92 対 0.60、CFC 1 対 0）。I ≥ 3 では、すべてのスキームで guided-PLS の FS が高い（差 +0.08 から +0.18）。
   - カテゴリを増やせばよいわけではない。必要なのは、両種で信号のある factor を十分な rank で与えること。
 
 ## 6. 推論上の限界
@@ -159,7 +189,7 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
 - 各データセットは1実験・1バッチ。反復は 3–6 だけで、LORO は感度解析にすぎない。手法間の差に統計的有意性は主張できない。
 - 評価の参照（DEG）と guided 系手法は、同じラベルと同じサンプルを使う。LORO でも DEG を再推定しているので、この循環性は解消されない。
 - 次の3つは同じデータ・同じラベル情報を使う手法同士の比較で、外部の正解で検証したものではない。
-  - FS・CFC で guided-PLS ≈ aggregated PCA ≥ CCA
+  - FS・CFC で guided-PLS > aggregated PCA（遺伝子標準化を加えるとほぼ同等）
   - 種内手法・RBH-PLS に対する差
   - 種内手法・RBH-PLS にはラベル情報が無い（RBH-PLS、PCA）か、種間の対応が無い。この点で比較は非対称。
 - 共培養・接木のライブラリは両種で共有されている（ライブラリ単位で部分的に対応がある）。どの手法もこの対応を使っていないが、完全に unpaired なデータとは言えない。R2-2 と同じ論点。
@@ -182,14 +212,31 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
 
 いずれも、サンプルの対応が無い bulk データでは metadata 集約を経由するしかない。その場合、今回の metadata-aggregated PCA と同じ枠組みの変種になる。
 
+## 9. 比較方針の変更（v2、2026-12-09）と Response to Reviewers 用の要点
+
+guidedPLS-experiments-sim の追加実験の結果を受けて、全ベンチマーク共通で次のように決めた。
+
+- **metadata-guided CCA**: 追加実験の対象から外し、本文の比較にも含めない。
+  - sim では、高次元での数値計算上の問題（±固有値対の重複選択、p≈n での特異性）、正則化パラメータへの強い依存、高い計算コストが確認された。
+  - R2 はこの手法を候補として例示しただけで、必須の要求ではない。
+  - diagonal integration 用の guided-CCA は標準的な CCA そのものではなく、独自に定式化した派生手法である。
+  - Response には、実際に検討したが上の理由で採用しなかったと書く。bulk の v1 結果（Ledoit–Wolf τ で FS は guided-PLS と同等かやや低い）は補足として示せる。
+  - コードと v1 結果は保存している（§2）。
+- **Multi-block PLS**: 追加実験はしない。
+  - 標準的な Multi-block PLS は対応する観測サンプルを必要とするので、diagonal integration には直接は使えない。
+  - metadata カテゴリで集約した行列に PLS を当てる場合、定式化によっては guided-PLS と数学的に等価か、非常に近い手法になる（§2: guided-PLS はカテゴリを対応のとれた観測とみなした PLS-SVD）。
+- **metadata-aggregated PCA**: 主比較として残し、sim と同じ定式化（unit / LS）で実装した（§2, §5）。
+- その他（粒度・不均衡の感度解析、LORO による不確実性評価）は変更していない。
+
 ## ファイル
 
 - `src/revision_functions.R`: 手法・指標の共通関数
-- `src/revision_validate.R`: 元の出力の再現確認（`output/{sample}/revision/validation.csv`、全項目 OK）
+- `src/revision_validate.R`: 元の出力の再現確認と、sim 版 aggregated PCA との一致確認（`output/{sample}/revision/validation.csv`、全項目 OK）
 - `src/revision_compare.R`: 全データでの比較
 - `src/revision_loro.R`: LORO（8チャンク）
 - `src/revision_metadata.R`: 寄与・粒度・不均衡
 - `src/revision_summary.R`: 集計表と図
 - `workflow/revision.smk`: ルール定義。`Snakefile` から include している
 - 集計表: `output/revision/summary_{full_data,loro,loro_paired_difference,granularity,category_contribution,imbalance}.csv`
-- 図: `plot/revision/RevFig_bulk_comparison_loro`（主図の候補）、`RevFigS_bulk_*`（補足図）
+- 図: `plot/revision/RevFig_bulk_comparison_loro`（主図の候補）、`RevFigS_bulk_*`（補足図）。v1 の CCA τ パスの図は archive に移した
+- v1 アーカイブ（guided-CCA を含む）: `output/revision/archive_v1_with_guided_cca/`

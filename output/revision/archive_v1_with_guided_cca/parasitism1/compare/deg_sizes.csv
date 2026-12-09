@@ -1,0 +1,6 @@
+"sample","condition","n_samples_in_At","n_samples_in_Pj","n_deg_At","n_deg_Pj"
+"parasitism1","1d",14,12,587,1225
+"parasitism1","3d",15,13,5,36
+"parasitism1","7d",16,13,543,1348
+"parasitism1","wol",25,15,1242,30
+"parasitism1","parasm",26,26,1418,819

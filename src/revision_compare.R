@@ -1,5 +1,6 @@
-# Full-data comparison: guided-PLS vs metadata-aggregated PCA vs
-# metadata-guided CCA (+ original baselines and sensitivity variants).
+# Full-data comparison: guided-PLS vs metadata-aggregated PCA (unit / LS
+# projection; same formulation as guidedPLS-experiments-sim) + original
+# baselines and sensitivity variants. guided-CCA is not run (v2).
 # Uses the stored DEG sets of the original pipeline (output/{sample}/deg).
 # Deterministic (no random numbers).
 # Usage: Rscript src/revision_compare.R {sample} {outdir}

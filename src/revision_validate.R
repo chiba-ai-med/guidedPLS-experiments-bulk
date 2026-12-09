@@ -30,7 +30,77 @@ e <- new.env(); load(paste0("output/", sample, "/pca.RData"), envir=e)
 v <- min(abscor_diag(fit_pca(X1, 4), e$res_pca_At$u[, 1:4]))
 add("pca_vs_original_min_abs_cor", v, v > 1 - 1e-6)
 
-# 3. CCA with tau = 1 is guided-PLS
+# 2b. Metadata-aggregated PCA: identical to guidedPLS-experiments-sim
+#     src/revision/methods.R::fit_aggpca (copied verbatim below, commit 1ddad4d)
+sim_fit_aggpca <- function(X1, X2, Y1, Y2, k, proj = "unit") {
+  prep <- function(X, Y) {
+    nk <- colSums(Y)
+    A  <- crossprod(Y, X) / pmax(nk, 1)
+    present <- nk > 0
+    mu <- colMeans(A[present, , drop = FALSE])
+    Ac <- sweep(A, 2, mu)
+    Ac[!present, ] <- 0
+    b  <- sqrt(sum(Ac^2))
+    list(B = Ac / b, mu = mu, b = b)
+  }
+  a1 <- prep(X1, Y1); a2 <- prep(X2, Y2)
+  p1 <- ncol(X1); p2 <- ncol(X2)
+  sv <- svd(cbind(a1$B, a2$B))
+  L  <- sv$v
+  if (ncol(L) < k) stop("aggpca: k exceeds the number of categories")
+  L1 <- L[seq_len(p1), , drop = FALSE]; L2 <- L[p1 + seq_len(p2), , drop = FALSE]
+  Xt1 <- sweep(X1, 2, a1$mu) / a1$b
+  Xt2 <- sweep(X2, 2, a2$mu) / a2$b
+  project <- function(Xt, Lm, kk) {
+    Lk <- Lm[, seq_len(kk), drop = FALSE]
+    if (proj == "unit") {
+      Xt %*% sweep(Lk, 2, sqrt(colSums(Lk^2)), "/")
+    } else {
+      Xt %*% Lk %*% solve(crossprod(Lk))
+    }
+  }
+  list(s1 = project(Xt1, L1, k), s2 = project(Xt2, L2, k))
+}
+for(pj in c("unit", "ls")){
+    ref <- sim_fit_aggpca(t(X1), t(X2), Y1, Y2, 4, pj)
+    ap <- fit_aggpca(X1, X2, Y1, Y2, 4, pj)
+    z1 <- (sweep(t(X1), 2, ap$mu1) / ap$b1) %*% ap$P1
+    z2 <- (sweep(t(X2), 2, ap$mu2) / ap$b2) %*% ap$P2
+    # singular-vector signs are fixed by the same LAPACK call on the same
+    # matrix, so the scores are compared directly
+    v <- max(abs(z1 - ref$s1), abs(z2 - ref$s2)) / max(abs(ref$s1), abs(ref$s2))
+    add(paste0("aggpca_", pj, "_vs_sim_implementation_rel_maxdiff"), signif(v, 3), v < 1e-8)
+}
+# LS projection: category centroids of both species coincide (sim T6).
+# Exact only when k = rank[B1 B2] = rank B_m (B_m = V S L_m^T needs every
+# non-zero component). With the bulk default k = 4 the agreement is
+# approximate when the rank exceeds 4 (INFO).
+cen <- function(Xc, Y, mu, b, P){ A <- crossprod(Y, t(Xc)) / colSums(Y)
+    (sweep(A, 2, mu) / b) %*% P }
+# Y_all is multi-hot (one column per level of several factors), so a block
+# B_m can have lower rank than [B1 B2]; LS needs k <= min block rank.
+nrank <- function(M){ dd <- svd(M, nu=0, nv=0)$d; sum(dd > 1e-8 * dd[1]) }
+a0 <- fit_aggpca(X1, X2, Y1, Y2, 1)
+rB1 <- nrank(sweep(crossprod(Y1, t(X1)) / colSums(Y1), 2, a0$mu1))
+rB2 <- nrank(sweep(crossprod(Y2, t(X2)) / colSums(Y2), 2, a0$mu2))
+r_joint <- sum(a0$d > 1e-8 * a0$d[1])
+add("rank_aggregated_blocks_At_Pj_joint", paste(rB1, rB2, r_joint), TRUE)
+# Exact coincidence also requires rank B1 = rank B2 = rank [B1 B2]; with a
+# multi-hot Y this can fail (parasitism: 4, 4, 6), then INFO only.
+exact_possible <- (rB1 == r_joint && rB2 == r_joint)
+r_agg <- min(rB1, rB2)
+for(kk in unique(c(r_agg, 4))){
+    ap <- fit_aggpca(X1, X2, Y1, Y2, kk, "ls")
+    c1 <- cen(X1, Y1, ap$mu1, ap$b1, ap$P1); c2 <- cen(X2, Y2, ap$mu2, ap$b2, ap$P2)
+    v <- max(abs(c1 - c2)) / max(abs(c1))
+    if(kk == r_agg && exact_possible){
+        add(paste0("aggpca_ls_centroids_coincide_k", kk, "_rel_maxdiff"), signif(v, 3), v < 1e-8)
+    }else{
+        add(paste0("aggpca_ls_centroids_k", kk, "_rel_maxdiff_INFO"), signif(v, 3), TRUE)
+    }
+}
+
+# 3. CCA with tau = 1 is guided-PLS (CCA code kept for the v1 archive only)
 cc1 <- fit_guided_cca(X1, X2, Y1, Y2, 4, 1, 1)
 v <- min(abscor_diag(cc1$W1, gp$W1), abscor_diag(cc1$W2, gp$W2))
 add("cca_tau1_equals_guided_pls_min_abs_cor", v, v > 1 - 1e-8)

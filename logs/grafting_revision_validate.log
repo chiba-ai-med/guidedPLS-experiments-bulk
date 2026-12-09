@@ -3,6 +3,11 @@
 [OK] guided_pca_original_n_dims_At = 11
 [OK] rank_Yc_At = 8
 [OK] pca_vs_original_min_abs_cor = 1
+[OK] aggpca_unit_vs_sim_implementation_rel_maxdiff = 0
+[OK] aggpca_ls_vs_sim_implementation_rel_maxdiff = 6.25e-16
+[OK] rank_aggregated_blocks_At_Pj_joint = 8 8 8
+[OK] aggpca_ls_centroids_coincide_k8_rel_maxdiff = 4.03e-16
+[OK] aggpca_ls_centroids_k4_rel_maxdiff_INFO = 0.0587
 [OK] cca_tau1_equals_guided_pls_min_abs_cor = 1
 [OK] cca_lowrank_vs_dense_min_abs_cor = 1
 [OK] lw_tau_At = 0.2134017

@@ -2,12 +2,12 @@
 "parasitism1","original","guided_pls","guided-PLS","FS",0.843993273055431,57,0.847144897860609,0.779180719273141,0.879352852009518,0.802519112397383,0.874438499020214,0
 "parasitism1","original","guided_pls","guided-PLS","CFC_index",1,57,0.894736842105263,0.75,1,0.75,1,0.578947368421053
 "parasitism1","original","guided_pls","guided-PLS","CFC_set",1,57,0.894736842105263,0.75,1,0.75,1,0.578947368421053
-"parasitism1","original","agg_pca","metadata-aggregated PCA","FS",0.86160627137897,57,0.862653706242405,0.840994633553523,0.879578729168576,0.84387519805291,0.877247975189101,0
-"parasitism1","original","agg_pca","metadata-aggregated PCA","CFC_index",0.75,57,0.855263157894737,0.75,1,0.75,1,0.578947368421053
-"parasitism1","original","agg_pca","metadata-aggregated PCA","CFC_set",0.75,57,0.855263157894737,0.75,1,0.75,1,0.578947368421053
-"parasitism1","original","guided_cca_lw","metadata-guided CCA (LW tau)","FS",0.817029780482133,57,0.827460978211154,0.786366208308768,0.86517071007634,0.801072271385905,0.858125587468286,0
-"parasitism1","original","guided_cca_lw","metadata-guided CCA (LW tau)","CFC_index",1,57,0.947368421052632,0.5,1,0.75,1,0.807017543859649
-"parasitism1","original","guided_cca_lw","metadata-guided CCA (LW tau)","CFC_set",1,57,0.947368421052632,0.5,1,0.75,1,0.807017543859649
+"parasitism1","original","aggpca","metadata-aggregated PCA","FS",0.70229218310808,57,0.713652187340527,0.617050410565135,0.768423074058003,0.67090410944182,0.749999033994959,0
+"parasitism1","original","aggpca","metadata-aggregated PCA","CFC_index",0.25,57,0.276315789473684,0,0.5,0,0.5,0.543859649122807
+"parasitism1","original","aggpca","metadata-aggregated PCA","CFC_set",0.5,57,0.416666666666667,0.25,0.5,0.25,0.5,0.666666666666667
+"parasitism1","original","aggpca_ls","metadata-aggregated PCA (LS)","FS",0.680974444772278,57,0.659995109454524,0.574151850388104,0.722279448413299,0.608772381429636,0.695105650888052,0
+"parasitism1","original","aggpca_ls","metadata-aggregated PCA (LS)","CFC_index",0.25,57,0.324561403508772,0,0.75,0,0.75,0.666666666666667
+"parasitism1","original","aggpca_ls","metadata-aggregated PCA (LS)","CFC_set",0.5,57,0.530701754385965,0.25,0.75,0.25,0.75,0.701754385964912
 "parasitism1","original","rbh_pls","RBH-PLS","FS",0.553609667003101,57,0.570876062760199,0.524369851618673,0.642449704626447,0.526667799400601,0.632808901823626,0
 "parasitism1","original","rbh_pls","RBH-PLS","CFC_index",0,57,0,0,0,0,0,1
 "parasitism1","original","rbh_pls","RBH-PLS","CFC_set",0,57,0,0,0,0,0,1
@@ -23,33 +23,24 @@
 "parasitism1","original","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","FS",0.88733685940121,57,0.892212379033099,0.784833653649448,0.917843452028255,0.869742168262111,0.909825488915039,0
 "parasitism1","original","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","CFC_index",0.75,57,0.741228070175439,0.5,1,0.7,0.75,0.929824561403509
 "parasitism1","original","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","CFC_set",0.75,57,0.745614035087719,0.5,1,0.75,0.75,0.947368421052632
-"parasitism1","original","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","FS",0.718997901025022,57,0.71777627758475,0.69334841641065,0.744083258728571,0.700473806319557,0.73807924046342,0
-"parasitism1","original","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","CFC_index",0.75,57,0.570175438596491,0.25,1,0.25,0.75,0.350877192982456
-"parasitism1","original","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","CFC_set",0.75,57,0.570175438596491,0.25,1,0.25,0.75,0.350877192982456
-"parasitism1","original","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","FS",0.824234155638464,57,0.826056172849162,0.792135188269492,0.866223987012191,0.800813079287933,0.860785592299278,0
-"parasitism1","original","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","CFC_index",1,57,0.960526315789474,0.5,1,0.75,1,0.859649122807018
-"parasitism1","original","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","CFC_set",1,57,0.960526315789474,0.5,1,0.75,1,0.859649122807018
-"parasitism1","original","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","FS",0.820898439509466,57,0.825973846851927,0.793464021427433,0.866238978356798,0.800839154677995,0.860779206889226,0
-"parasitism1","original","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","CFC_index",1,57,0.956140350877193,0.5,1,0.75,1,0.842105263157895
-"parasitism1","original","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","CFC_set",1,57,0.956140350877193,0.5,1,0.75,1,0.842105263157895
-"parasitism1","original","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","FS",0.819558403019316,57,0.828734705228579,0.784723603989321,0.86773887360027,0.802516367458355,0.857549522629492,0
-"parasitism1","original","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","CFC_index",1,57,0.947368421052632,0.5,1,0.75,1,0.807017543859649
-"parasitism1","original","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","CFC_set",1,57,0.947368421052632,0.5,1,0.75,1,0.807017543859649
-"parasitism1","original","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","FS",0.842111100625664,57,0.840270097922453,0.792691305128367,0.889064355883402,0.809841687356919,0.873999971055505,0
-"parasitism1","original","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","CFC_index",1,57,0.921052631578947,0.75,1,0.75,1,0.684210526315789
-"parasitism1","original","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","CFC_set",1,57,0.921052631578947,0.75,1,0.75,1,0.684210526315789
+"parasitism1","original","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","FS",0.899035498121768,57,0.884081375012305,0.783491167602569,0.914357261931677,0.83617713651526,0.911095146895137,0
+"parasitism1","original","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","CFC_index",0.75,57,0.745614035087719,0.5,1,0.7,0.75,0.912280701754386
+"parasitism1","original","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","CFC_set",0.75,57,0.758771929824561,0.75,1,0.75,0.75,0.964912280701754
+"parasitism1","original","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","FS",0.86160627137897,57,0.862653706242405,0.840994633553523,0.879578729168576,0.84387519805291,0.877247975189101,0
+"parasitism1","original","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","CFC_index",0.75,57,0.855263157894737,0.75,1,0.75,1,0.578947368421053
+"parasitism1","original","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","CFC_set",0.75,57,0.855263157894737,0.75,1,0.75,1,0.578947368421053
 "parasitism1","original","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","FS",0.738093146375852,57,0.736602756649356,0.717611939313456,0.75356192596631,0.725495002583272,0.748248647566089,0
 "parasitism1","original","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","CFC_index",0.6,57,0.631578947368421,0.6,0.8,0.6,0.8,0.842105263157895
 "parasitism1","original","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","CFC_set",0.6,57,0.621052631578947,0.6,0.8,0.6,0.8,0.894736842105263
 "grafting","original","guided_pls","guided-PLS","FS",0.786767766164104,40,0.766592690481106,0.656707698456817,0.817237114892479,0.671850507151602,0.811791887553007,0
 "grafting","original","guided_pls","guided-PLS","CFC_index",1,40,0.875,0.5,1,0.75,1,0.525
 "grafting","original","guided_pls","guided-PLS","CFC_set",1,40,0.875,0.5,1,0.75,1,0.525
-"grafting","original","agg_pca","metadata-aggregated PCA","FS",0.784267803834782,40,0.761795716230793,0.641143157780703,0.821758910282368,0.666426509287151,0.810774503795598,0
-"grafting","original","agg_pca","metadata-aggregated PCA","CFC_index",1,40,0.89375,0.75,1,0.75,1,0.575
-"grafting","original","agg_pca","metadata-aggregated PCA","CFC_set",1,40,0.86875,0.5,1,0.7375,1,0.525
-"grafting","original","guided_cca_lw","metadata-guided CCA (LW tau)","FS",0.761317913065894,40,0.752155261438114,0.678036045750195,0.832754395856808,0.709522442390328,0.797816321200527,0
-"grafting","original","guided_cca_lw","metadata-guided CCA (LW tau)","CFC_index",0.75,40,0.85,0.5,1,0.5,1,0.4
-"grafting","original","guided_cca_lw","metadata-guided CCA (LW tau)","CFC_set",0.75,40,0.7125,0.5,0.75,0.5,0.75,0.85
+"grafting","original","aggpca","metadata-aggregated PCA","FS",0.710762742419322,40,0.719324462279661,0.661715164022284,0.775029335337666,0.688015458825701,0.761559562976321,0
+"grafting","original","aggpca","metadata-aggregated PCA","CFC_index",0.75,40,0.93125,0.75,1,0.75,1,0.275
+"grafting","original","aggpca","metadata-aggregated PCA","CFC_set",0.75,40,0.76875,0.75,1,0.75,1,0.925
+"grafting","original","aggpca_ls","metadata-aggregated PCA (LS)","FS",0.699552302972052,40,0.719467639458356,0.657672529072847,0.779581677646711,0.688103270505399,0.774143160806477,0
+"grafting","original","aggpca_ls","metadata-aggregated PCA (LS)","CFC_index",1,40,0.96875,0.75,1,0.75,1,0.875
+"grafting","original","aggpca_ls","metadata-aggregated PCA (LS)","CFC_set",0.75,40,0.76875,0.75,1,0.75,1,0.925
 "grafting","original","rbh_pls","RBH-PLS","FS",0.5,40,0.5,0.5,0.5,0.5,0.5,1
 "grafting","original","rbh_pls","RBH-PLS","CFC_index",1,40,1,1,1,1,1,1
 "grafting","original","rbh_pls","RBH-PLS","CFC_set",0.25,40,0.25,0.25,0.25,0.25,0.25,1
@@ -65,33 +56,24 @@
 "grafting","original","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","FS",0.742359056090116,40,0.748295050176544,0.706633970127299,0.801624107004297,0.709427648686212,0.796738540338901,0
 "grafting","original","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","CFC_index",1,40,0.86875,0.75,1,0.75,1,0.475
 "grafting","original","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","CFC_set",1,40,0.86875,0.75,1,0.75,1,0.475
-"grafting","original","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","FS",0.713352018797845,40,0.720962958981086,0.636557422414912,0.784078046384898,0.681083776442426,0.759017559933403,0
-"grafting","original","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","CFC_index",1,40,0.8875,0.75,1,0.75,1,0.55
-"grafting","original","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","CFC_set",1,40,0.83125,0.75,1,0.75,1,0.325
-"grafting","original","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","FS",0.761317913065894,40,0.752153555551151,0.673146792058926,0.83405410121054,0.707867296702104,0.797815550619987,0
-"grafting","original","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","CFC_index",0.75,40,0.8625,0.5,1,0.5,1,0.35
-"grafting","original","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","CFC_set",0.75,40,0.7125,0.5,0.75,0.5,0.75,0.85
-"grafting","original","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","FS",0.760721172245512,40,0.751814795103519,0.668427125618962,0.832754395856808,0.707867296702104,0.797816321200527,0
-"grafting","original","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","CFC_index",0.75,40,0.85625,0.5,1,0.5,1,0.375
-"grafting","original","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","CFC_set",0.75,40,0.7125,0.5,0.75,0.5,0.75,0.85
-"grafting","original","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","FS",0.756817795137619,40,0.751679327874066,0.681392752575591,0.830508082074076,0.718589042452809,0.798332367362998,0
-"grafting","original","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","CFC_index",0.75,40,0.83125,0.5,1,0.5,1,0.425
-"grafting","original","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","CFC_set",0.75,40,0.69375,0.5,0.75,0.5,0.75,0.775
-"grafting","original","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","FS",0.757340875787328,40,0.752713551379332,0.685159996770805,0.834354913987597,0.72574843055023,0.803066469696628,0
-"grafting","original","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","CFC_index",0.75,40,0.8125,0.5,1,0.5,1,0.4
-"grafting","original","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","CFC_set",0.75,40,0.69375,0.5,1,0.5,0.75,0.725
+"grafting","original","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","FS",0.735413220186009,40,0.749620303224802,0.699848188739143,0.805802396243096,0.700784221048522,0.799818984445897,0
+"grafting","original","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","CFC_index",1,40,0.875,0.75,1,0.75,1,0.5
+"grafting","original","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","CFC_set",1,40,0.875,0.75,1,0.75,1,0.5
+"grafting","original","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","FS",0.784267803834782,40,0.761795716230793,0.641143157780703,0.821758910282368,0.666426509287151,0.810774503795598,0
+"grafting","original","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","CFC_index",1,40,0.89375,0.75,1,0.75,1,0.575
+"grafting","original","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","CFC_set",1,40,0.86875,0.5,1,0.7375,1,0.525
 "grafting","original","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","FS",0.647056221253743,40,0.667274702265024,0.639022634654221,0.688761625930837,0.64374621191888,0.684158329048172,0
 "grafting","original","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","CFC_index",0.7,40,0.5975,0.5,0.7,0.5,0.7,0.225
 "grafting","original","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","CFC_set",0.4,40,0.325,0.3,0.4,0.3,0.4,0.25
 "grafting","merged_duplicates","guided_pls","guided-PLS","FS",0.911387068933163,40,0.890818504520596,0.781707113728281,0.941945546402109,0.796843837040633,0.936432411316052,0
 "grafting","merged_duplicates","guided_pls","guided-PLS","CFC_index",1,40,0.875,0.5,1,0.75,1,0.525
 "grafting","merged_duplicates","guided_pls","guided-PLS","CFC_set",1,40,0.875,0.5,1,0.75,1,0.525
-"grafting","merged_duplicates","agg_pca","metadata-aggregated PCA","FS",0.909251210907124,40,0.886716663973375,0.766143105594721,0.946743603362484,0.791426485711812,0.935759731768961,0
-"grafting","merged_duplicates","agg_pca","metadata-aggregated PCA","CFC_index",1,40,0.89375,0.75,1,0.75,1,0.575
-"grafting","merged_duplicates","agg_pca","metadata-aggregated PCA","CFC_set",1,40,0.86875,0.5,1,0.7375,1,0.525
-"grafting","merged_duplicates","guided_cca_lw","metadata-guided CCA (LW tau)","FS",0.799202021553219,40,0.796160084183129,0.736045988906436,0.873852229815356,0.750993058403214,0.848997637602775,0
-"grafting","merged_duplicates","guided_cca_lw","metadata-guided CCA (LW tau)","CFC_index",0.75,40,0.85,0.5,1,0.5,1,0.4
-"grafting","merged_duplicates","guided_cca_lw","metadata-guided CCA (LW tau)","CFC_set",0.75,40,0.7125,0.5,0.75,0.5,0.75,0.85
+"grafting","merged_duplicates","aggpca","metadata-aggregated PCA","FS",0.795769291686427,40,0.805253171419285,0.753031236436032,0.860803110131319,0.778030489569123,0.846307445193026,0
+"grafting","merged_duplicates","aggpca","metadata-aggregated PCA","CFC_index",0.75,40,0.93125,0.75,1,0.75,1,0.275
+"grafting","merged_duplicates","aggpca","metadata-aggregated PCA","CFC_set",0.75,40,0.76875,0.75,1,0.75,1,0.925
+"grafting","merged_duplicates","aggpca_ls","metadata-aggregated PCA (LS)","FS",0.774839972628921,40,0.796773237180249,0.740193730621414,0.855628127750272,0.770462147026672,0.849710802873664,0
+"grafting","merged_duplicates","aggpca_ls","metadata-aggregated PCA (LS)","CFC_index",1,40,0.96875,0.75,1,0.75,1,0.875
+"grafting","merged_duplicates","aggpca_ls","metadata-aggregated PCA (LS)","CFC_set",0.75,40,0.76875,0.75,1,0.75,1,0.925
 "grafting","merged_duplicates","rbh_pls","RBH-PLS","FS",0.790488740287902,40,0.785008265548463,0.69671825348533,0.823384387221154,0.744382345843975,0.813015138555659,0
 "grafting","merged_duplicates","rbh_pls","RBH-PLS","CFC_index",1,40,1,1,1,1,1,1
 "grafting","merged_duplicates","rbh_pls","RBH-PLS","CFC_set",0.25,40,0.25,0.25,0.25,0.25,0.25,1
@@ -107,21 +89,12 @@
 "grafting","merged_duplicates","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","FS",0.866646929520675,40,0.872411316936581,0.831202124978195,0.926617107488041,0.833843598274915,0.921225272614103,0
 "grafting","merged_duplicates","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","CFC_index",1,40,0.86875,0.75,1,0.75,1,0.475
 "grafting","merged_duplicates","guided_pls_classnorm","[sens.] guided-PLS, class-size-normalised Y","CFC_set",1,40,0.86875,0.75,1,0.75,1,0.475
-"grafting","merged_duplicates","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","FS",0.803241034491603,40,0.81116698330847,0.733203942763097,0.874264436602703,0.772308294973505,0.850442036062388,0
-"grafting","merged_duplicates","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","CFC_index",1,40,0.8875,0.75,1,0.75,1,0.55
-"grafting","merged_duplicates","guided_cca_lw_structure","[sens.] metadata-guided CCA, structure coef.","CFC_set",1,40,0.83125,0.75,1,0.75,1,0.325
-"grafting","merged_duplicates","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","FS",0.799202021553219,40,0.796096715357802,0.731156735215167,0.875151935169087,0.749432483655176,0.843395480333134,0
-"grafting","merged_duplicates","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","CFC_index",0.75,40,0.8625,0.5,1,0.5,1,0.35
-"grafting","merged_duplicates","guided_cca_tau0.01","[sens.] metadata-guided CCA tau=0.01","CFC_set",0.75,40,0.7125,0.5,0.75,0.5,0.75,0.85
-"grafting","merged_duplicates","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","FS",0.798605280732838,40,0.795776872941965,0.726437068775204,0.873852229815356,0.749432483655176,0.848997637602775,0
-"grafting","merged_duplicates","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","CFC_index",0.75,40,0.85625,0.5,1,0.5,1,0.375
-"grafting","merged_duplicates","guided_cca_tau0.1","[sens.] metadata-guided CCA tau=0.1","CFC_set",0.75,40,0.7125,0.5,0.75,0.5,0.75,0.85
-"grafting","merged_duplicates","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","FS",0.796034515399891,40,0.795676147106281,0.739402695731832,0.873234539511023,0.757717942407976,0.848819991847105,0
-"grafting","merged_duplicates","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","CFC_index",0.75,40,0.83125,0.5,1,0.5,1,0.425
-"grafting","merged_duplicates","guided_cca_tau0.5","[sens.] metadata-guided CCA tau=0.5","CFC_set",0.75,40,0.69375,0.5,0.75,0.5,0.75,0.775
-"grafting","merged_duplicates","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","FS",0.795467930838133,40,0.795152419732046,0.737859443970153,0.875309864712196,0.763975652406101,0.841283567033461,0
-"grafting","merged_duplicates","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","CFC_index",0.75,40,0.8125,0.5,1,0.5,1,0.4
-"grafting","merged_duplicates","guided_cca_tau0.9","[sens.] metadata-guided CCA tau=0.9","CFC_set",0.75,40,0.69375,0.5,1,0.5,0.75,0.725
+"grafting","merged_duplicates","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","FS",0.86015062593179,40,0.874293237398239,0.824711926741323,0.930802106196195,0.825581046995406,0.924625003097237,0
+"grafting","merged_duplicates","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","CFC_index",1,40,0.875,0.75,1,0.75,1,0.5
+"grafting","merged_duplicates","aggpca_genestd","[sens.] metadata-aggregated PCA + gene-wise standardisation","CFC_set",1,40,0.875,0.75,1,0.75,1,0.5
+"grafting","merged_duplicates","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","FS",0.909251210907124,40,0.886716663973375,0.766143105594721,0.946743603362484,0.791426485711812,0.935759731768961,0
+"grafting","merged_duplicates","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","CFC_index",1,40,0.89375,0.75,1,0.75,1,0.575
+"grafting","merged_duplicates","agg_pca_yx","[sens.] aggregated PCA on guided-PLS input (v1 agg_pca)","CFC_set",1,40,0.86875,0.5,1,0.7375,1,0.525
 "grafting","merged_duplicates","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","FS",0.747943620010312,40,0.771952381690914,0.740338314044725,0.798718890786823,0.751464109157867,0.790683423334218,0
 "grafting","merged_duplicates","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","CFC_index",0.7,40,0.5975,0.5,0.7,0.5,0.7,0.225
 "grafting","merged_duplicates","label_contrast_ref","[ref.] label-only contrast (k = #conditions)","CFC_set",0.4,40,0.325,0.3,0.4,0.3,0.4,0.25

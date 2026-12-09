@@ -69,7 +69,7 @@ snakemake -j 32 --cluster sbatch --latency-wait 600 --use-singularity
 
 ### Revision analyses (BIOINF-2026-2613)
 
-Additional baselines (metadata-aggregated PCA, metadata-guided regularised CCA), leave-one-replicate-out sensitivity analysis and metadata granularity/imbalance analyses. Outputs go only to `output/*/revision/`, `output/revision/` and `plot/revision/`; existing outputs are protected with `ancient()`.
+Additional baselines (metadata-aggregated PCA, unit and LS projection, same formulation as guidedPLS-experiments-sim; metadata-guided CCA dropped in v2, archived in `output/revision/archive_v1_with_guided_cca`), leave-one-replicate-out sensitivity analysis and metadata granularity/imbalance analyses. Outputs go only to `output/*/revision/`, `output/revision/` and `plot/revision/`; existing outputs are protected with `ancient()`.
 
 ```bash
 snakemake revision --use-singularity -j 8 --rerun-triggers mtime

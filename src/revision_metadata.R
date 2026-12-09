@@ -98,8 +98,8 @@ for(s in names(sch)){
     L <- list()
     gp <- fit_guided_pls(X1, X2, Y1, Y2, k); L$guided_pls <- list(At=gp$W1, Pj=gp$W2)
     gn <- fit_guided_pls(X1, X2, Y1, Y2, k, TRUE); L$guided_pls_classnorm <- list(At=gn$W1, Pj=gn$W2)
-    ap <- fit_agg_pca(X1, X2, Y1, Y2, k); L$agg_pca <- list(At=ap$W1, Pj=ap$W2)
-    cc <- fit_guided_cca(X1, X2, Y1, Y2, k, lw_tau(X1), lw_tau(X2)); L$guided_cca_lw <- list(At=cc$W1, Pj=cc$W2)
+    ap <- fit_aggpca(X1, X2, Y1, Y2, k, "unit"); L$aggpca <- list(At=ap$W1, Pj=ap$W2)
+    al <- fit_aggpca(X1, X2, Y1, Y2, k, "ls"); L$aggpca_ls <- list(At=al$W1, Pj=al$W2)
     for(m in names(L)){ rownames(L[[m]]$At) <- rownames(X1); rownames(L[[m]]$Pj) <- rownames(X2) }
     ev <- evaluate_all(L, deg_at, deg_pj, rownames(X1), rownames(X2), dup_groups=dup)$metrics
     gran[[s]] <- cbind(sample=sample, scheme=s, I=ncol(Y1),
@@ -121,8 +121,8 @@ if(sample == "grafting"){
         L <- list()
         gp <- fit_guided_pls(xa, xp, Y1, Y2, 4); L$guided_pls <- list(At=gp$W1, Pj=gp$W2)
         gn <- fit_guided_pls(xa, xp, Y1, Y2, 4, TRUE); L$guided_pls_classnorm <- list(At=gn$W1, Pj=gn$W2)
-        ap <- fit_agg_pca(xa, xp, Y1, Y2, 4); L$agg_pca <- list(At=ap$W1, Pj=ap$W2)
-        cc <- fit_guided_cca(xa, xp, Y1, Y2, 4, lw_tau(xa), lw_tau(xp)); L$guided_cca_lw <- list(At=cc$W1, Pj=cc$W2)
+        ap <- fit_aggpca(xa, xp, Y1, Y2, 4, "unit"); L$aggpca <- list(At=ap$W1, Pj=ap$W2)
+        al <- fit_aggpca(xa, xp, Y1, Y2, 4, "ls"); L$aggpca_ls <- list(At=al$W1, Pj=al$W2)
         for(m in names(L)){ rownames(L[[m]]$At) <- rownames(xa); rownames(L[[m]]$Pj) <- rownames(xp) }
         L
     }

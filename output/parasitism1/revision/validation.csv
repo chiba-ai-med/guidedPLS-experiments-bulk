@@ -4,6 +4,10 @@
 "parasitism1","guided_pca_original_n_dims_At","7",TRUE
 "parasitism1","rank_Yc_At","4",TRUE
 "parasitism1","pca_vs_original_min_abs_cor","1",TRUE
+"parasitism1","aggpca_unit_vs_sim_implementation_rel_maxdiff","0",TRUE
+"parasitism1","aggpca_ls_vs_sim_implementation_rel_maxdiff","6.41e-16",TRUE
+"parasitism1","rank_aggregated_blocks_At_Pj_joint","4 4 6",TRUE
+"parasitism1","aggpca_ls_centroids_k4_rel_maxdiff_INFO","0.205",TRUE
 "parasitism1","cca_tau1_equals_guided_pls_min_abs_cor","1",TRUE
 "parasitism1","cca_lowrank_vs_dense_min_abs_cor","1",TRUE
 "parasitism1","lw_tau_At","0.3438254",TRUE
