@@ -81,7 +81,8 @@ write.csv(difftab, "output/revision/summary_loro_paired_difference.csv", row.nam
 # 3. Figures
 ####################################
 th <- theme_bw(base_size=11) + theme(panel.grid.minor=element_blank(),
-    axis.text.x=element_text(angle=40, hjust=1), strip.background=element_rect(fill="grey92"))
+    axis.text.x=element_text(angle=40, hjust=1), strip.background=element_rect(fill="grey92"),
+    plot.margin=margin(5.5, 5.5, 5.5, 40))  # room for rotated long x labels
 cond_label <- function(s, cs) ifelse(cs == "merged_duplicates",
     paste0(slab[s], "\n(0d & graft merged)"), slab[s])
 

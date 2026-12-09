@@ -24,7 +24,7 @@
 ## 1. 入力と前処理（全手法で共通）
 
 - X（遺伝子×サンプル）: log10(TPM+1) の高変動遺伝子上位5,000を、遺伝子ごとに中心化したもの（`scaled_X_At`、`scaled_X_Pj`）。欠損値はない。サンプル方向のスケーリングはしていない。
-- Y（サンプル×I）: one-hot の metadata。列は At と Pj で共通（位置で対応）。
+- Y（サンプル×I）: metadata の指示行列。factor ごとの one-hot を列方向に連結したもので（parasitism は multi-hot）、列は At と Pj で共通（位置で対応）。
   - parasitism: I=7（time 3、wol 2、parasm 2）、rank(Y_c)=4。
   - grafting: I=11（time 9、graft 2）、rank(Y_c)=8。0d と alone は同じ列で、grafted = 1 − alone。
 - 成分数: 全手法で k=4 に統一した。例外は二つ。
@@ -236,6 +236,7 @@ guidedPLS-experiments-sim の追加実験の結果を受けて、全ベンチマ
 - `src/revision_loro.R`: LORO（8チャンク）
 - `src/revision_metadata.R`: 寄与・粒度・不均衡
 - `src/revision_summary.R`: 集計表と図
+- `docs/revision_summary.md`: 論文改訂用のまとめ（数値・主張・限界・未完了事項）
 - `workflow/revision.smk`: ルール定義。`Snakefile` から include している
 - 集計表: `output/revision/summary_{full_data,loro,loro_paired_difference,granularity,category_contribution,imbalance}.csv`
 - 図: `plot/revision/RevFig_bulk_comparison_loro`（主図の候補）、`RevFigS_bulk_*`（補足図）。v1 の CCA τ パスの図は archive に移した
