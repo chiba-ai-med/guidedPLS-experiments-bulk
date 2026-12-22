@@ -1,0 +1,7 @@
+"sample","source","n_At","n_Pj","At_only","Pj_only","shared"
+"parasitism1","original input headers",45,38,19,12,26
+"parasitism1","preprocessed data (data/*.RData)",45,38,19,12,26
+"parasitism1","LORO held-out units (stored loro_metrics.csv)",45,38,19,12,26
+"grafting","original input headers",36,36,4,4,32
+"grafting","preprocessed data (data/*.RData)",36,36,4,4,32
+"grafting","LORO held-out units (stored loro_metrics.csv)",36,36,4,4,32

@@ -76,7 +76,7 @@
 
 ## 影響しないもの
 
-- `preprocess_parasitism1.R` の `Y_*_wol` の列名が入れ替わっている件（列 "wt" に wol のサンプルが入っている）は、Figure 5 に影響しない。
+- `preprocess_parasitism1.R` の `Y_*_wol` の列名が入れ替わっている件（列 "wt" に wol のサンプルが入っている）は、Figure 5 に影響しない。2026-12-22 にスクリプトの列名を直した（`docs/final_revision_v131.md` §13.1）。
   - Fig.5A の凡例はサンプル名から作っている。
   - DEG（`deg.R`）は正しいサンプルで計算している。
   - Fig.5C の条件名は DEG 条件名 "wol" である。

@@ -1,0 +1,39 @@
+[PASS] parasitism1 : input headers = preprocessed sample IDs 
+[PASS] parasitism1 : one row per held-out unit 
+[PASS] parasitism1 : every LORO fit drops the unit from each species that contains it 
+[PASS] parasitism1 : shared units removed from both species in the same fit 26 shared units
+[PASS] parasitism1 : revision_loro.R subset_data() removes each unit from X, counts, Y, RBH of both species 
+[PASS] grafting : input headers = preprocessed sample IDs 
+[PASS] grafting : one row per held-out unit 
+[PASS] grafting : every LORO fit drops the unit from each species that contains it 
+[PASS] grafting : shared units removed from both species in the same fit 32 shared units
+[PASS] grafting : revision_loro.R subset_data() removes each unit from X, counts, Y, RBH of both species 
+[PASS] parasitism1 : At only / Pj only / shared = 19 / 12 / 26 in all 3 sources 
+[PASS] grafting : At only / Pj only / shared = 4 / 4 / 32 in all 3 sources 
+[PASS] no method uses the sample correspondence: loadings unchanged (|diff| < 1e-8, up to sign) max 3.2e-14 over 40 method x species x data set
+[PASS] no method uses the sample correspondence: FS / CFC / best conditions unchanged 
+       sample                                        source n_At n_Pj At_only
+1 parasitism1                        original input headers   45   38      19
+2 parasitism1              preprocessed data (data/*.RData)   45   38      19
+3 parasitism1 LORO held-out units (stored loro_metrics.csv)   45   38      19
+4    grafting                        original input headers   36   36       4
+5    grafting              preprocessed data (data/*.RData)   36   36       4
+6    grafting LORO held-out units (stored loro_metrics.csv)   36   36       4
+  Pj_only shared
+1      12     26
+2      12     26
+3      12     26
+4       4     32
+5       4     32
+6       4     32
+        sample         method species  k max_abs_loading_diff_up_to_sign
+15 parasitism1 guided_pca_all      At  7                       0.0000000
+16 parasitism1 guided_pca_all      Pj  7                       1.0230110
+37    grafting guided_pca_all      At 11                       0.0000000
+38    grafting guided_pca_all      Pj 11                       0.5353438
+   same_FS_CFC
+15       FALSE
+16       FALSE
+37       FALSE
+38       FALSE
+14 / 14 shared-library checks passed

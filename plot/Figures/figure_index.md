@@ -13,7 +13,8 @@
 | Fig. S8（旧 bulk Fig. S7） | 次元 × 条件 heatmap（4 手法） | `plot/Figures/FigS7/heatmap_*`（既存のまま。BMMC が Fig. S7 に入るため番号だけ S8 に） | 既存パイプライン |
 | 補足（範囲版） | Fig. 5d と同じ配置で、全データ値と LORO の範囲を見やすくした版 | `plot/Figures/final_v131/FigS_bulk_fig5d_loro_range.{png,pdf}` | `src/final_v131/13_plots.R` |
 | 補足（粒度） | metadata の粒度。I = 2 の guided-PLS は「not rankable」 | `plot/Figures/final_v131/RevFigS_bulk_granularity_{parasitism,grafting}.{png,pdf}`（`plot/revision/` の同名旧版を置き換える） | `src/final_v131/13_plots.R` |
-| その他の改訂用補足 | LORO ペア差、カテゴリ重み、不均衡、enrichment | `plot/revision/RevFig*`（`docs/revision_summary.md` §10） | `src/revision_summary.R` |
+| 補足（カテゴリ重み） | wol / wt のラベルを修正した版 | `plot/Figures/final_v131/RevFigS_bulk_category_weight.{png,pdf}`（`plot/revision/` の同名旧版を置き換える） | `src/final_v131/13_plots.R` |
+| その他の改訂用補足 | LORO ペア差、不均衡、enrichment | `plot/revision/RevFig*`（`docs/revision_summary.md` §10） | `src/revision_summary.R` |
 
 - Fig. 5d の数値: `output/final_v131/tables/fig5d_main.csv`。grafting の 0d・graft 統合版は主図に混ぜず、`output/final_v131/tables/suppl_grafting_merged_duplicates.csv` に分けた。
 - 作成手順: `snakemake -s workflow/final_v131.smk --use-singularity -j 2`。入力・検証・旧値との対応は `docs/final_revision_v131.md`。

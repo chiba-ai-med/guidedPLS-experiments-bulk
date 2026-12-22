@@ -1,0 +1,11 @@
+"species","condition","n_group","deg_R_identical","revision_identical","deg_R_equals_revision","group_samples_all_contain_wol","rest_contains_no_wol"
+"at","1d",14,TRUE,TRUE,TRUE,NA,NA
+"at","3d",15,TRUE,TRUE,TRUE,NA,NA
+"at","7d",16,TRUE,TRUE,TRUE,NA,NA
+"at","wol",25,TRUE,TRUE,TRUE,TRUE,TRUE
+"at","parasm",26,TRUE,TRUE,TRUE,NA,NA
+"pj","1d",12,TRUE,TRUE,TRUE,NA,NA
+"pj","3d",13,TRUE,TRUE,TRUE,NA,NA
+"pj","7d",13,TRUE,TRUE,TRUE,NA,NA
+"pj","wol",15,TRUE,TRUE,TRUE,TRUE,TRUE
+"pj","parasm",26,TRUE,TRUE,TRUE,NA,NA

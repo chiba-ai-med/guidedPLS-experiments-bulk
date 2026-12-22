@@ -287,7 +287,7 @@ snakemake -s workflow/final_v131.smk -n      # ジョブ一覧だけ
   - 既存の図（`plot/Figures/main/*`、`plot/revision/*`）
   - 保存済みの結果
   - `output/verify_v131/`
-  - 既存のコード
+  - 既存のコード。例外は §13 の `src/preprocess_parasitism1.R`（列名 2 か所）
   - 別リポジトリと論文本体
 
 ## 12. 未解決点
@@ -295,4 +295,127 @@ snakemake -s workflow/final_v131.smk -n      # ジョブ一覧だけ
 1. **原稿本文**: 種名と Fig. 5 の記述を、論文本体で確認・差し替えること（このリポジトリの外）。
 2. **散布図の作り直し**: Fig. 5a/b を作り直す場合、v1.3.1 では成分の符号が両種そろって反転し得る（寄生では成分 1・3・4）。既存の画像を使う限り問題はない。
 3. **旧版の粒度図**: `plot/revision/RevFigS_bulk_granularity_*` の旧版は残してある。投稿には `plot/Figures/final_v131/` の版を使うこと。
-4. **`wol` の列名**: `Y_*_wol` の列名の入れ替わり（ラベルのみ）は Figure 5 に影響しないので、変更していない。
+4. **`wol` の列名**: 2026-12-22 に修正した（§13.1）。手元の `data/parasitism1.RData`（配布対象外）は、まだ旧い列名のまま残している。
+   - 修正後のスクリプトで作り直しても、変わるのは列名だけである。
+   - ただし `snakemake all` はスクリプトの変更を検知し、前処理以降を再実行しようとする。全体を再実行するまでは、`--rerun-triggers mtime` で動かすこと。
+5. **旧版の寄与図・表**: `plot/revision/RevFigS_bulk_category_weight.*` と `output/revision/summary_category_contribution.csv` は旧ラベルのまま残してある。投稿と回答には `final_v131` の版を使うこと。
+
+## 13. 最終整備（2026-12-22 午後）
+
+開始時の main は `a68802f`。新しい解析条件は追加していない。既存の図のデザインも変えていない。
+
+### 13.1 wt/wol ラベルの修正
+
+**原因**:
+
+- `src/preprocess_parasitism1.R` は、名前に "wol" を含むサンプルを `Y_*_wol` の 1 列目に入れていた。その 1 列目の名前が "wt" で、名前が逆だった。
+- 実際の所属:
+
+| 種 | 1 列目（旧名 "wt"） | 2 列目（旧名 "wol"） |
+|---|---|---|
+| At | wol 宿主 25 サンプル（wol 単独 10、Pj.wol 15） | Col-0 20 サンプル（Col 単独 9、Pj.Col 11） |
+| Pj | wol 宿主上の Pj 15 サンプル | Col-0 宿主上の 11 サンプルと、宿主なしの Pj 12 サンプル |
+
+**修正**:
+
+- 列の値と順序はそのままで、名前だけ直した。At は `c("wol", "wt")`、Pj は `c("wol", "non_wol")`。
+- Pj の 2 列目は宿主なしの 12 サンプルを含むので、"wt" ではなく `non_wol` とした。
+- `src/deg.R` と `deg_condition_index()` はどちらも列番号 1 を wol 群として参照しているので、比較群は変わらない。
+
+**検証**（`src/final_v131/16a_*`、`16b_*`。`output/final_v131/wol/`）:
+
+| 検査 | 結果 |
+|---|---|
+| 修正後の前処理を元のコンテナで実行し、保存済みの `data/parasitism1.RData` と比較 | 30 オブジェクト中 26 が完全一致。残る 4 つ（`Y_*_wol`、`Y_*_all`）は列名だけが違い、値と順序は同一 |
+| DEG の比較群（`deg.R` の Group Index ブロックをそのまま実行、および `deg_condition_index()`。2 種 × 5 条件） | 全 10 件で同一。wol 群は名前に "wol" を含むサンプルそのもの（At 25、Pj 15） |
+| 主解析（bulk の `.guidedPLS`、v1.3.1 solver） | 荷重、スコア、相関、p 値、q 値、特異値が完全一致（`identical`） |
+| 11 手法の FS・CFC・最良条件・enrichment 行列（新旧ラベル） | 完全一致 |
+| Fig. 5d の 6 手法（寄生）と保存済み v1.3.1 の値 | 一致（差 ≤ 4.4e−16） |
+| カテゴリ寄与を新ラベルで再計算（v1.3.1、`04_metadata.R` と同じ置換） | 数値は v1.3.1 の集計と一致（最大差 4.8e−13）。名前が変わったのは寄生の wol / wt の 2 カテゴリ × 2 定義の 4 行だけ |
+| 新しい名前とクラスの大きさの対応 | At wol 25 / wt 20、Pj wol 15 / non_wol 23 で、サンプル名と一致 |
+
+11 / 11 合格。
+
+- `guided_pca_all` は、保存値と 0.0104 違う。原因は rank を超える零空間の成分で、新旧ラベル間では一致しているので、ラベルの影響ではない。図にも使っていない。
+- **修正した成果物**:
+  - 表 `output/final_v131/tables/category_contribution.csv`
+  - 図 `plot/Figures/final_v131/RevFigS_bulk_category_weight.{png,pdf}`。旧図と同じデザインで、点の位置も同じ。寄生の 2 点のラベル wol / wt が正しい側になった。
+- 修正後の RData は `data/final_v131/`（gitignore 対象、配布しない）にだけ書いた。保存済みの `data/parasitism1.RData` は上書きしていない。
+- **注意**: `guidedPLS::aggrPCA()` はカテゴリを名前で対応づける。At の "wt" と Pj の "non_wol" は名前が違うので、直接渡すと片側だけのカテゴリとして除かれる。
+  - 今回の数値は、両種に共通の名前（`cat01…`）を付けて位置で対応づけているので、影響しない（`verify_lib.R` の `fit_aggpca_v131`）。
+
+### 13.2 共有ライブラリ（`src/final_v131/17_shared_libraries.R`）
+
+**集計**:
+
+| データ | At のみ | Pj のみ | 共有 | 合計（At / Pj） |
+|---|---|---|---|---|
+| parasitism | 19 | 12 | 26 | 45 / 38 |
+| grafting | 4 | 4 | 32 | 36 / 36 |
+
+次の 3 つから独立に数え、3 つとも一致した（`output/final_v131/tables/shared_libraries.csv`）。
+
+1. 元の入力ファイルのヘッダ。サンプル名だけを読んだ。
+2. 前処理済みデータのサンプル ID。
+3. 保存済みの LORO 結果の held-out 単位と in_At / in_Pj。
+
+ライブラリごとの一覧は `shared_library_membership.csv` にある。ID はすでに公開済みの `loro_metrics.csv` に含まれているものである。
+
+**LORO**:
+
+- 保存済みの全 fold で、その単位を含む種からだけ 1 サンプルずつ減っていた（`n_At`、`n_Pj`）。
+- 共有単位では、両種から同時に除かれていた（parasitism 26、grafting 32 単位）。
+- `src/revision_loro.R` の `subset_data()` を全単位に適用し、X、counts、Y、RBH 行列の両種から一緒に除かれることも確かめた。
+
+**サンプル対応を使っていないこと**:
+
+- **コードの確認**: どの手法も、各種の X と Y（または X だけ）から別々に計算している。サンプル対応を参照する箇所はない。
+  - guided-PLS: Yₛᵀ X̃ₛᵀ を種ごとに計算する。
+  - aggrPCA: カテゴリ平均を取る。
+  - guided-PCA と PCA: 種内で計算する。
+  - RBH-PLS: X₁ᵀX₂ を使う。対応させているのは遺伝子（1:1 オーソログ）で、サンプルではない。
+- **動的な確認**: Pj の全サンプル ID を At と重ならない名前に付け替え、Pj のサンプル順を逆にして、`fit_all()` の全手法を再 fit した。
+  - 荷重は符号を除いて変わらなかった（最大差 3.2e−14、両データ × 10 手法 × 2 種 = 40 件）。
+  - FS、CFC、最良条件も同一だった。
+  - 除外は `guided_pca_all` だけ（零空間の成分が任意なので、比較から外した）。
+- 14 / 14 合格。
+
+**Reviewer 2 向けの英文案（R2-2）**:
+
+> The two species' profiles are not paired by design, but some RNA-seq libraries are shared: in co-cultured or grafted tissue one library yields both Arabidopsis and parasite reads, which were mapped to the respective genomes. In the parasitism data 26 libraries are shared, 19 are Arabidopsis-only and 12 are P. japonicum-only (grown without a host); in the grafting data 32 are shared and 4 are specific to each species. None of the methods uses this correspondence: guided-PLS, metadata-aggregated PCA, guided-PCA and PCA are computed from each species' expression matrix and its own metadata, and RBH-PLS pairs genes (one-to-one orthologues), not samples. Renaming the parasite samples so that no identifier is shared and reversing their order left all loadings and evaluation metrics unchanged. In the leave-one-library-out analysis a shared library is removed from both species in the same refit. Methods that require paired samples would address a different task and were therefore not applied.
+
+### 13.3 再現性
+
+- **公開済み CSV だけでの再生成**（README の手順）:
+  - 空のディレクトリに、`src/final_v131/{final_lib,13_plots}.R` と `output/final_v131/tables/{fig5d_main,granularity_publication,category_contribution}.csv` の 5 ファイルだけを置いた。
+  - 元のコンテナ（`--containall`、ホームなし）で `13_plots.R` を実行した。
+  - 23 / 23 のチェックに合格した。PNG 10 枚と、作図値の CSV 8 個はリポジトリの版とバイト単位で同一だった。PDF 10 枚の差は CreationDate と ModDate だけだった。
+- **非同梱ファイル**: 一覧を README の「Files needed but not distributed」に書いた（`data/naist/*` の 11 ファイルと、そこから作る `data/*.RData`）。非公開データは追加していない。
+- **`workflow/final_v131.smk` の依存関係**: スクリプトが読むファイルをすべて input として宣言した。
+  - `source` される `verify_lib.R`、`revision_functions.R`、`Functions.R`。
+  - `data/*.RData`、DEG 集合、shadow と環境別の記録、保存済みの LORO、`data/naist/*`。
+  - あわせて出力も列挙した。
+- **新しいルール**:
+  - `final_wol_preprocess`（ORIG）と `final_wol_downstream`（GHCR）
+  - `final_shared`（GHCR）
+  - `final_figures_from_csv`（ORIG、CSV だけから作図）
+- **実行結果**:
+  - dry-run の後、`-F` で全 9 ジョブを実行し、すべて合格した（約 30 秒）。
+  - `data/naist` は外部へのシンボリックリンクなので、実体のパスを `--singularity-args "-B ..."` で渡す必要がある。最初の実行ではこれが無かったので 2 ルールが失敗し、指定してから成功した。手順は README に書いた。
+
+### 13.4 集計表の role
+
+- `full_data_all_methods.csv` で、grafting の `merged_duplicates` 行の 6 手法が `role = main` になっていた。これを `supplementary (0d & graft merged)` に直した。
+- ほかの merged 行には `[0d & graft merged]` を付けた。
+- `role = main` は original の 12 行（= Fig. 5d の 2 データ × 6 手法）だけになった。この条件はスクリプト内で assert している。
+- `role` 以外の列は変わっていない。`fig5d_main.csv`（主図の 24 値）は修正前とバイト単位で同一である。
+
+### 13.5 テストの合計（この時点）
+
+| 検査 | 結果 |
+|---|---|
+| 既知解のテスト | 32 / 32 |
+| 作図した値と表の一致 | 23 / 23 |
+| 独立な検算 | 45 / 45 |
+| wol ラベル | 11 / 11 |
+| 共有ライブラリ | 14 / 14 |

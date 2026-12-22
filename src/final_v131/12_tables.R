@@ -49,6 +49,14 @@ role <- c(guided_pls="main", rbh_pls="main", guided_pca_k4="main", pca="main",
     label_contrast_ref="reference (label-only contrast, k = #conditions)")
 stopifnot(setequal(names(role), unique(full$method)))
 fd <- full; fd$role <- role[fd$method]
+# merged_duplicates rows (grafting, 0d & graft merged) are a supplementary
+# table, never part of the main figure
+mg <- fd$condition_set == "merged_duplicates"
+fd$role[mg] <- ifelse(fd$role[mg] == "main", "supplementary (0d & graft merged)",
+    paste0(fd$role[mg], " [0d & graft merged]"))
+stopifnot(sum(fd$role == "main") == 12,
+    all(fd$condition_set[fd$role == "main"] == "original"),
+    setequal(paste(fd$sample, fd$method)[fd$role == "main"], paste(f5$sample, f5$method)))
 fd <- fd[order(fd$sample != "parasitism1", fd$condition_set, match(fd$method, names(role))), ]
 wcsv(fd, "full_data_all_methods.csv")
 

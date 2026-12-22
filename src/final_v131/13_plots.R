@@ -8,6 +8,8 @@
 #  * RevFigS_bulk_granularity_{parasitism,grafting}: as in
 #    src/revision_summary.R (d), undefined I = 2 guided-PLS rows shown as
 #    "not rankable" on the axis, never as a value.
+#  * RevFigS_bulk_category_weight: as in src/revision_summary.R (e), with the
+#    corrected wol / wt labels (tables/category_contribution.csv, 16b).
 # Every plotted number is read back from the built plot and compared with
 # the table (plotdata_check.csv).
 # Runs in docker://koki/guidedpls-experiments:20230502 (ggplot2 3.4.2).
@@ -155,6 +157,22 @@ for(s in FIG5D_SAMPLES){
     write.csv(pdat, file.path(pdd, sprintf("RevFigS_bulk_granularity_%s.csv", slab[s])), row.names=FALSE)
     save2(g, paste0("RevFigS_bulk_granularity_", slab[s]), 9, 8.5)
 }
+####################################
+# Category weights (replaces RevFigS_bulk_category_weight; design of
+# src/revision_summary.R (e) unchanged, only the corrected wol / wt labels)
+####################################
+ct <- read_csv_q(file.path(td, "category_contribution.csv"))
+stopifnot(nrow(ct) == 36, !any(ct$category[ct$sample == "parasitism1"] == "wt" &
+    ct$n_At[ct$sample == "parasitism1"] != 20))
+g <- ggplot(ct, aes(x=n_pair, y=weight_share, label=category, colour=Y_definition)) +
+    geom_point(size=2) + geom_text(size=2.6, vjust=-0.7, show.legend=FALSE) +
+    facet_wrap(~ sample, scales="free") + th + theme(axis.text.x=element_text(angle=0), legend.position="bottom") +
+    xlab("n_At x n_Pj (same-label sample pairs)") + ylab("share of ||a_c|| ||b_c|| in C = sum_c a_c b_c^T")
+b <- ggplot_build(g)
+chk("category weight", sort(b$data[[1]]$y), sort(ct$weight_share))
+write.csv(ct[, c("sample", "Y_definition", "category", "category_Pj", "n_pair", "weight_share")],
+    file.path(pdd, "RevFigS_bulk_category_weight.csv"), row.names=FALSE)
+save2(g, "RevFigS_bulk_category_weight", 10, 5)
 write.csv(do.call(rbind, checks), file.path(pdd, "plotdata_check.csv"), row.names=FALSE)
 cat(sum(sapply(checks, `[[`, "pass")), "/", length(checks), "plot checks passed\n")
 writeLines(c(format(Sys.time()), R.version.string, paste("ggplot2", packageVersion("ggplot2")),

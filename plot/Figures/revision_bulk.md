@@ -194,10 +194,14 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
   - 種内手法・RBH-PLS に対する差
   - 種内手法・RBH-PLS にはラベル情報が無い（RBH-PLS、PCA）か、種間の対応が無い。この点で比較は非対称。
 - 共培養・接木のライブラリは両種で共有されている（ライブラリ単位で部分的に対応がある）。どの手法もこの対応を使っていないが、完全に unpaired なデータとは言えない。R2-2 と同じ論点。
+  - At のみ / Pj のみ / 共有: parasitism 19 / 12 / 26、grafting 4 / 4 / 32。
+  - 対応を使っていないことは、Pj の ID を付け替えて並びを変える検査で確認した（`docs/final_revision_v131.md` §13.2）。
 
 ## 7. 既存コード・データについて確認が必要な点（変更はしていない）
 
-1. `preprocess_parasitism1.R`: `Y_*_wol` の列名が実際の中身と入れ替わっている（列 "wt" に wol サンプルが入っている）。DEG（`deg.R`）は正しいサンプルを使っているので結果には影響しないが、図のラベルは確認が必要。また Pj 単独培養（宿主なし）が「非 wol」列に入っている。
+1. （2026-12-22 修正済み）`preprocess_parasitism1.R`: `Y_*_wol` の列名が実際の中身と入れ替わっていた（列 "wt" に wol サンプルが入っていた）。
+   - 列名を At `wol` / `wt`、Pj `wol` / `non_wol` に直した。Pj 単独培養（宿主なし、12 サンプル）は `non_wol` 側に入る。
+   - DEG、分解、FS、CFC は不変であることを確認した。カテゴリ寄与の表と図は修正版を `output/final_v131/`、`plot/Figures/final_v131/` に置いた。
 2. （2026-12-22 訂正済み）parasitism の寄生植物は *Phtheirospermum japonicum*。提供元の `data/naist/README.txt`（「Pj (コシオガマ、寄生植物)」）、遺伝子 ID `Pjv1_*`、RBH 表の README（「ArabidopsisとP.japonicum(コシオガマ)」）で確認し、`DataAvailability.md` と `README.md` を直した。
 3. 元の guided-PCA の評価は rank を超える次元（parasitism 5–7、grafting 9–11）を含む。これらは零空間のベクトルで数値的に任意なので、FS は再現しない（再計算すると parasitism で 0.095 ずれる）。k=4 版（またはランク内の次元だけ）への置き換えを推奨する。
 4. grafting の 0d と graft は同じ対比なので、本文の FS（0.77–0.80 など）は構造的に下がっている。merged 版の併記を推奨する。

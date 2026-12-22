@@ -1,0 +1,36 @@
+[PASS] DEG groups identical (deg.R and revision code, 10 comparisons) 
+[PASS] wol DEG group = exactly the samples whose name contains 'wol' At 25, Pj 15
+[PASS] main analysis: loadings, scores, cor, p, q identical (12 fields) 
+[PASS] main analysis: singular values identical 
+[PASS] main analysis: YX row names follow the new labels 
+[PASS] all 11 methods: FS / CFC / best conditions identical (old vs fixed labels) 
+[PASS] all methods: enrichment matrices identical 
+[PASS] Fig. 5d methods (parasitism): FS / CFC equal to the stored v1.3.1 values 
+                 method FS_new FS_stored absdiff_FS absdiff_CFC_index
+1            guided_pls 0.8440    0.8440  4.441e-16            0.0000
+2  guided_pls_classnorm 0.8873    0.8873  4.441e-16            0.0000
+3                aggpca 0.7023    0.7023  2.220e-16            0.0000
+4             aggpca_ls 0.6810    0.6810  3.331e-16            0.0000
+5        aggpca_genestd 0.8990    0.8990  2.220e-16            0.0000
+6            agg_pca_yx 0.8616    0.8616  3.331e-16            0.0000
+7         guided_pca_k4 0.6555    0.6555  0.000e+00            0.0000
+8        guided_pca_all 0.6847    0.6951  1.040e-02            0.2857
+9                   pca 0.7333    0.7333  3.331e-16            0.0000
+10              rbh_pls 0.5536    0.5536  2.220e-16            0.0000
+11   label_contrast_ref 0.7381    0.7381  4.441e-16            0.0000
+   absdiff_CFC_set same_best
+1        0.000e+00      TRUE
+2        0.000e+00      TRUE
+3        0.000e+00      TRUE
+4        0.000e+00      TRUE
+5        0.000e+00      TRUE
+6        0.000e+00      TRUE
+7        0.000e+00      TRUE
+8        4.441e-16     FALSE
+9        0.000e+00      TRUE
+10       0.000e+00      TRUE
+11       0.000e+00      TRUE
+[PASS] category contribution: every number equal to the v1.3.1 summary max |diff| = 4.8e-13
+[PASS] category contribution: only the wol / wt rows of parasitism are renamed (2 x 2 Y definitions) 
+[PASS] corrected labels match the sample names (n of 'wol' / other samples) At wol 25 / wt 20; Pj wol 15 / non_wol 23 (incl. 12 Pj without host)
+11 / 11 wol label checks passed

@@ -261,6 +261,8 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 - **評価条件の偏り**: grafting の 2d–6d は DEG が 0–25 しかなく、事実上評価できない。また 0d と graft は同じ対比である。
 - **データの偏り**: どちらも 1 実験・1 バッチで、群あたりの反復は 3–6。
 - **部分的な対応**: 共有ライブラリがあるので、データは完全な unpaired ではない（R2-2 と同じ論点）。どの手法もこの対応は使っていない。
+  - 内訳（At のみ / Pj のみ / 共有）: parasitism 19 / 12 / 26、grafting 4 / 4 / 32（`output/final_v131/tables/shared_libraries.csv`）。
+  - Pj のサンプル ID を付け替えて並びを逆にしても、全手法の荷重と FS・CFC は変わらなかった。LORO では共有ライブラリを両種から同時に除いている（`docs/final_revision_v131.md` §13.2）。
 
 ## 10. 論文に使える図表
 
@@ -273,7 +275,7 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 | 補足: 粒度（I = 2 の guided-PLS は「not rankable」） | `plot/Figures/final_v131/RevFigS_bulk_granularity_{parasitism,grafting}.{png,pdf}`（`plot/revision/` の旧版を置き換える） |
 | 補足: 全手法の全データ値と LORO の範囲 | `plot/revision/RevFig_bulk_comparison_loro.{png,pdf}` |
 | 補足: LORO ペア差 | `plot/revision/RevFigS_bulk_paired_difference_loro.{png,pdf}` |
-| 補足: カテゴリ重み | `plot/revision/RevFigS_bulk_category_weight.{png,pdf}` |
+| 補足: カテゴリ重み（wol / wt のラベルを修正した版） | `plot/Figures/final_v131/RevFigS_bulk_category_weight.{png,pdf}`（`plot/revision/` の旧版を置き換える） |
 | 補足: 不均衡 | `plot/revision/RevFigS_bulk_imbalance.{png,pdf}` |
 | 補足: 次元 × 条件の enrichment | `plot/revision/RevFigS_bulk_enrichment_heatmap_{parasitism,grafting}.{png,pdf}` |
 | 表: Fig. 5d の値 | `output/final_v131/tables/fig5d_main.csv` |
@@ -281,7 +283,9 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 | 表: 全データ（全手法、主・感度・参照の区別つき） | `output/final_v131/tables/full_data_all_methods.csv` |
 | 表: 粒度（出版用、NA と理由つき） | `output/final_v131/tables/granularity_publication.csv` |
 | 表: LORO | `output/revision/summary_loro.csv`、`summary_loro_paired_difference.csv` |
-| 表: 寄与・不均衡 | `output/revision/summary_{category_contribution,imbalance}.csv` |
+| 表: 寄与（ラベル修正済み） | `output/final_v131/tables/category_contribution.csv` |
+| 表: 不均衡 | `output/revision/summary_imbalance.csv` |
+| 表: 共有ライブラリ | `output/final_v131/tables/shared_libraries.csv`、`shared_library_membership.csv` |
 | 実行条件（k、遺伝子数） | `output/{sample}/revision/compare/method_conditions.csv` |
 | DEG 数 | `output/{sample}/revision/compare/deg_sizes.csv` |
 
@@ -293,7 +297,7 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 | R1-2 スコアの定義 | サンプルレベルとカテゴリレベルのスコアを区別 | revision_bulk.md §2 |
 | R1-5 / R2-5 FS・CFC の定義 | 式と解釈上の注意を記載。CFC_set を追加 | §2、§9 |
 | R1-7 / R2-1 粒度・不均衡 | 粒度スキーム、寄与の分解、不均衡シミュレーション | §7 |
-| R2-2 対応の有無 | 共有ライブラリの存在を明記（解析はしていない） | §9 |
+| R2-2 対応の有無 | 共有ライブラリの数を集計した。どの手法もサンプル対応を使わないことを、ID の付け替えで確認した | §9、final_revision_v131.md §13.2 |
 | R2-3 ベースライン | aggregated PCA（unit / LS）と感度版。CCA と MB-PLS は除外理由を記載 | §3、§4、§6 |
 | R3 エラーバー・p 値 | LORO 感度評価と、p 値を付けない理由 | §4、§5 |
 | R3 他手法 | 適用可能性を整理 | §6 |
@@ -305,7 +309,9 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 
 著者の確認が必要な点（コードは変更していない。詳細は revision_bulk.md §7）:
 
-1. `preprocess_parasitism1.R` で、`Y_*_wol` の列名と中身が入れ替わっている。図のラベルだけの問題で、DEG と数値には影響しない。
+1. （2026-12-22 修正済み）`preprocess_parasitism1.R` で、`Y_*_wol` の列名と中身が入れ替わっていた。
+   - 列の値と順序はそのままで、名前を At `wol` / `wt`、Pj `wol` / `non_wol` に直した。Pj の `non_wol` には、宿主なしの 12 サンプルが入る。
+   - DEG、分解、FS、CFC が不変であることを確認し、カテゴリ寄与の表と図のラベルを直した（final_revision_v131.md §13.1）。
 2. （2026-12-22 に訂正）parasitism の寄生植物は *Phtheirospermum japonicum*（コシオガマ）。提供元の `data/naist/README.txt`、遺伝子 ID（`Pjv1_*`）、RBH 表の README で確認し、`DataAvailability.md` と `README.md` の *Phelipanche aegyptiaca* を直した。
 3. （対応済み）Fig. 5d は guided-PCA を k = 4 版にした。
 4. （対応済み）grafting の merged 版は主図に混ぜず、補足表 `suppl_grafting_merged_duplicates.csv` に分けた。

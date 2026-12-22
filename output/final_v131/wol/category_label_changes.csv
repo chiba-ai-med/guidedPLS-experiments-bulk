@@ -1,0 +1,5 @@
+"sample","Y_definition","category_old","category_new","category_Pj_old","category_Pj_new"
+"parasitism1","original_sum","wt","wol","wt","wol"
+"parasitism1","original_sum","wol","wt","wol","non_wol"
+"parasitism1","class_size_normalised","wt","wol","wt","wol"
+"parasitism1","class_size_normalised","wol","wt","wol","non_wol"

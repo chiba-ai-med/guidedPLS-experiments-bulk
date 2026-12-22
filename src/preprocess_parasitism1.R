@@ -94,7 +94,11 @@ rownames(Y_At_wol) <- colnames(X_At)
 rownames(Y_At_parasm) <- colnames(X_At)
 
 colnames(Y_At_time) <- c("1d", "3d", "7d")
-colnames(Y_At_wol) <- c("wt", "wol")
+# Column 1 = wol host (sample name contains "wol"), column 2 = Col-0 host
+# (wild type). Until 2026-12-22 these were named c("wt", "wol"), i.e. the
+# names were swapped; values and column order are unchanged (src/deg.R and
+# src/revision_functions.R use column 1 = wol).
+colnames(Y_At_wol) <- c("wol", "wt")
 colnames(Y_At_parasm) <- c("wPj", "woPj")
 
 Y_At_time[grep("1d", rownames(Y_At_time)), 1] <- 1
@@ -123,7 +127,10 @@ rownames(Y_Pj_wol) <- colnames(X_Pj)
 rownames(Y_Pj_parasm) <- colnames(X_Pj)
 
 colnames(Y_Pj_time) <- c("1d", "3d", "7d")
-colnames(Y_Pj_wol) <- c("wt", "wol")
+# Column 1 = Pj on a wol host, column 2 = all other Pj samples: Pj on Col-0
+# (11) and Pj grown without a host (12), hence "non_wol" rather than "wt".
+# Names were c("wt", "wol") (swapped) until 2026-12-22; values unchanged.
+colnames(Y_Pj_wol) <- c("wol", "non_wol")
 colnames(Y_Pj_parasm) <- c("wAt", "woAt")
 
 Y_Pj_time[grep("1d", rownames(Y_Pj_time)), 1] <- 1
