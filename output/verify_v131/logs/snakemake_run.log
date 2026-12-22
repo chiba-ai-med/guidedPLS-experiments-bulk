@@ -1,0 +1,754 @@
+Building DAG of jobs...
+Pulling singularity image docker://ghcr.io/rikenbit/guidedpls:e6c1678.
+Using shell: /usr/bin/bash
+Provided cores: 8
+Rules claiming more threads will be scaled down.
+Job stats:
+job               count    min threads    max threads
+--------------  -------  -------------  -------------
+baseline_check        1              1              1
+compare_tables        1              1              1
+deg_sets              2              1              1
+full                  2              1              1
+loro_compare          1              1              1
+loro_deg             16              1              1
+loro_fit             16              1              1
+metadata              4              1              1
+shadow                1              1              1
+small                 1              1              1
+summary               1              1              1
+timing                1              8              8
+verify_all            1              1              1
+total                48              1              8
+
+Select jobs to execute...
+
+[Tue Dec 22 13:01:54 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_7.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_7.log
+    jobid: 20
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_7.done
+    wildcards: sample=parasitism1, chunk=7
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+
+[Tue Dec 22 13:01:54 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_6.done
+    log: output/verify_v131/logs/loro_deg_grafting_6.log
+    jobid: 34
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_6.done
+    wildcards: sample=grafting, chunk=6
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+
+[Tue Dec 22 13:01:54 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_3.done
+    log: output/verify_v131/logs/loro_deg_grafting_3.log
+    jobid: 28
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_3.done
+    wildcards: sample=grafting, chunk=3
+    resources: tmpdir=/tmp
+
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:01:54 2026]
+rule small:
+    output: output/verify_v131/small/small_first_failure.csv
+    log: output/verify_v131/logs/small.log
+    jobid: 1
+    reason: Missing output files: output/verify_v131/small/small_first_failure.csv
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+
+[Tue Dec 22 13:01:54 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_1.done
+    log: output/verify_v131/logs/loro_deg_grafting_1.log
+    jobid: 24
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_1.done
+    wildcards: sample=grafting, chunk=1
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+
+[Tue Dec 22 13:01:54 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_2.done
+    log: output/verify_v131/logs/loro_deg_grafting_2.log
+    jobid: 26
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_2.done
+    wildcards: sample=grafting, chunk=2
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+
+[Tue Dec 22 13:01:54 2026]
+rule deg_sets:
+    output: output/verify_v131/deg_sets/grafting.rds
+    log: output/verify_v131/logs/deg_sets_grafting.log
+    jobid: 5
+    reason: Missing output files: output/verify_v131/deg_sets/grafting.rds
+    wildcards: sample=grafting
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+
+[Tue Dec 22 13:01:54 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_4.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_4.log
+    jobid: 14
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_4.done
+    wildcards: sample=parasitism1, chunk=4
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:01:55 2026]
+Finished job 5.
+1 of 48 steps (2%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:01:55 2026]
+rule metadata:
+    input: output/verify_v131/deg_sets/grafting.rds
+    output: output/verify_v131/metadata/grafting/v131/granularity_metrics.csv
+    log: output/verify_v131/logs/metadata_grafting_v131.log
+    jobid: 45
+    reason: Missing output files: output/verify_v131/metadata/grafting/v131/granularity_metrics.csv; Input files updated by another job: output/verify_v131/deg_sets/grafting.rds
+    wildcards: sample=grafting, version=v131
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:01:56 2026]
+Finished job 1.
+2 of 48 steps (4%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:01:56 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_2.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_2.log
+    jobid: 10
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_2.done
+    wildcards: sample=parasitism1, chunk=2
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:02:05 2026]
+Finished job 45.
+3 of 48 steps (6%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:02:05 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_8.done
+    log: output/verify_v131/logs/loro_deg_grafting_8.log
+    jobid: 38
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_8.done
+    wildcards: sample=grafting, chunk=8
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:00 2026]
+Finished job 20.
+4 of 48 steps (8%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:00 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_3.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_3.log
+    jobid: 12
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_3.done
+    wildcards: sample=parasitism1, chunk=3
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:01 2026]
+Finished job 14.
+5 of 48 steps (10%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:01 2026]
+rule deg_sets:
+    output: output/verify_v131/deg_sets/parasitism1.rds
+    log: output/verify_v131/logs/deg_sets_parasitism1.log
+    jobid: 3
+    reason: Missing output files: output/verify_v131/deg_sets/parasitism1.rds
+    wildcards: sample=parasitism1
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:02 2026]
+Finished job 3.
+6 of 48 steps (12%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:02 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_7.done
+    log: output/verify_v131/logs/loro_deg_grafting_7.log
+    jobid: 36
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_7.done
+    wildcards: sample=grafting, chunk=7
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:02 2026]
+Finished job 10.
+7 of 48 steps (15%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:02 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_7.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_7.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_7.log
+    jobid: 19
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_7.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_7.done
+    wildcards: sample=parasitism1, chunk=7
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:08 2026]
+Finished job 19.
+8 of 48 steps (17%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:08 2026]
+rule full:
+    input: output/verify_v131/deg_sets/parasitism1.rds
+    output: output/verify_v131/full/parasitism1/numeric.csv, output/verify_v131/full/parasitism1/compare_metrics_v131.csv, output/verify_v131/full/parasitism1/compare_enrichment_diff.csv
+    log: output/verify_v131/logs/full_parasitism1.log
+    jobid: 2
+    reason: Missing output files: output/verify_v131/full/parasitism1/numeric.csv, output/verify_v131/full/parasitism1/compare_metrics_v131.csv; Input files updated by another job: output/verify_v131/deg_sets/parasitism1.rds
+    wildcards: sample=parasitism1
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:17 2026]
+Finished job 28.
+9 of 48 steps (19%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:18 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_8.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_8.log
+    jobid: 22
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_8.done
+    wildcards: sample=parasitism1, chunk=8
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:18 2026]
+Finished job 24.
+10 of 48 steps (21%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:18 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_1.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_1.log
+    jobid: 8
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_1.done
+    wildcards: sample=parasitism1, chunk=1
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:18 2026]
+Finished job 34.
+11 of 48 steps (23%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:18 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_6.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_6.csv
+    log: output/verify_v131/logs/loro_fit_grafting_6.log
+    jobid: 33
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_6.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_6.done
+    wildcards: sample=grafting, chunk=6
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:18 2026]
+Finished job 26.
+12 of 48 steps (25%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:18 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_2.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_2.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_2.log
+    jobid: 9
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_2.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_2.done
+    wildcards: sample=parasitism1, chunk=2
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:19 2026]
+Finished job 2.
+13 of 48 steps (27%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:19 2026]
+rule metadata:
+    input: output/verify_v131/deg_sets/parasitism1.rds
+    output: output/verify_v131/metadata/parasitism1/oldrerun/granularity_metrics.csv
+    log: output/verify_v131/logs/metadata_parasitism1_oldrerun.log
+    jobid: 42
+    reason: Missing output files: output/verify_v131/metadata/parasitism1/oldrerun/granularity_metrics.csv; Input files updated by another job: output/verify_v131/deg_sets/parasitism1.rds
+    wildcards: sample=parasitism1, version=oldrerun
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:22 2026]
+Finished job 42.
+14 of 48 steps (29%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:22 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_4.done
+    log: output/verify_v131/logs/loro_deg_grafting_4.log
+    jobid: 30
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_4.done
+    wildcards: sample=grafting, chunk=4
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:24 2026]
+Finished job 33.
+15 of 48 steps (31%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:24 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_1.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_1.csv
+    log: output/verify_v131/logs/loro_fit_grafting_1.log
+    jobid: 23
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_1.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_1.done
+    wildcards: sample=grafting, chunk=1
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:24 2026]
+Finished job 9.
+16 of 48 steps (33%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:24 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_5.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_5.log
+    jobid: 16
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_5.done
+    wildcards: sample=parasitism1, chunk=5
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:29 2026]
+Finished job 38.
+17 of 48 steps (35%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:29 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_8.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_8.csv
+    log: output/verify_v131/logs/loro_fit_grafting_8.log
+    jobid: 37
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_8.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_8.done
+    wildcards: sample=grafting, chunk=8
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:29 2026]
+Finished job 23.
+18 of 48 steps (38%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:29 2026]
+rule metadata:
+    input: output/verify_v131/deg_sets/grafting.rds
+    output: output/verify_v131/metadata/grafting/oldrerun/granularity_metrics.csv
+    log: output/verify_v131/logs/metadata_grafting_oldrerun.log
+    jobid: 44
+    reason: Missing output files: output/verify_v131/metadata/grafting/oldrerun/granularity_metrics.csv; Input files updated by another job: output/verify_v131/deg_sets/grafting.rds
+    wildcards: sample=grafting, version=oldrerun
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:34 2026]
+Finished job 37.
+19 of 48 steps (40%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:34 2026]
+rule metadata:
+    input: output/verify_v131/deg_sets/parasitism1.rds
+    output: output/verify_v131/metadata/parasitism1/v131/granularity_metrics.csv
+    log: output/verify_v131/logs/metadata_parasitism1_v131.log
+    jobid: 43
+    reason: Missing output files: output/verify_v131/metadata/parasitism1/v131/granularity_metrics.csv; Input files updated by another job: output/verify_v131/deg_sets/parasitism1.rds
+    wildcards: sample=parasitism1, version=v131
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:38 2026]
+Finished job 43.
+20 of 48 steps (42%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:38 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_3.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_3.csv
+    log: output/verify_v131/logs/loro_fit_grafting_3.log
+    jobid: 27
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_3.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_3.done
+    wildcards: sample=grafting, chunk=3
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:39 2026]
+Finished job 44.
+21 of 48 steps (44%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:39 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_4.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_4.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_4.log
+    jobid: 13
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_4.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_4.done
+    wildcards: sample=parasitism1, chunk=4
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:03:43 2026]
+Finished job 27.
+22 of 48 steps (46%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:43 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/grafting/chunk_5.done
+    log: output/verify_v131/logs/loro_deg_grafting_5.log
+    jobid: 32
+    reason: Missing output files: output/verify_v131/loro_deg/grafting/chunk_5.done
+    wildcards: sample=grafting, chunk=5
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:03:45 2026]
+Finished job 13.
+23 of 48 steps (48%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:03:45 2026]
+rule loro_deg:
+    output: output/verify_v131/loro_deg/parasitism1/chunk_6.done
+    log: output/verify_v131/logs/loro_deg_parasitism1_6.log
+    jobid: 18
+    reason: Missing output files: output/verify_v131/loro_deg/parasitism1/chunk_6.done
+    wildcards: sample=parasitism1, chunk=6
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:04:07 2026]
+Finished job 12.
+24 of 48 steps (50%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:07 2026]
+rule full:
+    input: output/verify_v131/deg_sets/grafting.rds
+    output: output/verify_v131/full/grafting/numeric.csv, output/verify_v131/full/grafting/compare_metrics_v131.csv, output/verify_v131/full/grafting/compare_enrichment_diff.csv
+    log: output/verify_v131/logs/full_grafting.log
+    jobid: 4
+    reason: Missing output files: output/verify_v131/full/grafting/numeric.csv, output/verify_v131/full/grafting/compare_metrics_v131.csv; Input files updated by another job: output/verify_v131/deg_sets/grafting.rds
+    wildcards: sample=grafting
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:17 2026]
+Finished job 4.
+25 of 48 steps (52%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:17 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_2.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_2.csv
+    log: output/verify_v131/logs/loro_fit_grafting_2.log
+    jobid: 25
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_2.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_2.done
+    wildcards: sample=grafting, chunk=2
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:23 2026]
+Finished job 25.
+26 of 48 steps (54%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:23 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_3.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_3.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_3.log
+    jobid: 11
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_3.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_3.done
+    wildcards: sample=parasitism1, chunk=3
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:24 2026]
+Finished job 22.
+27 of 48 steps (56%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:24 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_8.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_8.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_8.log
+    jobid: 21
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_8.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_8.done
+    wildcards: sample=parasitism1, chunk=8
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:26 2026]
+Finished job 36.
+28 of 48 steps (58%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:26 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_7.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_7.csv
+    log: output/verify_v131/logs/loro_fit_grafting_7.log
+    jobid: 35
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_7.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_7.done
+    wildcards: sample=grafting, chunk=7
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:28 2026]
+Finished job 11.
+29 of 48 steps (60%) done
+[Tue Dec 22 13:04:30 2026]
+Finished job 21.
+30 of 48 steps (62%) done
+[Tue Dec 22 13:04:30 2026]
+Finished job 16.
+31 of 48 steps (65%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:30 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_5.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_5.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_5.log
+    jobid: 15
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_5.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_5.done
+    wildcards: sample=parasitism1, chunk=5
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:31 2026]
+Finished job 35.
+32 of 48 steps (67%) done
+[Tue Dec 22 13:04:34 2026]
+Finished job 8.
+33 of 48 steps (69%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:34 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_1.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_1.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_1.log
+    jobid: 7
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_1.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_1.done
+    wildcards: sample=parasitism1, chunk=1
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:36 2026]
+Finished job 15.
+34 of 48 steps (71%) done
+[Tue Dec 22 13:04:41 2026]
+Finished job 7.
+35 of 48 steps (73%) done
+[Tue Dec 22 13:04:46 2026]
+Finished job 30.
+36 of 48 steps (75%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:46 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_4.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_4.csv
+    log: output/verify_v131/logs/loro_fit_grafting_4.log
+    jobid: 29
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_4.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_4.done
+    wildcards: sample=grafting, chunk=4
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:51 2026]
+Finished job 18.
+37 of 48 steps (77%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:04:51 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/parasitism1/chunk_6.done
+    output: output/verify_v131/loro_fit/parasitism1/metrics_chunk_6.csv
+    log: output/verify_v131/logs/loro_fit_parasitism1_6.log
+    jobid: 17
+    reason: Missing output files: output/verify_v131/loro_fit/parasitism1/metrics_chunk_6.csv; Input files updated by another job: output/verify_v131/loro_deg/parasitism1/chunk_6.done
+    wildcards: sample=parasitism1, chunk=6
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:04:51 2026]
+Finished job 29.
+38 of 48 steps (79%) done
+[Tue Dec 22 13:04:57 2026]
+Finished job 17.
+39 of 48 steps (81%) done
+[Tue Dec 22 13:05:07 2026]
+Finished job 32.
+40 of 48 steps (83%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:05:07 2026]
+rule loro_fit:
+    input: output/verify_v131/loro_deg/grafting/chunk_5.done
+    output: output/verify_v131/loro_fit/grafting/metrics_chunk_5.csv
+    log: output/verify_v131/logs/loro_fit_grafting_5.log
+    jobid: 31
+    reason: Missing output files: output/verify_v131/loro_fit/grafting/metrics_chunk_5.csv; Input files updated by another job: output/verify_v131/loro_deg/grafting/chunk_5.done
+    wildcards: sample=grafting, chunk=5
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:05:12 2026]
+Finished job 31.
+41 of 48 steps (85%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:05:12 2026]
+rule loro_compare:
+    input: output/verify_v131/loro_fit/parasitism1/metrics_chunk_1.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_2.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_3.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_4.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_5.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_6.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_7.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_8.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_1.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_2.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_3.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_4.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_5.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_6.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_7.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_8.csv
+    output: output/verify_v131/loro_compare/loro_summary.csv, output/verify_v131/loro_compare/parasitism1/loro_metrics.csv, output/verify_v131/loro_compare/grafting/loro_metrics.csv
+    log: output/verify_v131/logs/loro_compare.log
+    jobid: 6
+    reason: Missing output files: output/verify_v131/loro_compare/loro_summary.csv, output/verify_v131/loro_compare/parasitism1/loro_metrics.csv, output/verify_v131/loro_compare/grafting/loro_metrics.csv; Input files updated by another job: output/verify_v131/loro_fit/grafting/metrics_chunk_7.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_6.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_2.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_4.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_1.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_3.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_5.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_5.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_6.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_7.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_2.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_3.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_8.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_4.csv, output/verify_v131/loro_fit/grafting/metrics_chunk_8.csv, output/verify_v131/loro_fit/parasitism1/metrics_chunk_1.csv
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:05:14 2026]
+Finished job 6.
+42 of 48 steps (88%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:05:14 2026]
+rule shadow:
+    input: output/verify_v131/full/parasitism1/compare_metrics_v131.csv, output/verify_v131/full/grafting/compare_metrics_v131.csv, output/verify_v131/loro_compare/parasitism1/loro_metrics.csv, output/verify_v131/loro_compare/grafting/loro_metrics.csv, output/verify_v131/metadata/parasitism1/oldrerun/granularity_metrics.csv, output/verify_v131/metadata/parasitism1/v131/granularity_metrics.csv, output/verify_v131/metadata/grafting/oldrerun/granularity_metrics.csv, output/verify_v131/metadata/grafting/v131/granularity_metrics.csv
+    output: output/verify_v131/shadow/provenance.csv
+    log: output/verify_v131/logs/shadow.log
+    jobid: 41
+    reason: Missing output files: output/verify_v131/shadow/provenance.csv; Input files updated by another job: output/verify_v131/full/grafting/compare_metrics_v131.csv, output/verify_v131/metadata/parasitism1/oldrerun/granularity_metrics.csv, output/verify_v131/metadata/grafting/oldrerun/granularity_metrics.csv, output/verify_v131/full/parasitism1/compare_metrics_v131.csv, output/verify_v131/metadata/grafting/v131/granularity_metrics.csv, output/verify_v131/loro_compare/parasitism1/loro_metrics.csv, output/verify_v131/metadata/parasitism1/v131/granularity_metrics.csv, output/verify_v131/loro_compare/grafting/loro_metrics.csv
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:05:15 2026]
+Finished job 41.
+43 of 48 steps (90%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:05:15 2026]
+rule summary:
+    input: output/verify_v131/shadow/provenance.csv
+    output: output/verify_v131/summary/summary_full_data.csv
+    log: output/verify_v131/logs/summary.log
+    jobid: 40
+    reason: Missing output files: output/verify_v131/summary/summary_full_data.csv; Input files updated by another job: output/verify_v131/shadow/provenance.csv
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/6ee6d099860e235837e9a570a4450cb5.simg
+[Tue Dec 22 13:05:21 2026]
+Finished job 40.
+44 of 48 steps (92%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:05:21 2026]
+rule compare_tables:
+    input: output/verify_v131/summary/summary_full_data.csv
+    output: output/verify_v131/tables_compare_overview.csv
+    log: output/verify_v131/logs/compare_tables.log
+    jobid: 39
+    reason: Missing output files: output/verify_v131/tables_compare_overview.csv; Input files updated by another job: output/verify_v131/summary/summary_full_data.csv
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:05:21 2026]
+Finished job 39.
+45 of 48 steps (94%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:05:21 2026]
+rule timing:
+    input: output/verify_v131/tables_compare_overview.csv, output/verify_v131/small/small_first_failure.csv
+    output: output/verify_v131/timing/timing_summary.csv
+    log: output/verify_v131/logs/timing.log
+    jobid: 46
+    reason: Missing output files: output/verify_v131/timing/timing_summary.csv; Input files updated by another job: output/verify_v131/tables_compare_overview.csv, output/verify_v131/small/small_first_failure.csv
+    threads: 8
+    resources: tmpdir=/tmp
+
+Activating singularity image /home/koki/Dev/guidedPLS-experiments-bulk/.snakemake/singularity/43449a7aa5fda1c05ec70b0af93a01d6.simg
+[Tue Dec 22 13:08:47 2026]
+Finished job 46.
+46 of 48 steps (96%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:08:47 2026]
+rule baseline_check:
+    input: output/verify_v131/timing/timing_summary.csv
+    output: output/verify_v131/env/baseline_sha256_check.txt
+    jobid: 47
+    reason: Missing output files: output/verify_v131/env/baseline_sha256_check.txt; Input files updated by another job: output/verify_v131/timing/timing_summary.csv
+    resources: tmpdir=/tmp
+
+[Tue Dec 22 13:08:47 2026]
+Finished job 47.
+47 of 48 steps (98%) done
+Select jobs to execute...
+
+[Tue Dec 22 13:08:47 2026]
+localrule verify_all:
+    input: output/verify_v131/small/small_first_failure.csv, output/verify_v131/full/parasitism1/numeric.csv, output/verify_v131/full/grafting/numeric.csv, output/verify_v131/loro_compare/loro_summary.csv, output/verify_v131/tables_compare_overview.csv, output/verify_v131/timing/timing_summary.csv, output/verify_v131/env/baseline_sha256_check.txt
+    jobid: 0
+    reason: Input files updated by another job: output/verify_v131/full/grafting/numeric.csv, output/verify_v131/env/baseline_sha256_check.txt, output/verify_v131/small/small_first_failure.csv, output/verify_v131/tables_compare_overview.csv, output/verify_v131/loro_compare/loro_summary.csv, output/verify_v131/timing/timing_summary.csv, output/verify_v131/full/parasitism1/numeric.csv
+    resources: tmpdir=/tmp
+
+[Tue Dec 22 13:08:47 2026]
+Finished job 0.
+48 of 48 steps (100%) done
+Complete log: .snakemake/log/2026-12-22T130148.050453.snakemake.log

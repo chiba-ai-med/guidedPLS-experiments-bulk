@@ -1,0 +1,5 @@
+"sample","comparison","n_rows","n_all_ok","max_FS_absdiff","n_FS_exceed","n_CFC_index_diff","n_CFC_set_diff","n_best_At_diff","n_best_Pj_diff"
+"grafting","stored_vs_oldrerun",320,318,0.00974006541023997,2,0,0,2,0
+"parasitism1","stored_vs_oldrerun",228,228,9.99200722162641e-16,0,0,0,0,0
+"grafting","stored_vs_v131",320,320,9.99200722162641e-16,0,0,0,0,0
+"parasitism1","stored_vs_v131",228,228,9.99200722162641e-16,0,0,0,0,0

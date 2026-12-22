@@ -1,0 +1,63 @@
+              case          n_checks n_fail n_raw_sign_only
+k1            k1            70       0       6             
+multilabel_k3 multilabel_k3 70       0      12             
+rankdef_k4    rankdef_k4    55       1      14             
+              failing                                                                                                                                                                                                                                                                                                                      
+k1            :                                                                                                                                                                                                                                                                                                                            
+multilabel_k3 :                                                                                                                                                                                                                                                                                                                            
+rankdef_k4    aggpca_ls_ERROR:old: system is computationally singular: reciprocal condition number = 1.03108e-16 | new: k = 4 is not available with proj = "ls": The leading 4 loading columns are column-rank deficient in at least one group, so the LS projection (L^T L)^{-1} is undefined for k > 3. Use 1 <= k <= 3 or proj = "unit".
+            case                            stage order_identity
+1  multilabel_k3       rev_decomp_old_vs_explicit           TRUE
+2  multilabel_k3       rev_decomp_new_vs_explicit           TRUE
+3  multilabel_k3            rev_decomp_old_vs_new           TRUE
+4  multilabel_k3 main_decomp_oldirlba_vs_explicit           TRUE
+5  multilabel_k3      main_decomp_new_vs_explicit           TRUE
+6  multilabel_k3           main_decomp_old_vs_new           TRUE
+7  multilabel_k3                    aggpca_unit_L           TRUE
+8  multilabel_k3                      aggpca_ls_L           TRUE
+9             k1       rev_decomp_old_vs_explicit           TRUE
+10            k1       rev_decomp_new_vs_explicit           TRUE
+11            k1            rev_decomp_old_vs_new           TRUE
+12            k1 main_decomp_oldirlba_vs_explicit           TRUE
+13            k1      main_decomp_new_vs_explicit           TRUE
+14            k1           main_decomp_old_vs_new           TRUE
+15            k1                    aggpca_unit_L           TRUE
+16            k1                      aggpca_ls_L           TRUE
+17    rankdef_k4       rev_decomp_old_vs_explicit           TRUE
+18    rankdef_k4       rev_decomp_new_vs_explicit           TRUE
+19    rankdef_k4            rev_decomp_old_vs_new           TRUE
+20    rankdef_k4 main_decomp_oldirlba_vs_explicit           TRUE
+21    rankdef_k4      main_decomp_new_vs_explicit           TRUE
+22    rankdef_k4           main_decomp_old_vs_new           TRUE
+23    rankdef_k4                    aggpca_unit_L           TRUE
+24 multilabel_k3             public_api_svd_vs_qr           TRUE
+25            k1             public_api_svd_vs_qr           TRUE
+26    rankdef_k4             public_api_svd_vs_qr           TRUE
+   min_abs_cos_matched n_null_components min_rel_gap_sv_new
+1           1.00000000                 0          0.3632659
+2           1.00000000                 0          0.3632659
+3           1.00000000                 0          0.3632659
+4           1.00000000                 0          0.3632659
+5           1.00000000                 0          0.3632659
+6           1.00000000                 0          0.3632659
+7           1.00000000                 0          0.2073865
+8           1.00000000                 0          0.2073865
+9           1.00000000                 0                 NA
+10          1.00000000                 0                 NA
+11          1.00000000                 0                 NA
+12          1.00000000                 0                 NA
+13          1.00000000                 0                 NA
+14          1.00000000                 0                 NA
+15          1.00000000                 0                 NA
+16          1.00000000                 0                 NA
+17          0.07863338                 1          0.2031981
+18          0.17407614                 1          0.2031981
+19          0.11433052                 1          0.2031981
+20          0.14957600                 1          0.2031981
+21          0.17407614                 1          0.2031981
+22          0.07044880                 1          0.2031981
+23          1.00000000                 0          0.1160010
+24          1.00000000                 0          0.3612817
+25          1.00000000                 0                 NA
+26          1.00000000                 0          0.1854590
+done

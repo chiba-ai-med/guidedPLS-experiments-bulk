@@ -1,0 +1,132 @@
+                 analysis      sample                env
+        compare_full_data parasitism1 original_container
+ main_and_compare_numeric parasitism1 original_container
+ main_and_compare_numeric parasitism1 original_container
+              main_FS_CFC parasitism1 original_container
+        compare_full_data parasitism1               ghcr
+ main_and_compare_numeric parasitism1               ghcr
+ main_and_compare_numeric parasitism1               ghcr
+              main_FS_CFC parasitism1               ghcr
+                     loro parasitism1 original_container
+                     loro parasitism1 original_container
+                     loro parasitism1               ghcr
+                     loro parasitism1               ghcr
+      granularity_metrics parasitism1 original_container
+      granularity_metrics parasitism1 original_container
+      granularity_metrics parasitism1               ghcr
+      granularity_metrics parasitism1               ghcr
+      granularity_metrics parasitism1 original_container
+     granularity_spectrum parasitism1 original_container
+     granularity_spectrum parasitism1 original_container
+     granularity_spectrum parasitism1               ghcr
+     granularity_spectrum parasitism1               ghcr
+     granularity_spectrum parasitism1 original_container
+    category_contribution parasitism1 original_container
+    category_contribution parasitism1 original_container
+    category_contribution parasitism1               ghcr
+    category_contribution parasitism1               ghcr
+    category_contribution parasitism1 original_container
+        compare_full_data    grafting original_container
+ main_and_compare_numeric    grafting original_container
+ main_and_compare_numeric    grafting original_container
+              main_FS_CFC    grafting original_container
+        compare_full_data    grafting               ghcr
+ main_and_compare_numeric    grafting               ghcr
+ main_and_compare_numeric    grafting               ghcr
+              main_FS_CFC    grafting               ghcr
+                     loro    grafting original_container
+                     loro    grafting original_container
+                     loro    grafting               ghcr
+                     loro    grafting               ghcr
+      granularity_metrics    grafting original_container
+      granularity_metrics    grafting original_container
+      granularity_metrics    grafting               ghcr
+      granularity_metrics    grafting               ghcr
+      granularity_metrics    grafting original_container
+     granularity_spectrum    grafting original_container
+     granularity_spectrum    grafting original_container
+     granularity_spectrum    grafting               ghcr
+     granularity_spectrum    grafting               ghcr
+     granularity_spectrum    grafting original_container
+    category_contribution    grafting original_container
+    category_contribution    grafting original_container
+    category_contribution    grafting               ghcr
+    category_contribution    grafting               ghcr
+    category_contribution    grafting original_container
+     imbalance_simulation    grafting original_container
+     imbalance_simulation    grafting original_container
+     imbalance_simulation    grafting               ghcr
+     imbalance_simulation    grafting               ghcr
+     imbalance_simulation    grafting original_container
+                               code n_rows n_missing n_rows_differ
+                             v1.3.1      4         0             0
+                             v1.3.1     33         0             0
+                           old code     31         0             0
+                             v1.3.1      9         0             0
+                             v1.3.1      4         0             0
+                             v1.3.1     33         0             0
+                           old code     31         0             0
+                             v1.3.1      9         0             0
+                           old code    228         0             0
+                             v1.3.1    228         0             0
+                           old code    228         0             0
+                             v1.3.1    228         0             0
+                           old code     24         0             0
+                             v1.3.1     24         0             1
+                           old code     24         0             4
+                             v1.3.1     24         0             4
+ unmodified src/revision_metadata.R     24         0             0
+                           old code     25         0             0
+                             v1.3.1     25         0             0
+                           old code     25         0             0
+                             v1.3.1     25         0             0
+ unmodified src/revision_metadata.R     25         0             0
+                           old code     14         0             0
+                             v1.3.1     14         0             0
+                           old code     14         0             0
+                             v1.3.1     14         0             0
+ unmodified src/revision_metadata.R     14         0             0
+                             v1.3.1      8         0             0
+                             v1.3.1     33         0             0
+                           old code     31         0             0
+                             v1.3.1      9         0             0
+                             v1.3.1      8         0             0
+                             v1.3.1     33         0             0
+                           old code     31         0             0
+                             v1.3.1      9         0             0
+                           old code    320         0             0
+                             v1.3.1    320         0             0
+                           old code    320         0             2
+                             v1.3.1    320         0             0
+                           old code     40         0             0
+                             v1.3.1     40         0             4
+                           old code     40         0             4
+                             v1.3.1     40         0             4
+ unmodified src/revision_metadata.R     40         0             0
+                           old code     30         0             0
+                             v1.3.1     30         0             0
+                           old code     30         0             0
+                             v1.3.1     30         0             0
+ unmodified src/revision_metadata.R     30         0             0
+                           old code     22         0             0
+                             v1.3.1     22         0             0
+                           old code     22         0             0
+                             v1.3.1     22         0             0
+ unmodified src/revision_metadata.R     22         0             0
+                           old code     80         0             0
+                             v1.3.1     80         0             2
+                           old code     80         0             2
+                             v1.3.1     80         0             2
+ unmodified src/revision_metadata.R     80         0             0
+
+Differing keys:
+- granularity_metrics / parasitism1 / original_container / v1.3.1: parasitism|guided_pls_classnorm|original
+- granularity_metrics / parasitism1 / ghcr / old code: parasitism|guided_pls|original ; parasitism|guided_pls_classnorm|original ; wol|guided_pls|original ; wol|guided_pls_classnorm|original
+- granularity_metrics / parasitism1 / ghcr / v1.3.1: parasitism|guided_pls|original ; parasitism|guided_pls_classnorm|original ; wol|guided_pls|original ; wol|guided_pls_classnorm|original
+- loro / grafting / ghcr / old code: L1_Gra14bo2.fq.sorted.bam|guided_pls|original ; L1_Gra14bo2.fq.sorted.bam|guided_pls|merged_duplicates
+- granularity_metrics / grafting / original_container / v1.3.1: graft|guided_pls|original ; graft|guided_pls|merged_duplicates ; graft|guided_pls_classnorm|original ; graft|guided_pls_classnorm|merged_duplicates
+- granularity_metrics / grafting / ghcr / old code: graft|guided_pls|original ; graft|guided_pls|merged_duplicates ; graft|guided_pls_classnorm|original ; graft|guided_pls_classnorm|merged_duplicates
+- granularity_metrics / grafting / ghcr / v1.3.1: graft|guided_pls|original ; graft|guided_pls|merged_duplicates ; graft|guided_pls_classnorm|original ; graft|guided_pls_classnorm|merged_duplicates
+- imbalance_simulation / grafting / original_container / v1.3.1: 1|guided_pls ; 20|guided_pls
+- imbalance_simulation / grafting / ghcr / old code: 1|guided_pls ; 20|guided_pls
+- imbalance_simulation / grafting / ghcr / v1.3.1: 1|guided_pls ; 20|guided_pls

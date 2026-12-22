@@ -1,0 +1,5 @@
+"sample","method","condition_set","FS_At","FS_Pj","FS","n_distinct_At","n_distinct_Pj","CFC_index","CFC_set","k","best_At","best_Pj"
+"parasitism1","guided_pls","original",0.851140638547797,0.836845907563064,0.843993273055431,4,4,1,1,4,"parasm;7d;wol;3d","parasm;7d;wol;3d"
+"parasitism1","guided_pls_classnorm","original",0.91007771489248,0.864596003909941,0.88733685940121,4,3,0.75,0.75,4,"parasm;1d;3d;wol","parasm;parasm;3d;wol"
+"parasitism1","aggpca","original",0.696976647419388,0.707607718796772,0.70229218310808,3,4,0.25,0.5,4,"7d;parasm;wol;parasm","7d;1d;parasm;3d"
+"parasitism1","aggpca_ls","original",0.695114513405427,0.666834376139129,0.680974444772278,4,3,0.25,0.5,4,"7d;1d;wol;parasm","parasm;parasm;wol;3d"

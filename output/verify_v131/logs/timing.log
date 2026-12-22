@@ -1,0 +1,51 @@
+parasitism1 main_decomposition done
+parasitism1 main_full done
+parasitism1 revision_decomposition done
+parasitism1 revision_fit done
+parasitism1 aggpca_unit done
+parasitism1 aggpca_ls done
+grafting main_decomposition done
+grafting main_full done
+grafting revision_decomposition done
+grafting revision_fit done
+grafting aggpca_unit done
+grafting aggpca_ls done
+      sample                   task n_reps n_inner_old n_inner_new
+    grafting              aggpca_ls      7          51          42
+    grafting            aggpca_unit      7          50          72
+    grafting     main_decomposition      7           1         501
+    grafting              main_full      7           1           1
+    grafting revision_decomposition      7         167         501
+    grafting           revision_fit      7          17          18
+ parasitism1              aggpca_ls      7          42          63
+ parasitism1            aggpca_unit      7          16          84
+ parasitism1     main_decomposition      7           1         167
+ parasitism1              main_full      7           1           1
+ parasitism1 revision_decomposition      7          63         501
+ parasitism1           revision_fit      7          18          19
+ old_median_sec  old_q25  old_q75 new_median_sec   new_q25   new_q75 saved_sec
+       0.010020 0.009990 0.010167      0.0120476 0.0120357 0.0121190 -0.002028
+       0.010080 0.010080 0.010220      0.0070833 0.0070833 0.0070972  0.002997
+       0.953000 0.921000 0.961500      0.0008902 0.0008792 0.0008922  0.952110
+       4.078000 4.071500 4.093500      3.1350000 3.1210000 3.1580000  0.943000
+       0.002641 0.002347 0.002653      0.0008782 0.0008762 0.0008882  0.001762
+       0.032235 0.030882 0.032412      0.0312222 0.0289722 0.0312778  0.001013
+       0.008810 0.008786 0.008893      0.0073333 0.0073333 0.0073571  0.001476
+       0.010187 0.010156 0.010187      0.0055000 0.0054881 0.0055119  0.004687
+       0.949000 0.945000 0.967000      0.0009281 0.0009281 0.0010659  0.948072
+       4.093000 4.082500 4.119000      3.1130000 3.0990000 3.1195000  0.980000
+       0.001714 0.001714 0.001722      0.0006407 0.0006407 0.0006427  0.001074
+       0.029500 0.028806 0.029556      0.0290000 0.0279211 0.0290263  0.000500
+ ratio_old_over_new
+             0.8317
+             1.4231
+          1070.5224
+             1.3008
+             3.0068
+             1.0324
+             1.2013
+             1.8523
+          1022.4710
+             1.3148
+             2.6756
+             1.0172

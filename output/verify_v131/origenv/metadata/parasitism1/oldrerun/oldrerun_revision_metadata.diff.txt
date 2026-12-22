@@ -1,0 +1,26 @@
+
+10c10
+< source("src/revision_functions.R")
+---
+> # (functions loaded by verify_lib.R)
+11c11
+< args <- commandArgs(trailingOnly=TRUE)
+---
+> args <- c(SAMPLE, OUTDIR)
+20c20
+< deg_at <- lapply(conds, function(c) rd("at", c)); names(deg_at) <- conds
+---
+> ds <- readRDS(file.path(VERIFY_ROOT, "deg_sets", paste0(sample, ".rds"))); stopifnot(identical(ds$conditions, conds)); deg_at <- ds$at
+21c21
+< deg_pj <- lapply(conds, function(c) rd("pj", c)); names(deg_pj) <- conds
+---
+> deg_pj <- ds$pj
+$status
+[1] 1
+
+$out
+[1] "10c10\n< source(\"src/revision_functions.R\")\n---\n> # (functions loaded by verify_lib.R)"                                                                                                                                            
+[2] "11c11\n< args <- commandArgs(trailingOnly=TRUE)\n---\n> args <- c(SAMPLE, OUTDIR)"                                                                                                                                                     
+[3] "20c20\n< deg_at <- lapply(conds, function(c) rd(\"at\", c)); names(deg_at) <- conds\n---\n> ds <- readRDS(file.path(VERIFY_ROOT, \"deg_sets\", paste0(sample, \".rds\"))); stopifnot(identical(ds$conditions, conds)); deg_at <- ds$at"
+[4] "21c21\n< deg_pj <- lapply(conds, function(c) rd(\"pj\", c)); names(deg_pj) <- conds\n---\n> deg_pj <- ds$pj"                                                                                                                           
+

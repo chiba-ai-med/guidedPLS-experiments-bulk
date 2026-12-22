@@ -1,0 +1,7 @@
+"case","proj","shared","name_At","name_Pj","n_At","n_Pj","k","rank","categories_used"
+"rankdef_k4","unit","cat01","1d","1d",9,6,4,4,"cat01;cat02;cat03;cat04;cat05;cat06"
+"rankdef_k4","unit","cat02","3d","3d",8,6,4,4,"cat01;cat02;cat03;cat04;cat05;cat06"
+"rankdef_k4","unit","cat03","7d","7d",5,6,4,4,"cat01;cat02;cat03;cat04;cat05;cat06"
+"rankdef_k4","unit","cat04","wPj","wAt",11,9,4,4,"cat01;cat02;cat03;cat04;cat05;cat06"
+"rankdef_k4","unit","cat05","woPj","woAt",11,9,4,4,"cat01;cat02;cat03;cat04;cat05;cat06"
+"rankdef_k4","unit","cat06","dupAt","dupPj",9,6,4,4,"cat01;cat02;cat03;cat04;cat05;cat06"

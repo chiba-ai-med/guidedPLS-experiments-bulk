@@ -1,0 +1,304 @@
+                 part                      comparison
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                  stored_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main                oldrerun_vs_v131
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+                 main              stored_vs_oldrerun
+            main_eval              stored_csv_vs_v131
+            main_eval stored_csv_vs_recomputed_stored
+           guided_pls                oldrerun_vs_v131
+           guided_pls                oldrerun_vs_v131
+           guided_pls                oldrerun_vs_v131
+           guided_pls                oldrerun_vs_v131
+           guided_pls                oldrerun_vs_v131
+           guided_pls                oldrerun_vs_v131
+           guided_pls                  stored_vs_v131
+           guided_pls                  stored_vs_v131
+           guided_pls              stored_vs_oldrerun
+           guided_pls              stored_vs_oldrerun
+ guided_pls_classnorm                oldrerun_vs_v131
+ guided_pls_classnorm                oldrerun_vs_v131
+ guided_pls_classnorm                oldrerun_vs_v131
+ guided_pls_classnorm                oldrerun_vs_v131
+ guided_pls_classnorm                oldrerun_vs_v131
+ guided_pls_classnorm                oldrerun_vs_v131
+ guided_pls_classnorm                  stored_vs_v131
+ guided_pls_classnorm                  stored_vs_v131
+ guided_pls_classnorm              stored_vs_oldrerun
+ guided_pls_classnorm              stored_vs_oldrerun
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                oldrerun_vs_v131
+               aggpca                  stored_vs_v131
+               aggpca                  stored_vs_v131
+               aggpca              stored_vs_oldrerun
+               aggpca              stored_vs_oldrerun
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                oldrerun_vs_v131
+            aggpca_ls                  stored_vs_v131
+            aggpca_ls                  stored_vs_v131
+            aggpca_ls              stored_vs_oldrerun
+            aggpca_ls              stored_vs_oldrerun
+         compare_eval                  stored_vs_v131
+         compare_eval                  stored_vs_v131
+                          quantity      max_abs      max_rel n_exceed  pass
+                                 d 1.000444e-11 2.389724e-15        0  TRUE
+                     u_signaligned 8.500145e-16 2.288892e-11        0  TRUE
+                     v_signaligned 1.283695e-15 1.838243e-10        0  TRUE
+                score1_signaligned 2.131628e-14 1.147666e-13        0  TRUE
+                score2_signaligned 3.552714e-14 6.373379e-13        0  TRUE
+            score_cor1_signaligned 9.947598e-14 1.406232e-14        0  TRUE
+            score_cor2_signaligned 1.030287e-13 1.304041e-13        0  TRUE
+                  cor1_signaligned 2.081668e-15 2.533543e-11        0  TRUE
+                  cor2_signaligned 2.969847e-15 9.159153e-11        0  TRUE
+                             pval1 4.773959e-15 2.061822e-13        0  TRUE
+                             pval2 6.772360e-15 3.983691e-13        0  TRUE
+                             qval1 1.232348e-14 2.062435e-13        0  TRUE
+                             qval2 2.875478e-14 3.984472e-13        0  TRUE
+          qval1<0.05_calls_changed           NA           NA        0  TRUE
+           qval1<0.1_calls_changed           NA           NA        0  TRUE
+          qval2<0.05_calls_changed           NA           NA        0  TRUE
+           qval2<0.1_calls_changed           NA           NA        0  TRUE
+        maxabs_top100_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top100_set_Pj_ndiff           NA           NA        0  TRUE
+        maxabs_top200_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top200_set_Pj_ndiff           NA           NA        0  TRUE
+        maxabs_top500_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top500_set_Pj_ndiff           NA           NA        0  TRUE
+ maxabs_full_order_identical_At_Pj           NA           NA       NA FALSE
+                                 d 1.273293e-11 1.516574e-15        0  TRUE
+                     u_signaligned 8.326673e-16 1.453708e-11        0  TRUE
+                     v_signaligned 1.297573e-15 6.440963e-11        0  TRUE
+                score1_signaligned 1.421085e-14 9.094714e-14        0  TRUE
+                score2_signaligned 4.263256e-14 4.325289e-13        0  TRUE
+            score_cor1_signaligned 7.105427e-14 9.286050e-15        0  TRUE
+            score_cor2_signaligned 1.421085e-13 8.904542e-14        0  TRUE
+                  cor1_signaligned 1.443290e-15 2.007714e-11        0  TRUE
+                  cor2_signaligned 1.776357e-15 5.078232e-11        0  TRUE
+                             pval1 3.330669e-15 2.667072e-13        0  TRUE
+                             pval2 3.996803e-15 1.528049e-13        0  TRUE
+                             qval1 1.054712e-14 2.631687e-13        0  TRUE
+                             qval2 1.854072e-14 1.244468e-13        0  TRUE
+          qval1<0.05_calls_changed           NA           NA        0  TRUE
+           qval1<0.1_calls_changed           NA           NA        0  TRUE
+          qval2<0.05_calls_changed           NA           NA        0  TRUE
+           qval2<0.1_calls_changed           NA           NA        0  TRUE
+        maxabs_top100_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top100_set_Pj_ndiff           NA           NA        0  TRUE
+        maxabs_top200_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top200_set_Pj_ndiff           NA           NA        0  TRUE
+        maxabs_top500_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top500_set_Pj_ndiff           NA           NA        0  TRUE
+ maxabs_full_order_identical_At_Pj           NA           NA       NA FALSE
+                                 d 1.455192e-11 1.737981e-15        0  TRUE
+                     u_signaligned 1.457168e-16 1.836868e-11        0  TRUE
+                     v_signaligned 7.285839e-17 1.194147e-10        0  TRUE
+                score1_signaligned 1.598721e-14 2.381949e-14        0  TRUE
+                score2_signaligned 2.486900e-14 2.048090e-13        0  TRUE
+            score_cor1_signaligned 6.394885e-14 7.298537e-15        0  TRUE
+            score_cor2_signaligned 9.237056e-14 4.135866e-14        0  TRUE
+                  cor1_signaligned 1.026956e-15 5.258292e-12        0  TRUE
+                  cor2_signaligned 1.221245e-15 4.080922e-11        0  TRUE
+                             pval1 2.331468e-15 2.667072e-13        0  TRUE
+                             pval2 2.775558e-15 3.983691e-13        0  TRUE
+                             qval1 5.440093e-15 2.631687e-13        0  TRUE
+                             qval2 1.021405e-14 3.984472e-13        0  TRUE
+          qval1<0.05_calls_changed           NA           NA        0  TRUE
+           qval1<0.1_calls_changed           NA           NA        0  TRUE
+          qval2<0.05_calls_changed           NA           NA        0  TRUE
+           qval2<0.1_calls_changed           NA           NA        0  TRUE
+        maxabs_top100_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top100_set_Pj_ndiff           NA           NA        0  TRUE
+        maxabs_top200_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top200_set_Pj_ndiff           NA           NA        0  TRUE
+        maxabs_top500_set_At_ndiff           NA           NA        0  TRUE
+        maxabs_top500_set_Pj_ndiff           NA           NA        0  TRUE
+ maxabs_full_order_identical_At_Pj           NA           NA       NA FALSE
+                       neg_log10_p 4.973799e-14 2.481802e-15        0  TRUE
+                       neg_log10_p 4.973799e-14 2.481802e-15        0  TRUE
+                          A1_input 0.000000e+00 0.000000e+00        0  TRUE
+                          A2_input 0.000000e+00 0.000000e+00        0  TRUE
+                   d_full_spectrum 7.275958e-12 9.396445e-01        0  TRUE
+                                 d 7.275958e-12 1.737981e-15        0  TRUE
+                     u_signaligned 9.969239e-16 1.896950e-11        0  TRUE
+                     v_signaligned 1.207368e-15 5.514868e-11        0  TRUE
+                     u_signaligned 9.969239e-16 1.896950e-11        0  TRUE
+                     v_signaligned 1.207368e-15 5.514868e-11        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                          A1_input 0.000000e+00 0.000000e+00        0  TRUE
+                          A2_input 0.000000e+00 0.000000e+00        0  TRUE
+                   d_full_spectrum 7.275958e-12 3.588398e-01        0  TRUE
+                                 d 7.275958e-12 8.450911e-16        0  TRUE
+                     u_signaligned 1.439820e-15 9.908299e-12        0  TRUE
+                     v_signaligned 4.649059e-16 4.101207e-11        0  TRUE
+                     u_signaligned 1.439820e-15 9.908299e-12        0  TRUE
+                     v_signaligned 4.649059e-16 4.101207e-11        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                               mu1 0.000000e+00 0.000000e+00        0  TRUE
+                               mu2 0.000000e+00 0.000000e+00        0  TRUE
+                                b1 0.000000e+00 0.000000e+00        0  TRUE
+                                b2 0.000000e+00 0.000000e+00        0  TRUE
+                    d_all_returned 0.000000e+00 0.000000e+00        0  TRUE
+                  length_d_old_new           NA           NA       NA    NA
+                                 d 0.000000e+00 0.000000e+00        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                    P1_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                    P2_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                    W1_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                    W2_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+               scoreX1_signaligned 2.220446e-16 1.336333e-14        0  TRUE
+               scoreX2_signaligned 1.665335e-16 4.329144e-15        0  TRUE
+              scoreYX1_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+              scoreYX2_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                               mu1 0.000000e+00 0.000000e+00        0  TRUE
+                               mu2 0.000000e+00 0.000000e+00        0  TRUE
+                                b1 0.000000e+00 0.000000e+00        0  TRUE
+                                b2 0.000000e+00 0.000000e+00        0  TRUE
+                    d_all_returned 0.000000e+00 0.000000e+00        0  TRUE
+                  length_d_old_new           NA           NA       NA    NA
+                                 d 0.000000e+00 0.000000e+00        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                    P1_signaligned 2.584738e-16 7.370557e-12        0  TRUE
+                    P2_signaligned 1.908196e-16 5.579341e-11        0  TRUE
+                    W1_signaligned 1.674008e-16 7.371140e-12        0  TRUE
+                    W2_signaligned 1.353084e-16 5.579352e-11        0  TRUE
+               scoreX1_signaligned 7.771561e-16 5.708030e-14        0  TRUE
+               scoreX2_signaligned 4.440892e-16 4.511615e-14        0  TRUE
+              scoreYX1_signaligned 5.551115e-16 2.691231e-15        0  TRUE
+              scoreYX2_signaligned 4.440892e-16 3.269308e-13        0  TRUE
+                     u_signaligned 1.674008e-16 7.371140e-12        0  TRUE
+                     v_signaligned 1.353084e-16 5.579352e-11        0  TRUE
+                     u_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+                     v_signaligned 0.000000e+00 0.000000e+00        0  TRUE
+            enrichment_neg_log10_p 4.973799e-14 4.276129e-15        0  TRUE
+                   enrichment_keys           NA           NA        0  TRUE
+  n_old n_new dup_old dup_new missing_in_new extra_in_new
+1     8     8       0       0              0            0
+
+TRUE 
+   8 
+    sample        metric stored_csv recomputed_from_stored_loadings
+1 grafting         FS_At  0.8015938               0.801593810307312
+2 grafting         FS_Pj  0.7719417               0.771941722020895
+3 grafting            FS  0.7867678               0.786767766164104
+4 grafting n_distinct_At  4.0000000                               4
+5 grafting n_distinct_Pj  4.0000000                               4
+6 grafting     CFC_index  1.0000000                               1
+7 grafting       CFC_set         NA                               1
+8 grafting       best_At         NA                    0d;1d;14d;7d
+9 grafting       best_Pj         NA                    0d;1d;14d;7d
+               v131
+1 0.801593810307312
+2 0.771941722020895
+3 0.786767766164104
+4                 4
+5                 4
+6                 1
+7                 1
+8      0d;1d;14d;7d
+9      0d;1d;14d;7d
+done

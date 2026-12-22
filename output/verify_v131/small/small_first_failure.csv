@@ -1,0 +1,4 @@
+"case","n_checks","n_fail","n_raw_sign_only","failing"
+"k1",70,0,6,":"
+"multilabel_k3",70,0,12,":"
+"rankdef_k4",55,1,14,"aggpca_ls_ERROR:old: system is computationally singular: reciprocal condition number = 1.03108e-16 | new: k = 4 is not available with proj = ""ls"": The leading 4 loading columns are column-rank deficient in at least one group, so the LS projection (L^T L)^{-1} is undefined for k > 3. Use 1 <= k <= 3 or proj = ""unit""."

@@ -1,0 +1,2 @@
+"sample","method","condition_set","FS_At","FS_Pj","FS","n_distinct_At","n_distinct_Pj","CFC_index","CFC_set","k","best_At","best_Pj","abs_cos_vs_bulk_At","abs_cos_vs_bulk_Pj","top200_ndiff_At","top200_ndiff_Pj","d_public","d_bulk"
+"parasitism1","guided_pls_public_api","original",0.888791415606978,0.869273430001521,0.879032422804249,4,4,1,1,4,"parasm;7d;wol;3d","parasm;7d;wol;3d","0.6707;0.9079;0.9303;0.8817","0.8615;0.9709;0.9319;0.9166","123;148;155;158","90;111;104;117","10512.7;8052.11;6013.23;4109.38","12372.2;7409.38;5305.81;3545.28"

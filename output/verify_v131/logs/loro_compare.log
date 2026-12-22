@@ -1,0 +1,76 @@
+                                    sample         comparison n_rows n_all_ok
+grafting.stored_vs_oldrerun       grafting stored_vs_oldrerun    320      318
+parasitism1.stored_vs_oldrerun parasitism1 stored_vs_oldrerun    228      228
+grafting.stored_vs_v131           grafting     stored_vs_v131    320      320
+parasitism1.stored_vs_v131     parasitism1     stored_vs_v131    228      228
+                               max_FS_absdiff n_FS_exceed n_CFC_index_diff
+grafting.stored_vs_oldrerun      9.740065e-03           2                0
+parasitism1.stored_vs_oldrerun   9.992007e-16           0                0
+grafting.stored_vs_v131          9.992007e-16           0                0
+parasitism1.stored_vs_v131       9.992007e-16           0                0
+                               n_CFC_set_diff n_best_At_diff n_best_Pj_diff
+grafting.stored_vs_oldrerun                 0              2              0
+parasitism1.stored_vs_oldrerun              0              0              0
+grafting.stored_vs_v131                     0              0              0
+parasitism1.stored_vs_v131                  0              0              0
+        sample               method      quantity      max_abs      max_rel
+9     grafting               aggpca             d 0.000000e+00 0.000000e+00
+10 parasitism1               aggpca             d 0.000000e+00 0.000000e+00
+11    grafting            aggpca_ls             d 0.000000e+00 0.000000e+00
+12 parasitism1            aggpca_ls             d 0.000000e+00 0.000000e+00
+13    grafting           guided_pls             d 3.637979e-11 1.491064e-15
+14 parasitism1           guided_pls             d 1.455192e-11 1.540193e-15
+15    grafting guided_pls_classnorm             d 1.455192e-11 1.883961e-15
+16 parasitism1 guided_pls_classnorm             d 1.091394e-11 1.551544e-15
+25    grafting               aggpca u_signaligned 0.000000e+00 0.000000e+00
+26 parasitism1               aggpca u_signaligned 0.000000e+00 0.000000e+00
+27    grafting            aggpca_ls u_signaligned 0.000000e+00 0.000000e+00
+28 parasitism1            aggpca_ls u_signaligned 0.000000e+00 0.000000e+00
+29    grafting           guided_pls u_signaligned 1.219511e-15 3.126180e-10
+30 parasitism1           guided_pls u_signaligned 6.266689e-16 3.592612e-09
+31    grafting guided_pls_classnorm u_signaligned 1.044737e-15 4.550950e-10
+32 parasitism1 guided_pls_classnorm u_signaligned 3.152860e-15 3.737188e-09
+33    grafting               aggpca v_signaligned 0.000000e+00 0.000000e+00
+34 parasitism1               aggpca v_signaligned 0.000000e+00 0.000000e+00
+35    grafting            aggpca_ls v_signaligned 0.000000e+00 0.000000e+00
+36 parasitism1            aggpca_ls v_signaligned 0.000000e+00 0.000000e+00
+37    grafting           guided_pls v_signaligned 1.172673e-15 7.310597e-10
+38 parasitism1           guided_pls v_signaligned 8.736067e-15 3.969625e-09
+39    grafting guided_pls_classnorm v_signaligned 8.638923e-16 2.700678e-10
+40 parasitism1 guided_pls_classnorm v_signaligned 8.068199e-15 7.342255e-09
+   n_exceed
+9         0
+10        0
+11        0
+12        0
+13        0
+14        0
+15        0
+16        0
+25        0
+26        0
+27        0
+28        0
+29        0
+30        0
+31        0
+32        0
+33        0
+34        0
+35        0
+36        0
+37        0
+38        0
+39        0
+40        0
+       sample               method n_diff
+1    grafting               aggpca      0
+2 parasitism1               aggpca      0
+3    grafting            aggpca_ls      0
+4 parasitism1            aggpca_ls      0
+5    grafting           guided_pls      2
+6 parasitism1           guided_pls      0
+7    grafting guided_pls_classnorm      0
+8 parasitism1 guided_pls_classnorm      0
+order identity all: TRUE  min |cos|: 1  min rel gap: 0.009587578 
+one-sided categories: 0  k values: 4  warnings: 0 

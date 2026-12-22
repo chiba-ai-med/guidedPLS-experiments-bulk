@@ -1,0 +1,9 @@
+# Containers used by verify_v131 (see workflow/verify_v131.smk)
+new_and_old_compute: docker://ghcr.io/rikenbit/guidedpls:e6c1678
+  digest: sha256:626548fb773f7388dbf5249093dd9fce12ac194a200a81c8ee2dd80e5bc05409 (same as :latest on 2026-12-22)
+  built by rikenbit/guidedPLS CI from commit e6c1678 (= tag v1.3.1)
+  guidedPLS 1.3.1 namespace (42 objects, deparsed) identical to the GitHub release
+  tarball guidedPLS_1.3.1.tar.gz (sha256 40bb025de407b39af614a25895fb952fdc26dc273bdb25263eaf588edb4059f1)
+  R-devel (2026-12-15 r91103), OpenBLAS 0.3.32 pthread; no edgeR
+loro_deg_cache_only: docker://koki/guidedpls-experiments:20230502 (original pipeline container)
+  R 4.3.0, edgeR 3.42.0, OpenBLAS 0.3.20

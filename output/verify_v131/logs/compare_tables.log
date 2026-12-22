@@ -1,0 +1,141 @@
+                                                  table n_old n_new
+                     summary_full_data [stored vs v131]    33    33
+                          summary_loro [stored vs v131]    99    99
+        summary_loro_paired_difference [stored vs v131]    90    90
+                   summary_granularity [stored vs v131]    44    44
+         summary_category_contribution [stored vs v131]    36    36
+                     summary_imbalance [stored vs v131]     4     4
+   parasitism1/granularity_metrics [stored vs oldrerun]    24    24
+       parasitism1/granularity_metrics [stored vs v131]    24    24
+  parasitism1/granularity_spectrum [stored vs oldrerun]    25    25
+      parasitism1/granularity_spectrum [stored vs v131]    25    25
+ parasitism1/category_contribution [stored vs oldrerun]    14    14
+     parasitism1/category_contribution [stored vs v131]    14    14
+      grafting/granularity_metrics [stored vs oldrerun]    40    40
+          grafting/granularity_metrics [stored vs v131]    40    40
+     grafting/granularity_spectrum [stored vs oldrerun]    30    30
+         grafting/granularity_spectrum [stored vs v131]    30    30
+    grafting/category_contribution [stored vs oldrerun]    22    22
+        grafting/category_contribution [stored vs v131]    22    22
+     grafting/imbalance_simulation [stored vs oldrerun]    80    80
+         grafting/imbalance_simulation [stored vs v131]    80    80
+ missing_in_new extra_in_new n_cells_mismatch  pass
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0               26 FALSE
+              0            0                0  TRUE
+              0            0                1 FALSE
+              0            0               15 FALSE
+              0            0               15 FALSE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0               18 FALSE
+              0            0               21 FALSE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0                0  TRUE
+              0            0                2 FALSE
+              0            0                2 FALSE
+                                                table      column    type  n
+                 summary_granularity [stored vs v131]       FS_At numeric 44
+                 summary_granularity [stored vs v131]       FS_Pj numeric 44
+                 summary_granularity [stored vs v131]          FS numeric 44
+                 summary_granularity [stored vs v131]   CFC_index numeric 44
+                 summary_granularity [stored vs v131]     CFC_set numeric 44
+                 summary_granularity [stored vs v131]     best_At   exact 44
+                 summary_granularity [stored vs v131]     best_Pj   exact 44
+                   summary_imbalance [stored vs v131] FS_imb_mean numeric  4
+ parasitism1/granularity_metrics [stored vs oldrerun]       FS_At numeric 24
+ parasitism1/granularity_metrics [stored vs oldrerun]       FS_Pj numeric 24
+ parasitism1/granularity_metrics [stored vs oldrerun]          FS numeric 24
+ parasitism1/granularity_metrics [stored vs oldrerun]     best_At   exact 24
+ parasitism1/granularity_metrics [stored vs oldrerun]     best_Pj   exact 24
+     parasitism1/granularity_metrics [stored vs v131]       FS_At numeric 24
+     parasitism1/granularity_metrics [stored vs v131]       FS_Pj numeric 24
+     parasitism1/granularity_metrics [stored vs v131]          FS numeric 24
+     parasitism1/granularity_metrics [stored vs v131]     best_At   exact 24
+     parasitism1/granularity_metrics [stored vs v131]     best_Pj   exact 24
+    grafting/granularity_metrics [stored vs oldrerun]       FS_At numeric 40
+    grafting/granularity_metrics [stored vs oldrerun]       FS_Pj numeric 40
+    grafting/granularity_metrics [stored vs oldrerun]          FS numeric 40
+    grafting/granularity_metrics [stored vs oldrerun]     best_At   exact 40
+    grafting/granularity_metrics [stored vs oldrerun]     best_Pj   exact 40
+        grafting/granularity_metrics [stored vs v131]       FS_At numeric 40
+        grafting/granularity_metrics [stored vs v131]       FS_Pj numeric 40
+        grafting/granularity_metrics [stored vs v131]          FS numeric 40
+        grafting/granularity_metrics [stored vs v131]   CFC_index numeric 40
+        grafting/granularity_metrics [stored vs v131]     CFC_set numeric 40
+        grafting/granularity_metrics [stored vs v131]     best_At   exact 40
+        grafting/granularity_metrics [stored vs v131]     best_Pj   exact 40
+   grafting/imbalance_simulation [stored vs oldrerun]          FS numeric 80
+       grafting/imbalance_simulation [stored vs v131]          FS numeric 80
+ n_mismatch     max_abs
+          6 0.405495771
+          6 0.197386839
+          6 0.227969169
+          1 1.000000000
+          1 1.000000000
+          3          NA
+          3          NA
+          1 0.001866337
+          4 0.325934922
+          4 0.130003416
+          4 0.227969169
+          2          NA
+          1          NA
+          4 0.325934922
+          4 0.130003416
+          4 0.227969169
+          2          NA
+          1          NA
+          4 0.405495771
+          4 0.260997096
+          4 0.143773852
+          4          NA
+          2          NA
+          3 0.405495771
+          4 0.288869776
+          4 0.144434888
+          2 1.000000000
+          2 1.000000000
+          2          NA
+          4          NA
+          2 0.003539949
+          2 0.038458906
+                                                           example
+      parasitism1|parasitism|guided_pls|original 0.879645 0.652064
+      parasitism1|parasitism|guided_pls|original 0.612113 0.650704
+      parasitism1|parasitism|guided_pls|original 0.745879 0.651384
+         grafting|graft|guided_pls_classnorm|merged_duplicates 0 1
+         grafting|graft|guided_pls_classnorm|merged_duplicates 0 1
+ parasitism1|parasitism|guided_pls_classnorm|original parasm -> 1d
+                      parasitism1|wol|guided_pls|original 7d -> 1d
+                                      guided_pls 0.845699 0.847565
+      parasitism1|parasitism|guided_pls|original 0.879645 0.652064
+      parasitism1|parasitism|guided_pls|original 0.612113 0.669701
+      parasitism1|parasitism|guided_pls|original 0.745879 0.660882
+ parasitism1|parasitism|guided_pls_classnorm|original parasm -> 1d
+                      parasitism1|wol|guided_pls|original 7d -> 1d
+      parasitism1|parasitism|guided_pls|original 0.879645 0.652064
+      parasitism1|parasitism|guided_pls|original 0.612113 0.650704
+      parasitism1|parasitism|guided_pls|original 0.745879 0.651384
+ parasitism1|parasitism|guided_pls_classnorm|original parasm -> 1d
+                      parasitism1|wol|guided_pls|original 7d -> 1d
+              grafting|graft|guided_pls|original 0.524763 0.930259
+                   grafting|graft|guided_pls|original 0.669835 0.5
+               grafting|graft|guided_pls|original 0.597299 0.71513
+                      grafting|graft|guided_pls|original 14d -> 1d
+                       grafting|graft|guided_pls|original 1d -> 0d
+              grafting|graft|guided_pls|original 0.524763 0.930259
+                   grafting|graft|guided_pls|original 0.669835 0.5
+               grafting|graft|guided_pls|original 0.597299 0.71513
+                  grafting|graft|guided_pls_classnorm|original 0 1
+                  grafting|graft|guided_pls_classnorm|original 0 1
+                      grafting|graft|guided_pls|original 14d -> 1d
+                       grafting|graft|guided_pls|original 1d -> 0d
+                           grafting|1|guided_pls 0.889611 0.886071
+                            grafting|1|guided_pls 0.889611 0.92807

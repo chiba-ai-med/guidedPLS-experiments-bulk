@@ -1,0 +1,56 @@
+
+7c7
+< dir.create("output/revision", recursive=TRUE, showWarnings=FALSE)
+---
+> dir.create("output/verify_v131/summary", recursive=TRUE, showWarnings=FALSE)
+8c8
+< pdir <- "plot/revision"; dir.create(pdir, recursive=TRUE, showWarnings=FALSE)
+---
+> pdir <- "output/verify_v131/summary/plot"; dir.create(pdir, recursive=TRUE, showWarnings=FALSE)
+31c31
+<     read.csv(sprintf("output/%s/revision/%s", s, f), stringsAsFactors=FALSE)))
+---
+>     read.csv(sprintf("output/verify_v131/shadow/%s/revision/%s", s, f), stringsAsFactors=FALSE)))
+38c38
+< write.csv(full, "output/revision/summary_full_data.csv", row.names=FALSE)
+---
+> write.csv(full, "output/verify_v131/summary/summary_full_data.csv", row.names=FALSE)
+77c77
+< write.csv(sumtab, "output/revision/summary_loro.csv", row.names=FALSE)
+---
+> write.csv(sumtab, "output/verify_v131/summary/summary_loro.csv", row.names=FALSE)
+78c78
+< write.csv(difftab, "output/revision/summary_loro_paired_difference.csv", row.names=FALSE)
+---
+> write.csv(difftab, "output/verify_v131/summary/summary_loro_paired_difference.csv", row.names=FALSE)
+154c154
+< write.csv(gr, "output/revision/summary_granularity.csv", row.names=FALSE)
+---
+> write.csv(gr, "output/verify_v131/summary/summary_granularity.csv", row.names=FALSE)
+159c159
+< write.csv(ct, "output/revision/summary_category_contribution.csv", row.names=FALSE)
+---
+> write.csv(ct, "output/verify_v131/summary/summary_category_contribution.csv", row.names=FALSE)
+167c167
+< im <- read.csv("output/grafting/revision/metadata/imbalance_simulation.csv")
+---
+> im <- read.csv("output/verify_v131/shadow/grafting/revision/metadata/imbalance_simulation.csv")
+182c182
+< write.csv(imsum, "output/revision/summary_imbalance.csv", row.names=FALSE)
+---
+> write.csv(imsum, "output/verify_v131/summary/summary_imbalance.csv", row.names=FALSE)
+$status
+[1] 1
+
+$out
+ [1] "7c7\n< dir.create(\"output/revision\", recursive=TRUE, showWarnings=FALSE)\n---\n> dir.create(\"output/verify_v131/summary\", recursive=TRUE, showWarnings=FALSE)"                                                  
+ [2] "8c8\n< pdir <- \"plot/revision\"; dir.create(pdir, recursive=TRUE, showWarnings=FALSE)\n---\n> pdir <- \"output/verify_v131/summary/plot\"; dir.create(pdir, recursive=TRUE, showWarnings=FALSE)"                   
+ [3] "31c31\n<     read.csv(sprintf(\"output/%s/revision/%s\", s, f), stringsAsFactors=FALSE)))\n---\n>     read.csv(sprintf(\"output/verify_v131/shadow/%s/revision/%s\", s, f), stringsAsFactors=FALSE)))"              
+ [4] "38c38\n< write.csv(full, \"output/revision/summary_full_data.csv\", row.names=FALSE)\n---\n> write.csv(full, \"output/verify_v131/summary/summary_full_data.csv\", row.names=FALSE)"                                
+ [5] "77c77\n< write.csv(sumtab, \"output/revision/summary_loro.csv\", row.names=FALSE)\n---\n> write.csv(sumtab, \"output/verify_v131/summary/summary_loro.csv\", row.names=FALSE)"                                      
+ [6] "78c78\n< write.csv(difftab, \"output/revision/summary_loro_paired_difference.csv\", row.names=FALSE)\n---\n> write.csv(difftab, \"output/verify_v131/summary/summary_loro_paired_difference.csv\", row.names=FALSE)"
+ [7] "154c154\n< write.csv(gr, \"output/revision/summary_granularity.csv\", row.names=FALSE)\n---\n> write.csv(gr, \"output/verify_v131/summary/summary_granularity.csv\", row.names=FALSE)"                              
+ [8] "159c159\n< write.csv(ct, \"output/revision/summary_category_contribution.csv\", row.names=FALSE)\n---\n> write.csv(ct, \"output/verify_v131/summary/summary_category_contribution.csv\", row.names=FALSE)"          
+ [9] "167c167\n< im <- read.csv(\"output/grafting/revision/metadata/imbalance_simulation.csv\")\n---\n> im <- read.csv(\"output/verify_v131/shadow/grafting/revision/metadata/imbalance_simulation.csv\")"                
+[10] "182c182\n< write.csv(imsum, \"output/revision/summary_imbalance.csv\", row.names=FALSE)\n---\n> write.csv(imsum, \"output/verify_v131/summary/summary_imbalance.csv\", row.names=FALSE)"                            
+
