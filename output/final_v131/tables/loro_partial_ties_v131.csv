@@ -1,0 +1,13 @@
+"sample","held_out","method","what","component","boundary_rel_margin_new"
+"grafting","L1_Gra03bo1.fq.sorted.bam","aggpca_ls","Pj",4,0
+"grafting","L1_Gra05bo1.fq.sorted.bam","guided_pls","Pj",4,0
+"grafting","L1_Gra00at2.fq.sorted.bam","guided_pls","At",4,0
+"grafting","L1_Gra05bo2.fq.sorted.bam","aggpca_ls","At",3,0
+"grafting","L1_Gra07bo2.fq.sorted.bam","aggpca","Pj",1,0
+"grafting","L1_Gra00at4.fq.sorted.bam","guided_pls","At",4,0
+"grafting","L1_Gra01bo4.fq.sorted.bam","aggpca_ls","At",3,0
+"grafting","L1_Gra03bo4.fq.sorted.bam","guided_pls_classnorm","At",4,0
+"grafting","L1_Gra14bo1.fq.sorted.bam","aggpca","Pj",1,0
+"grafting","L1_Gra06bo2.fq.sorted.bam","aggpca","At",4,0
+"grafting","L1_Gra14bo2.fq.sorted.bam","guided_pls","At",3,1.37250780603329e-16
+"grafting","L1_Gra04bo4.fq.sorted.bam","aggpca","Pj",1,0

@@ -177,11 +177,12 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
   - ただし正規化版は、全データの parasitism で CFC が 1.00 から 0.75 に下がる。どちらにも長所と短所がある。
 - **粒度**（`summary_granularity.csv`）:
   - 情報を持つ成分数は rank C = I−1 で決まる。
-  - 単一の2値 factor（k=1）では、その factor が両種で DEG を持っていないと CFC=0 になる。例: wol は Pj の DEG が 30 しかなく、Pj 側は 7d に対応した。
+  - **I = 2 の guided-PLS（正規化版も）は順位付け不能**（2026-12-22 更新）。各遺伝子の標準化後のカテゴリプロファイルが ±1/√2 になり、荷重の絶対値が全遺伝子で等しいので、top-200 による FS・CFC は定義できない。出版用の表（`output/final_v131/tables/granularity_publication.csv`）では NA とし、理由列を付けた。
+  - 単一の2値 factor（k=1）では、その factor が両種で DEG を持っていないと CFC=0 になる。例: aggregated PCA の wol（Pj の DEG は 30 しかない）。
   - parasitism で time だけ（I=3）だと CFC_index は 0.5。factor を組み合わせる（I=7）と 1.0 になる。
   - 細かい time×parasitism（I=6）では 0.5（正規化版は 0.75）。
-  - grafting の time9 は FS 0.825 / CFC 1、coarse3（k=2）は 0.918 / 1、graft だけ（k=1）は 0.597 / 0。
-  - aggregated PCA (unit / LS) と比べると、I=2 の単一 factor（parasitism、wol、graft）では aggregated PCA の FS が高い（例: graft で 0.92 対 0.60、CFC 1 対 0）。I ≥ 3 では、すべてのスキームで guided-PLS の FS が高い（差 +0.08 から +0.18）。
+  - grafting の time9 は FS 0.825 / CFC 1、coarse3（k=2）は 0.918 / 1。graft だけ（k=1）の guided-PLS は順位付け不能（以前の 0.597 / 0 は同値の並びで偶然決まった値）。
+  - aggregated PCA (unit / LS) と比べると、I=2 の単一 factor（parasitism、wol、graft）では guided-PLS 側が定義できないので比較しない（aggregated PCA の FS は 0.96 / 0.79 / 0.92）。I ≥ 3 では、すべてのスキームで guided-PLS の FS が高い（差 +0.08 から +0.18）。
   - カテゴリを増やせばよいわけではない。必要なのは、両種で信号のある factor を十分な rank で与えること。
 
 ## 6. 推論上の限界
@@ -197,7 +198,7 @@ LORO のペア差（guided-PLS − 比較手法。FS について guided-PLS が
 ## 7. 既存コード・データについて確認が必要な点（変更はしていない）
 
 1. `preprocess_parasitism1.R`: `Y_*_wol` の列名が実際の中身と入れ替わっている（列 "wt" に wol サンプルが入っている）。DEG（`deg.R`）は正しいサンプルを使っているので結果には影響しないが、図のラベルは確認が必要。また Pj 単独培養（宿主なし）が「非 wol」列に入っている。
-2. parasitism の寄生植物の種名が一致していない: `plot/Figures/DataAvailability.md` は *Phelipanche aegyptiaca*、コードと CLAUDE.md、RBH 表（TAIR10_Pjv1）は *P. japonicum*。
+2. （2026-12-22 訂正済み）parasitism の寄生植物は *Phtheirospermum japonicum*。提供元の `data/naist/README.txt`（「Pj (コシオガマ、寄生植物)」）、遺伝子 ID `Pjv1_*`、RBH 表の README（「ArabidopsisとP.japonicum(コシオガマ)」）で確認し、`DataAvailability.md` と `README.md` を直した。
 3. 元の guided-PCA の評価は rank を超える次元（parasitism 5–7、grafting 9–11）を含む。これらは零空間のベクトルで数値的に任意なので、FS は再現しない（再計算すると parasitism で 0.095 ずれる）。k=4 版（またはランク内の次元だけ）への置き換えを推奨する。
 4. grafting の 0d と graft は同じ対比なので、本文の FS（0.77–0.80 など）は構造的に下がっている。merged 版の併記を推奨する。
 

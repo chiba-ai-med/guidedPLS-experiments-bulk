@@ -1,0 +1,12 @@
+"sample","scheme","I","n_methods_defined","methods_not_rankable","best_FS_method","best_FS","guided_pls_FS"
+"grafting","graft",2,2,"guided_pls;guided_pls_classnorm","aggpca;aggpca_ls",0.920561769996119,NA
+"grafting","time_coarse3",3,4,"","guided_pls",0.917909311189967,0.917909311189967
+"grafting","time_coarse3_plus_graft",5,4,"","guided_pls",0.930707954500732,0.930707954500732
+"grafting","time9",9,4,"","guided_pls;guided_pls_classnorm",0.82454675625679,0.82454675625679
+"grafting","all_original",11,4,"","guided_pls",0.911387068933163,0.911387068933163
+"parasitism1","parasitism",2,2,"guided_pls;guided_pls_classnorm","aggpca;aggpca_ls",0.96279589026067,NA
+"parasitism1","wol",2,2,"guided_pls;guided_pls_classnorm","aggpca;aggpca_ls",0.785399459532419,NA
+"parasitism1","time",3,4,"","guided_pls_classnorm",0.688351140537238,0.677060590763078
+"parasitism1","time_plus_parasitism",5,4,"","guided_pls",0.861255096082239,0.861255096082239
+"parasitism1","time_x_parasitism",6,4,"","guided_pls_classnorm",0.899015810260304,0.815492548726833
+"parasitism1","all_original",7,4,"","guided_pls_classnorm",0.88733685940121,0.843993273055431

@@ -1,0 +1,33 @@
+"test","pass"
+"tie: distinct values -> none",TRUE
+"tie: 4 genes tied at rank 200 -> boundary_tie, ranks 200-203",TRUE
+"tie: tie inside top-K only -> none",TRUE
+"tie: rounding-level difference counts as tie",TRUE
+"tie: all equal -> all_equal",TRUE
+"tie: sign ignored",TRUE
+"I=2: every standardised category profile is +-1/sqrt(2)",TRUE
+"I=2: guided-PLS |loadings| all equal (both species)",TRUE
+"I=2: class-size-normalised guided-PLS also all equal",TRUE
+"I=2: aggrPCA loadings are NOT all equal (left defined)",TRUE
+"I=3: guided-PLS loadings have a unique top-200",TRUE
+"dup: identical 0d/graft columns give FS = 0.5 exactly",TRUE
+"dup: which.max picks 0d in all dims -> CFC_index = 1",TRUE
+"dup: CFC_set = 1 distinct shared condition / k = 0.25",TRUE
+"dup: merging the duplicated pair removes the 0.5 cap",TRUE
+"gran: exactly the 6 I=2 guided-PLS rows are NA, others identical",TRUE
+"gran: aggrPCA I=2 rows keep their values",TRUE
+"gran (mutant): zero-filling instead of NA is detected",TRUE
+"gran (mutant): leaving one rank-dependent column is detected",TRUE
+"gran: a missing target row is an error",TRUE
+"gran: a duplicated row is an error",TRUE
+"gran: an extra I=2 guided-PLS scheme is an error",TRUE
+"gran: a target row with I != 2 is an error",TRUE
+"fig5d: 2 samples x 6 methods x 2 metrics = 24 rows, method order kept",TRUE
+"fig5d: guided_pca_all / agg_pca_yx not included",TRUE
+"fig5d: duplicated LORO key is an error",TRUE
+"fig5d: missing method is an error",TRUE
+"fig5d: full_data mismatch between tables is an error",TRUE
+"fig5d: NA range is an error",TRUE
+"fig5d: wrong fold count is an error",TRUE
+"fig5d: range not containing the full value is kept unchanged and flagged",TRUE
+"csv: embedded newline / comma survive a round trip",TRUE

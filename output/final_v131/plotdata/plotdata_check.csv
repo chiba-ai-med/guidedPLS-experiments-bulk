@@ -1,0 +1,23 @@
+"check","n","pass"
+"Fig5d bar parasitism1 FS",6,TRUE
+"Fig5d range min parasitism1 FS",6,TRUE
+"Fig5d range max parasitism1 FS",6,TRUE
+"Fig5d bar parasitism1 CFC_index",6,TRUE
+"Fig5d range min parasitism1 CFC_index",6,TRUE
+"Fig5d range max parasitism1 CFC_index",6,TRUE
+"Fig5d bar grafting FS",6,TRUE
+"Fig5d range min grafting FS",6,TRUE
+"Fig5d range max grafting FS",6,TRUE
+"Fig5d bar grafting CFC_index",6,TRUE
+"Fig5d range min grafting CFC_index",6,TRUE
+"Fig5d range max grafting CFC_index",6,TRUE
+"range version point parasitism1 FS",6,TRUE
+"range version min parasitism1 FS",6,TRUE
+"range version point grafting FS",6,TRUE
+"range version min grafting FS",6,TRUE
+"range version point parasitism1 CFC_index",6,TRUE
+"range version min parasitism1 CFC_index",6,TRUE
+"range version point grafting CFC_index",6,TRUE
+"range version min grafting CFC_index",6,TRUE
+"granularity parasitism1",60,TRUE
+"granularity grafting",54,TRUE

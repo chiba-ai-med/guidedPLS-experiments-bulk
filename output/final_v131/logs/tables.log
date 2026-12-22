@@ -1,0 +1,149 @@
+tables written to output/final_v131/tables 
+        sample        method    metric full_data loro_min loro_max
+1  parasitism1    guided_pls        FS     0.844    0.779    0.879
+2  parasitism1    guided_pls CFC_index     1.000    0.750    1.000
+3  parasitism1       rbh_pls        FS     0.554    0.524    0.642
+4  parasitism1       rbh_pls CFC_index     0.000    0.000    0.000
+5  parasitism1 guided_pca_k4        FS     0.655    0.589    0.683
+6  parasitism1 guided_pca_k4 CFC_index     0.250    0.000    0.250
+7  parasitism1           pca        FS     0.733    0.653    0.763
+8  parasitism1           pca CFC_index     0.000    0.000    0.250
+9  parasitism1        aggpca        FS     0.702    0.617    0.768
+10 parasitism1        aggpca CFC_index     0.250    0.000    0.500
+11 parasitism1     aggpca_ls        FS     0.681    0.574    0.722
+12 parasitism1     aggpca_ls CFC_index     0.250    0.000    0.750
+13    grafting    guided_pls        FS     0.787    0.657    0.817
+14    grafting    guided_pls CFC_index     1.000    0.500    1.000
+15    grafting       rbh_pls        FS     0.500    0.500    0.500
+16    grafting       rbh_pls CFC_index     1.000    1.000    1.000
+17    grafting guided_pca_k4        FS     0.677    0.620    0.777
+18    grafting guided_pca_k4 CFC_index     0.750    0.500    1.000
+19    grafting           pca        FS     0.681    0.651    0.742
+20    grafting           pca CFC_index     0.500    0.250    0.750
+21    grafting        aggpca        FS     0.711    0.662    0.775
+22    grafting        aggpca CFC_index     0.750    0.750    1.000
+23    grafting     aggpca_ls        FS     0.700    0.658    0.780
+24    grafting     aggpca_ls CFC_index     1.000    0.750    1.000
+   range_contains_full
+1                 TRUE
+2                 TRUE
+3                 TRUE
+4                 TRUE
+5                 TRUE
+6                 TRUE
+7                 TRUE
+8                 TRUE
+9                 TRUE
+10                TRUE
+11                TRUE
+12                TRUE
+13                TRUE
+14                TRUE
+15                TRUE
+16                TRUE
+17                TRUE
+18                TRUE
+19                TRUE
+20                TRUE
+21                TRUE
+22                TRUE
+23                TRUE
+24                TRUE
+                           environment      sample     scheme
+5   stored_original_container_old_code parasitism1 parasitism
+6   stored_original_container_old_code parasitism1 parasitism
+9   stored_original_container_old_code parasitism1        wol
+10  stored_original_container_old_code parasitism1        wol
+2   stored_original_container_old_code    grafting      graft
+4   stored_original_container_old_code    grafting      graft
+51             original_container_v131 parasitism1 parasitism
+61             original_container_v131 parasitism1 parasitism
+91             original_container_v131 parasitism1        wol
+101            original_container_v131 parasitism1        wol
+21             original_container_v131    grafting      graft
+41             original_container_v131    grafting      graft
+52                       ghcr_old_code parasitism1 parasitism
+62                       ghcr_old_code parasitism1 parasitism
+92                       ghcr_old_code parasitism1        wol
+102                      ghcr_old_code parasitism1        wol
+22                       ghcr_old_code    grafting      graft
+42                       ghcr_old_code    grafting      graft
+53                           ghcr_v131 parasitism1 parasitism
+63                           ghcr_v131 parasitism1 parasitism
+93                           ghcr_v131 parasitism1        wol
+103                          ghcr_v131 parasitism1        wol
+23                           ghcr_v131    grafting      graft
+43                           ghcr_v131    grafting      graft
+                  method    FS CFC_index CFC_set  best_At  best_Pj
+5             guided_pls 0.746         1       1   parasm   parasm
+6   guided_pls_classnorm 0.600         0       0   parasm       7d
+9             guided_pls 0.655         0       0      wol       7d
+10  guided_pls_classnorm 0.515         0       0      wol       1d
+2             guided_pls 0.597         0       0      14d       1d
+4   guided_pls_classnorm 0.683         0       0 0d|graft       1d
+51            guided_pls 0.746         1       1   parasm   parasm
+61  guided_pls_classnorm 0.555         0       0   parasm       7d
+91            guided_pls 0.655         0       0      wol       7d
+101 guided_pls_classnorm 0.515         0       0      wol       1d
+21            guided_pls 0.583         0       0      14d       1d
+41  guided_pls_classnorm 0.639         0       0       7d 0d|graft
+52            guided_pls 0.661         1       1   parasm   parasm
+62  guided_pls_classnorm 0.536         0       0       1d       7d
+92            guided_pls 0.681         0       0       7d       1d
+102 guided_pls_classnorm 0.743         0       0      wol       1d
+22            guided_pls 0.741         0       0       1d 0d|graft
+42  guided_pls_classnorm 0.606         0       0      14d       1d
+53            guided_pls 0.651         1       1   parasm   parasm
+63  guided_pls_classnorm 0.573         0       0       1d       7d
+93            guided_pls 0.653         0       0       7d       1d
+103 guided_pls_classnorm 0.743         0       0      wol       1d
+23            guided_pls 0.741         0       0       1d 0d|graft
+43  guided_pls_classnorm 0.612         1       1 0d|graft 0d|graft
+   replicate     method FS_stored_original_container_old_code
+1          1 guided_pls                                 0.890
+12         3  aggpca_ls                                 0.850
+17         5 guided_pls                                 0.913
+52        13  aggpca_ls                                 0.855
+57        15 guided_pls                                 0.868
+67        17     aggpca                                 0.774
+68        17  aggpca_ls                                 0.764
+77        20 guided_pls                                 0.927
+   FS_original_container_v131 FS_original_container_old_code FS_ghcr_old_code
+1                       0.893                          0.890            0.886
+12                      0.850                          0.850            0.850
+17                      0.913                          0.913            0.913
+52                      0.855                          0.855            0.855
+57                      0.868                          0.868            0.868
+67                      0.774                          0.774            0.774
+68                      0.764                          0.764            0.764
+77                      0.925                          0.927            0.925
+   FS_ghcr_v131 FS_range_across_env n_components_boundary_tie_ghcr_v131
+1         0.928             0.04200                                   1
+12        0.850             0.00000                                   1
+17        0.913             0.00000                                   1
+52        0.855             0.00000                                   1
+57        0.868             0.00000                                   1
+67        0.774             0.00000                                   1
+68        0.764             0.00000                                   1
+77        0.925             0.00113                                   1
+                         environment     method FS_imb_mean FS_imb_min
+1 stored_original_container_old_code guided_pls      0.8457     0.6336
+2            original_container_v131 guided_pls      0.8458     0.6336
+3        original_container_old_code guided_pls      0.8457     0.6336
+4                      ghcr_old_code guided_pls      0.8455     0.6336
+5                          ghcr_v131 guided_pls      0.8476     0.6336
+  FS_imb_max
+1      0.952
+2      0.952
+3      0.952
+4      0.952
+5      0.952
+      sample         comparison
+689 grafting stored_vs_oldrerun
+690 grafting stored_vs_oldrerun
+                                                                key FS_old
+689          grafting|L1_Gra14bo2.fq.sorted.bam|guided_pls|original 0.7950
+690 grafting|L1_Gra14bo2.fq.sorted.bam|guided_pls|merged_duplicates 0.9195
+    FS_new FS_absdiff best_At_equal best_Pj_equal
+689 0.8048    0.00974         FALSE          TRUE
+690 0.9292    0.00974         FALSE          TRUE

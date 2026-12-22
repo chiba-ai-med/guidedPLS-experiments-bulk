@@ -1,0 +1,33 @@
+[PASS] tie: distinct values -> none
+[PASS] tie: 4 genes tied at rank 200 -> boundary_tie, ranks 200-203
+[PASS] tie: tie inside top-K only -> none
+[PASS] tie: rounding-level difference counts as tie
+[PASS] tie: all equal -> all_equal
+[PASS] tie: sign ignored
+[PASS] I=2: every standardised category profile is +-1/sqrt(2)
+[PASS] I=2: guided-PLS |loadings| all equal (both species)
+[PASS] I=2: class-size-normalised guided-PLS also all equal
+[PASS] I=2: aggrPCA loadings are NOT all equal (left defined)
+[PASS] I=3: guided-PLS loadings have a unique top-200
+[PASS] dup: identical 0d/graft columns give FS = 0.5 exactly
+[PASS] dup: which.max picks 0d in all dims -> CFC_index = 1
+[PASS] dup: CFC_set = 1 distinct shared condition / k = 0.25
+[PASS] dup: merging the duplicated pair removes the 0.5 cap
+[PASS] gran: exactly the 6 I=2 guided-PLS rows are NA, others identical
+[PASS] gran: aggrPCA I=2 rows keep their values
+[PASS] gran (mutant): zero-filling instead of NA is detected
+[PASS] gran (mutant): leaving one rank-dependent column is detected
+[PASS] gran: a missing target row is an error
+[PASS] gran: a duplicated row is an error
+[PASS] gran: an extra I=2 guided-PLS scheme is an error
+[PASS] gran: a target row with I != 2 is an error
+[PASS] fig5d: 2 samples x 6 methods x 2 metrics = 24 rows, method order kept
+[PASS] fig5d: guided_pca_all / agg_pca_yx not included
+[PASS] fig5d: duplicated LORO key is an error
+[PASS] fig5d: missing method is an error
+[PASS] fig5d: full_data mismatch between tables is an error
+[PASS] fig5d: NA range is an error
+[PASS] fig5d: wrong fold count is an error
+[PASS] fig5d: range not containing the full value is kept unchanged and flagged
+[PASS] csv: embedded newline / comma survive a round trip
+32 / 32 tests passed

@@ -1,0 +1,145 @@
+"scheme_label","I","method","metric","value","id"
+"time
+(I=3, rank C=2)",3,"guided-PLS","FS",0.677060590763078,1
+"time
+(I=3, rank C=2)",3,"[sens.] guided-PLS, class-size-normalised Y","FS",0.688351140537238,2
+"time
+(I=3, rank C=2)",3,"metadata-aggregated PCA","FS",0.571184721559785,3
+"time
+(I=3, rank C=2)",3,"metadata-aggregated PCA (LS)","FS",0.567994523807466,4
+"parasitism
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA","FS",0.96279589026067,7
+"parasitism
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA (LS)","FS",0.96279589026067,8
+"wol
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA","FS",0.785399459532419,11
+"wol
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA (LS)","FS",0.785399459532419,12
+"time_plus_parasitism
+(I=5, rank C=3)",5,"guided-PLS","FS",0.861255096082239,13
+"time_plus_parasitism
+(I=5, rank C=3)",5,"[sens.] guided-PLS, class-size-normalised Y","FS",0.85264046233458,14
+"time_plus_parasitism
+(I=5, rank C=3)",5,"metadata-aggregated PCA","FS",0.703306676696101,15
+"time_plus_parasitism
+(I=5, rank C=3)",5,"metadata-aggregated PCA (LS)","FS",0.699929585765815,16
+"all_original
+(I=7, rank C=4)",7,"guided-PLS","FS",0.843993273055431,17
+"all_original
+(I=7, rank C=4)",7,"[sens.] guided-PLS, class-size-normalised Y","FS",0.88733685940121,18
+"all_original
+(I=7, rank C=4)",7,"metadata-aggregated PCA","FS",0.70229218310808,19
+"all_original
+(I=7, rank C=4)",7,"metadata-aggregated PCA (LS)","FS",0.680974444772278,20
+"time_x_parasitism
+(I=6, rank C=5)",6,"guided-PLS","FS",0.815492548726833,21
+"time_x_parasitism
+(I=6, rank C=5)",6,"[sens.] guided-PLS, class-size-normalised Y","FS",0.899015810260304,22
+"time_x_parasitism
+(I=6, rank C=5)",6,"metadata-aggregated PCA","FS",0.698433512284615,23
+"time_x_parasitism
+(I=6, rank C=5)",6,"metadata-aggregated PCA (LS)","FS",0.72076218318566,24
+"time
+(I=3, rank C=2)",3,"guided-PLS","CFC_index",0.5,1
+"time
+(I=3, rank C=2)",3,"[sens.] guided-PLS, class-size-normalised Y","CFC_index",0.5,2
+"time
+(I=3, rank C=2)",3,"metadata-aggregated PCA","CFC_index",0.5,3
+"time
+(I=3, rank C=2)",3,"metadata-aggregated PCA (LS)","CFC_index",0.5,4
+"parasitism
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA","CFC_index",1,7
+"parasitism
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA (LS)","CFC_index",1,8
+"wol
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA","CFC_index",0,11
+"wol
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA (LS)","CFC_index",0,12
+"time_plus_parasitism
+(I=5, rank C=3)",5,"guided-PLS","CFC_index",0.666666666666667,13
+"time_plus_parasitism
+(I=5, rank C=3)",5,"[sens.] guided-PLS, class-size-normalised Y","CFC_index",0.666666666666667,14
+"time_plus_parasitism
+(I=5, rank C=3)",5,"metadata-aggregated PCA","CFC_index",0.666666666666667,15
+"time_plus_parasitism
+(I=5, rank C=3)",5,"metadata-aggregated PCA (LS)","CFC_index",0.666666666666667,16
+"all_original
+(I=7, rank C=4)",7,"guided-PLS","CFC_index",1,17
+"all_original
+(I=7, rank C=4)",7,"[sens.] guided-PLS, class-size-normalised Y","CFC_index",0.75,18
+"all_original
+(I=7, rank C=4)",7,"metadata-aggregated PCA","CFC_index",0.25,19
+"all_original
+(I=7, rank C=4)",7,"metadata-aggregated PCA (LS)","CFC_index",0.25,20
+"time_x_parasitism
+(I=6, rank C=5)",6,"guided-PLS","CFC_index",0.5,21
+"time_x_parasitism
+(I=6, rank C=5)",6,"[sens.] guided-PLS, class-size-normalised Y","CFC_index",0.75,22
+"time_x_parasitism
+(I=6, rank C=5)",6,"metadata-aggregated PCA","CFC_index",0.5,23
+"time_x_parasitism
+(I=6, rank C=5)",6,"metadata-aggregated PCA (LS)","CFC_index",0.5,24
+"time
+(I=3, rank C=2)",3,"guided-PLS","CFC_set",0.5,1
+"time
+(I=3, rank C=2)",3,"[sens.] guided-PLS, class-size-normalised Y","CFC_set",0.5,2
+"time
+(I=3, rank C=2)",3,"metadata-aggregated PCA","CFC_set",0.5,3
+"time
+(I=3, rank C=2)",3,"metadata-aggregated PCA (LS)","CFC_set",0.5,4
+"parasitism
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA","CFC_set",1,7
+"parasitism
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA (LS)","CFC_set",1,8
+"wol
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA","CFC_set",0,11
+"wol
+(I=2, rank C=1)
+guided-PLS (both):
+not rankable",2,"metadata-aggregated PCA (LS)","CFC_set",0,12
+"time_plus_parasitism
+(I=5, rank C=3)",5,"guided-PLS","CFC_set",0.666666666666667,13
+"time_plus_parasitism
+(I=5, rank C=3)",5,"[sens.] guided-PLS, class-size-normalised Y","CFC_set",0.666666666666667,14
+"time_plus_parasitism
+(I=5, rank C=3)",5,"metadata-aggregated PCA","CFC_set",0.666666666666667,15
+"time_plus_parasitism
+(I=5, rank C=3)",5,"metadata-aggregated PCA (LS)","CFC_set",0.666666666666667,16
+"all_original
+(I=7, rank C=4)",7,"guided-PLS","CFC_set",1,17
+"all_original
+(I=7, rank C=4)",7,"[sens.] guided-PLS, class-size-normalised Y","CFC_set",0.75,18
+"all_original
+(I=7, rank C=4)",7,"metadata-aggregated PCA","CFC_set",0.5,19
+"all_original
+(I=7, rank C=4)",7,"metadata-aggregated PCA (LS)","CFC_set",0.5,20
+"time_x_parasitism
+(I=6, rank C=5)",6,"guided-PLS","CFC_set",0.5,21
+"time_x_parasitism
+(I=6, rank C=5)",6,"[sens.] guided-PLS, class-size-normalised Y","CFC_set",0.75,22
+"time_x_parasitism
+(I=6, rank C=5)",6,"metadata-aggregated PCA","CFC_set",0.5,23
+"time_x_parasitism
+(I=6, rank C=5)",6,"metadata-aggregated PCA (LS)","CFC_set",0.5,24

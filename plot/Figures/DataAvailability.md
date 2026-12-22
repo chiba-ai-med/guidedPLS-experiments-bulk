@@ -4,7 +4,8 @@
 
 ### Parasitism
 
-- **Organisms**: *Arabidopsis thaliana* (At) × *Phelipanche aegyptiaca* (Pa)
+- **Organisms**: *Arabidopsis thaliana* (At) × *Phtheirospermum japonicum* (Pj)
+  - 2026-12-22 訂正（以前は *Phelipanche aegyptiaca* (Pa) と誤記）。根拠: 提供元の `data/naist/README.txt`「Pj (コシオガマ、寄生植物)」、入力 `filtered_Pj_tpm.csv` の遺伝子 ID が *P. japonicum* ゲノム v1（`Pjv1_*`）、オーソログ表 `TAIR10_Pjv1_RBH2.txt` の README「ArabidopsisとP.japonicum(コシオガマ)」。
 - **Source**: 共同研究者（NAIST）より提供
 - **GEO accession**: なし（未公開データ）
 - **内容**: wt/wol × 寄生±、時系列 (1d, 3d, 7d)、TPM + raw counts

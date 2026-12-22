@@ -13,7 +13,7 @@ This repository is one of four sibling repositories that together support a sing
 
 This pipeline evaluates cross-species factor analysis methods using two datasets:
 
-- **Parasitism**: *Phelipanche aegyptiaca* on *Arabidopsis thaliana* (NAIST)
+- **Parasitism**: *Phtheirospermum japonicum* on *Arabidopsis thaliana* (NAIST)
 - **Grafting**: *Phtheirospermum japonicum* on *Arabidopsis thaliana* (Kurotani et al., 2020)
 
 The following four methods are compared:
@@ -76,6 +76,16 @@ snakemake revision --use-singularity -j 8 --rerun-triggers mtime
 ```
 
 Definitions and results: `plot/Figures/revision_bulk.md`.
+
+### Final revision figures with guidedPLS 1.3.1 (Fig. 5d, granularity)
+
+Verification of guidedPLS 1.3.1 (`workflow/verify_v131.smk`, `docs/verify_guidedPLS_v1.3.1.md`) and the final Fig. 5d / granularity tables and figures built from it (`workflow/final_v131.smk`, about 1 min; outputs in `output/final_v131/` and `plot/Figures/final_v131/`):
+
+```bash
+snakemake -s workflow/final_v131.smk --use-singularity -j 2
+```
+
+Figure numbers of the manuscript vs file names: `plot/Figures/figure_index.md`. Details: `docs/final_revision_v131.md`.
 
 ## License
 

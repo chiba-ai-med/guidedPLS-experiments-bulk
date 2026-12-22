@@ -1,0 +1,56 @@
+granularity rows by tie class:
+           
+            FALSE TRUE
+  all_equal     0    6
+  none         32    6
+granularity recomputed vs stored: max |diff| = 4.440892e-16 ; rows with differing metrics: 0 
+[1] sample        scheme        method        condition_set max_abs_diff 
+[6] same_best    
+<0 rows> (or 0-length row.names)
+imbalance recomputed vs stored: max |diff| = 4.440892e-16 
+imbalance components with a boundary tie:
+    replicate     method species component        class n_tied_at_K
+3           1 guided_pls      At         3 boundary_tie          20
+92          3  aggpca_ls      At         4 boundary_tie           2
+132         5 guided_pls      At         4 boundary_tie           2
+415        13  aggpca_ls      Pj         3 boundary_tie           2
+450        15 guided_pls      At         2 boundary_tie           4
+533        17     aggpca      Pj         1 boundary_tie           2
+544        17  aggpca_ls      Pj         4 boundary_tie           2
+611        20 guided_pls      At         3 boundary_tie          18
+    tied_rank_from tied_rank_to
+3              188          207
+92             200          201
+132            200          201
+415            200          201
+450            198          201
+533            200          201
+544            200          201
+611            198          215
+LORO components with a boundary tie (v1.3.1):
+       sample                  held_out               method what component
+96   grafting L1_Gra03bo1.fq.sorted.bam            aggpca_ls   Pj         4
+104  grafting L1_Gra05bo1.fq.sorted.bam           guided_pls   Pj         4
+164  grafting L1_Gra00at2.fq.sorted.bam           guided_pls   At         4
+283  grafting L1_Gra05bo2.fq.sorted.bam            aggpca_ls   At         3
+309  grafting L1_Gra07bo2.fq.sorted.bam               aggpca   Pj         1
+484  grafting L1_Gra00at4.fq.sorted.bam           guided_pls   At         4
+539  grafting L1_Gra01bo4.fq.sorted.bam            aggpca_ls   At         3
+556  grafting L1_Gra03bo4.fq.sorted.bam guided_pls_classnorm   At         4
+789  grafting L1_Gra14bo1.fq.sorted.bam               aggpca   Pj         1
+916  grafting L1_Gra06bo2.fq.sorted.bam               aggpca   At         4
+931  grafting L1_Gra14bo2.fq.sorted.bam           guided_pls   At         3
+1205 grafting L1_Gra04bo4.fq.sorted.bam               aggpca   Pj         1
+     boundary_rel_margin_new
+96              0.000000e+00
+104             0.000000e+00
+164             0.000000e+00
+283             0.000000e+00
+309             0.000000e+00
+484             0.000000e+00
+539             0.000000e+00
+556             0.000000e+00
+789             0.000000e+00
+916             0.000000e+00
+931             1.372508e-16
+1205            0.000000e+00

@@ -1,0 +1,7 @@
+"sample","metric","method","x","y","fill","ymin","ymax"
+"grafting","CFC_index","guided-PLS",1,1,"#1B9E77",0.5,1
+"grafting","CFC_index","RBH-PLS",2,1,"#D95F02",1,1
+"grafting","CFC_index","guided-PCA",3,0.75,"#7570B3",0.5,1
+"grafting","CFC_index","PCA",4,0.5,"#E7298A",0.25,0.75
+"grafting","CFC_index","aggrPCA (unit)",5,0.75,"#66A61E",0.75,1
+"grafting","CFC_index","aggrPCA (LS)",6,1,"#E6AB02",0.75,1

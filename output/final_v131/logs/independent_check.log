@@ -1,0 +1,46 @@
+[PASS] parasitism1 guided_pls FS full 0.8440 [0.7792, 0.8794] n=57
+[PASS] parasitism1 guided_pls CFC_index full 1.0000 [0.7500, 1.0000] n=57
+[PASS] parasitism1 rbh_pls FS full 0.5536 [0.5244, 0.6424] n=57
+[PASS] parasitism1 rbh_pls CFC_index full 0.0000 [0.0000, 0.0000] n=57
+[PASS] parasitism1 guided_pca_k4 FS full 0.6555 [0.5888, 0.6832] n=57
+[PASS] parasitism1 guided_pca_k4 CFC_index full 0.2500 [0.0000, 0.2500] n=57
+[PASS] parasitism1 pca FS full 0.7333 [0.6531, 0.7625] n=57
+[PASS] parasitism1 pca CFC_index full 0.0000 [0.0000, 0.2500] n=57
+[PASS] parasitism1 aggpca FS full 0.7023 [0.6171, 0.7684] n=57
+[PASS] parasitism1 aggpca CFC_index full 0.2500 [0.0000, 0.5000] n=57
+[PASS] parasitism1 aggpca_ls FS full 0.6810 [0.5742, 0.7223] n=57
+[PASS] parasitism1 aggpca_ls CFC_index full 0.2500 [0.0000, 0.7500] n=57
+[PASS] parasitism1 folds 
+[PASS] grafting guided_pls FS full 0.7868 [0.6567, 0.8172] n=40
+[PASS] grafting guided_pls CFC_index full 1.0000 [0.5000, 1.0000] n=40
+[PASS] grafting rbh_pls FS full 0.5000 [0.5000, 0.5000] n=40
+[PASS] grafting rbh_pls CFC_index full 1.0000 [1.0000, 1.0000] n=40
+[PASS] grafting guided_pca_k4 FS full 0.6773 [0.6205, 0.7765] n=40
+[PASS] grafting guided_pca_k4 CFC_index full 0.7500 [0.5000, 1.0000] n=40
+[PASS] grafting pca FS full 0.6813 [0.6510, 0.7423] n=40
+[PASS] grafting pca CFC_index full 0.5000 [0.2500, 0.7500] n=40
+[PASS] grafting aggpca FS full 0.7108 [0.6617, 0.7750] n=40
+[PASS] grafting aggpca CFC_index full 0.7500 [0.7500, 1.0000] n=40
+[PASS] grafting aggpca_ls FS full 0.6996 [0.6577, 0.7796] n=40
+[PASS] grafting aggpca_ls CFC_index full 1.0000 [0.7500, 1.0000] n=40
+[PASS] grafting folds 
+[PASS] plotted Fig5d values = table (24 bars) 
+[PASS] reference parasitism1 guided_pls 
+[PASS] reference grafting guided_pls 
+[PASS] reference parasitism1 rbh_pls 
+[PASS] reference grafting rbh_pls 
+[PASS] reference parasitism1 guided_pca_k4 
+[PASS] reference grafting guided_pca_k4 
+[PASS] reference parasitism1 pca 
+[PASS] reference grafting pca 
+[PASS] reference parasitism1 aggpca 
+[PASS] reference grafting aggpca 
+[PASS] reference parasitism1 aggpca_ls 
+[PASS] reference grafting aggpca_ls 
+[PASS] granularity rows match shadow (44) 
+[PASS] granularity: 6 undefined rows 
+[PASS] granularity: undefined rows all NA in rank columns 
+[PASS] granularity: other rows equal shadow 
+[PASS] granularity: rank / class sizes kept for undefined rows 
+[PASS] granularity plot: no undefined point drawn 
+45 / 45 independent checks passed

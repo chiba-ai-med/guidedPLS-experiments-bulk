@@ -1,6 +1,6 @@
 # guided-PLS 査読対応（BIOINF-2026-2613）: bulk RNA-seq 追加実験のまとめ
 
-最終更新: 2026-12-09
+最終更新: 2026-12-22（§3 注記、§7.2、§7.4、§10、§12 を guidedPLS 1.3.1 の最終版に合わせて更新。経緯は `docs/final_revision_v131.md`）
 対象リポジトリ: `guidedPLS-experiments-bulk`。single-cell（Pamona との比較など）とシミュレーションは、それぞれ `guidedPLS-experiments-sc` と `guidedPLS-experiments-sim` で扱っている。
 
 詳しい定式化と導出は `plot/Figures/revision_bulk.md` にある。この文書は、論文改訂に使うための要約である。数値はすべて `output/revision/*.csv` から転記した。
@@ -75,7 +75,7 @@
 | guided-PLS | **0.844** | **1.00** | **1.00** | **0.787** | **0.911** | **1.00** | **1.00** |
 | aggregated PCA | 0.702 | 0.25 | 0.50 | 0.711 | 0.796 | 0.75 | 0.75 |
 | aggregated PCA (LS) | 0.681 | 0.25 | 0.50 | 0.700 | 0.775 | 1.00 | 0.75 |
-| RBH-PLS | 0.554 | 0.00 | 0.00 | 0.500 | 0.790 | 1.00* | 0.25 |
+| RBH-PLS | 0.554 | 0.00 | 0.00 | 0.500† | 0.790 | 1.00† | 0.25 |
 | guided-PCA (k=4) | 0.655 | 0.25 | 0.75 | 0.677 | 0.769 | 0.75 | 0.75 |
 | PCA | 0.733 | 0.00 | 0.50 | 0.681 | 0.739 | 0.50 | 0.75 |
 | [感度] 正規化 Y | 0.887 | 0.75 | 0.75 | 0.742 | 0.867 | 1.00 | 1.00 |
@@ -83,7 +83,7 @@
 | [感度] agg_pca_yx | 0.862 | 0.75 | 0.75 | 0.784 | 0.909 | 1.00 | 1.00 |
 | [参照] label-only | 0.738 | 0.60 | 0.60 | 0.647 | 0.748 | 0.70 | 0.40 |
 
-\* RBH-PLS の grafting は、全次元の最良条件が 0d に偏っている。CFC_index = 1 はこの偏りによるもので、CFC_set は 0.25 になる。
+† 同点。grafting の 0d と graft は同じサンプル分割で、DEG 集合も両種で完全に一致する（`output/final_v131/tables/grafting_0d_graft_duplicate_check.csv`）。RBH-PLS は全 4 次元で 0d と graft が同じ最大値になり（`grafting_rbh_pls_tie_by_dimension.csv`）、次元ごとの FS はちょうど 0.5、`which.max` が先頭の 0d を選ぶので CFC_index = 1 になる。異なる条件の数で見る CFC_set は 0.25。Fig. 5d ではこの 2 本に「tie」と注記した（有意差の記号ではない）。
 
 **読み取り**
 
@@ -201,21 +201,26 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 
 ### 7.2 粒度（FS: guided-PLS / aggregated PCA / LS）
 
+出典は `output/final_v131/tables/granularity_publication.csv`（guidedPLS 1.3.1）。
+
 | データ | スキーム | I | rank | FS（guided-PLS / aggPCA / LS） | CFC_index（同） |
 |---|---|---|---|---|---|
-| parasitism | parasitism だけ | 2 | 1 | 0.746 / **0.963** / **0.963** | 1 / 1 / 1 |
-| parasitism | wol だけ | 2 | 1 | 0.655 / 0.785 / 0.785 | 0 / 0 / 0 |
+| parasitism | parasitism だけ | 2 | 1 | NA‡ / 0.963 / 0.963 | NA‡ / 1 / 1 |
+| parasitism | wol だけ | 2 | 1 | NA‡ / 0.785 / 0.785 | NA‡ / 0 / 0 |
 | parasitism | time | 3 | 2 | **0.677** / 0.571 / 0.568 | 0.5 / 0.5 / 0.5 |
 | parasitism | time + parasitism | 5 | 3 | **0.861** / 0.703 / 0.700 | 0.67 / 0.67 / 0.67 |
 | parasitism | time × parasitism | 6 | 5 | **0.815** / 0.698 / 0.721 | 0.5 / 0.5 / 0.5 |
 | parasitism | 全体（元の定義） | 7 | 4 | **0.844** / 0.702 / 0.681 | 1 / 0.25 / 0.25 |
-| grafting | graft だけ | 2 | 1 | 0.597 / **0.921** / **0.921** | 0 / 1 / 1 |
+| grafting | graft だけ | 2 | 1 | NA‡ / 0.921 / 0.921 | NA‡ / 1 / 1 |
 | grafting | time を 3 区分に粗く | 3 | 2 | **0.918** / 0.734 / 0.737 | 1 / 0.5 / 0.5 |
 | grafting | 粗い time 3 + graft | 5 | 3 | **0.931** / 0.787 / 0.789 | 0.67 / 0.67 / 0.67 |
 | grafting | time 9 | 9 | 8 | **0.825** / 0.741 / 0.725 | 1 / 0.75 / 1 |
 | grafting | 全体（元の定義） | 11 | 8 | **0.911** / 0.796 / 0.775 | 1 / 0.75 / 1 |
 
-- I = 2 の単一 factor では aggregated PCA が上回った。I ≥ 3 では、すべてのスキームで guided-PLS の FS が高かった（+0.08〜+0.18）。
+‡ 順位付け不能（値なし）。I = 2 では、各遺伝子のカテゴリ方向のプロファイルを標準化すると必ず ±1/√2 になる。そのため guided-PLS（正規化 Y 版も同じ）の荷重の絶対値は全遺伝子で等しく、top-200 遺伝子集合が定まらない。実際の荷重でも、この 6 行（3 スキーム × 2 手法）だけが全遺伝子同値で、ほかの 38 行に同値はなかった（`output/final_v131/ties/granularity_tie_by_row.csv`）。以前の表の値（0.746、0.655、0.597 など）は同値の並びが偶然決めたもので、環境によって 0.52〜0.75 の間で変わる（`granularity_undefined_rows_by_environment.csv`）。FS_At、FS_Pj、FS、CFC_index、CFC_set、最良条件、n_distinct を NA とし、I、rank、クラスの大きさ、上位成分の寄与率は残した。aggregated PCA の I = 2 の値は定義どおりに計算でき、そのまま残した。
+
+- I = 2 の単一 factor では、guided-PLS は top-200 による評価ができないので、aggregated PCA との優劣は比較できない（「aggregated PCA が上回った」とはしない）。
+- I ≥ 3 では、すべてのスキームで guided-PLS の FS が aggregated PCA（unit / LS）より高かった（+0.08〜+0.18）。
 - カテゴリを細かくすれば良くなるわけではない。parasitism では time × parasitism（I=6）が、組み合わせない元の定義（I=7）より低かった。
 
 ### 7.3 寄与
@@ -233,6 +238,7 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 | aggregated PCA (LS) | 0.283 → 0.458 | 0.775 → 0.817 |
 
 - 和で集約する guided-PLS は、反復の少ないカテゴリを過小に表現する。平均で集約する手法は、この影響を受けにくい。
+- 表の値は保存値（元のコンテナ、旧コード）。一部の draw では、200 位付近に少数の遺伝子の同値がある（全遺伝子同値の §7.2 とは別の現象で、除外はしていない）。結果が計算環境で変わったのは guided-PLS の draw 1（FS 0.886〜0.928）と draw 20（0.925〜0.927）だけで、guided-PLS の不均衡時 FS 平均は 0.8455〜0.8476 の幅に収まる（`output/final_v131/tables/imbalance_partial_ties.csv`、`imbalance_guided_pls_mean_by_environment.csv`）。ほかの draw の同値（2〜4 遺伝子）は、どの環境でも結果を変えなかった。
 - 20 回は同じデータの再サンプリングであり、独立な反復ではない。
 
 ## 8. 結果から支持される主張
@@ -258,17 +264,24 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 
 ## 10. 論文に使える図表
 
+投稿用の番号との対応と最終版のファイルは `plot/Figures/figure_index.md` にまとめた。bulk の主図は本稿の **Fig. 5**（リポジトリ内のファイル名は旧番号の `Fig4A`–`D`）。BMMC が Fig. S7 に入るため、従来の bulk の Fig. S7 は投稿時に **Fig. S8** として扱う。
+
 | 用途 | ファイル |
 |---|---|
-| 主図の候補（全手法の全データ値と LORO の範囲） | `plot/revision/RevFig_bulk_comparison_loro.{png,pdf}` |
+| Fig. 5d（6 手法、全データの棒 + LORO 範囲） | `plot/Figures/final_v131/Fig5d_{factor_specificity,concordance}_{parasitism,grafting}.{png,pdf}`、凡例 `Fig5d_legend`、配置確認用 `Fig5d_composite_preview` |
+| 補足: Fig. 5d の範囲を見やすくした版 | `plot/Figures/final_v131/FigS_bulk_fig5d_loro_range.{png,pdf}` |
+| 補足: 粒度（I = 2 の guided-PLS は「not rankable」） | `plot/Figures/final_v131/RevFigS_bulk_granularity_{parasitism,grafting}.{png,pdf}`（`plot/revision/` の旧版を置き換える） |
+| 補足: 全手法の全データ値と LORO の範囲 | `plot/revision/RevFig_bulk_comparison_loro.{png,pdf}` |
 | 補足: LORO ペア差 | `plot/revision/RevFigS_bulk_paired_difference_loro.{png,pdf}` |
-| 補足: 粒度 | `plot/revision/RevFigS_bulk_granularity_{parasitism,grafting}.{png,pdf}` |
 | 補足: カテゴリ重み | `plot/revision/RevFigS_bulk_category_weight.{png,pdf}` |
 | 補足: 不均衡 | `plot/revision/RevFigS_bulk_imbalance.{png,pdf}` |
 | 補足: 次元 × 条件の enrichment | `plot/revision/RevFigS_bulk_enrichment_heatmap_{parasitism,grafting}.{png,pdf}` |
-| 表: 全データ | `output/revision/summary_full_data.csv` |
+| 表: Fig. 5d の値 | `output/final_v131/tables/fig5d_main.csv` |
+| 表: grafting の 0d・graft 統合版（主図とは別） | `output/final_v131/tables/suppl_grafting_merged_duplicates.csv` |
+| 表: 全データ（全手法、主・感度・参照の区別つき） | `output/final_v131/tables/full_data_all_methods.csv` |
+| 表: 粒度（出版用、NA と理由つき） | `output/final_v131/tables/granularity_publication.csv` |
 | 表: LORO | `output/revision/summary_loro.csv`、`summary_loro_paired_difference.csv` |
-| 表: 粒度・寄与・不均衡 | `output/revision/summary_{granularity,category_contribution,imbalance}.csv` |
+| 表: 寄与・不均衡 | `output/revision/summary_{category_contribution,imbalance}.csv` |
 | 実行条件（k、遺伝子数） | `output/{sample}/revision/compare/method_conditions.csv` |
 | DEG 数 | `output/{sample}/revision/compare/deg_sizes.csv` |
 
@@ -293,9 +306,9 @@ LORO の各回は n−1 個の単位を共有しているので、強く従属�
 著者の確認が必要な点（コードは変更していない。詳細は revision_bulk.md §7）:
 
 1. `preprocess_parasitism1.R` で、`Y_*_wol` の列名と中身が入れ替わっている。図のラベルだけの問題で、DEG と数値には影響しない。
-2. parasitism の寄生植物の種名が一致していない。`DataAvailability.md` は *Phelipanche aegyptiaca*、コードと RBH 表は *P. japonicum*。
-3. 本文の guided-PCA の値を、k=4 版（rank 以内の次元）に置き換えるかどうか。
-4. grafting の FS を、merged 版と併記するかどうか。
+2. （2026-12-22 に訂正）parasitism の寄生植物は *Phtheirospermum japonicum*（コシオガマ）。提供元の `data/naist/README.txt`、遺伝子 ID（`Pjv1_*`）、RBH 表の README で確認し、`DataAvailability.md` と `README.md` の *Phelipanche aegyptiaca* を直した。
+3. （対応済み）Fig. 5d は guided-PCA を k = 4 版にした。
+4. （対応済み）grafting の merged 版は主図に混ぜず、補足表 `suppl_grafting_merged_duplicates.csv` に分けた。
 
 既存パイプラインについて:
 

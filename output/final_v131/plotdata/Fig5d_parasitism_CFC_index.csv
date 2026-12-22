@@ -1,0 +1,7 @@
+"sample","metric","method","x","y","fill","ymin","ymax"
+"parasitism1","CFC_index","guided-PLS",1,1,"#1B9E77",0.75,1
+"parasitism1","CFC_index","RBH-PLS",2,0,"#D95F02",0,0
+"parasitism1","CFC_index","guided-PCA",3,0.25,"#7570B3",0,0.25
+"parasitism1","CFC_index","PCA",4,0,"#E7298A",0,0.25
+"parasitism1","CFC_index","aggrPCA (unit)",5,0.25,"#66A61E",0,0.5
+"parasitism1","CFC_index","aggrPCA (LS)",6,0.25,"#E6AB02",0,0.75

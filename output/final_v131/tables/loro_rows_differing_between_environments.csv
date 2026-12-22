@@ -1,0 +1,3 @@
+"sample","comparison","key","FS_old","FS_new","FS_absdiff","best_At_equal","best_Pj_equal"
+"grafting","stored_vs_oldrerun","grafting|L1_Gra14bo2.fq.sorted.bam|guided_pls|original",0.795048505909577,0.804788571319817,0.00974006541023997,FALSE,TRUE
+"grafting","stored_vs_oldrerun","grafting|L1_Gra14bo2.fq.sorted.bam|guided_pls|merged_duplicates",0.919477515502321,0.929217580912561,0.00974006541023997,FALSE,TRUE

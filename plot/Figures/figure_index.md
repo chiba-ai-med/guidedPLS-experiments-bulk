@@ -1,4 +1,28 @@
-# Figure Index — guidedPLS-experiments-bulk (Fig.4 in paper)
+# Figure Index — guidedPLS-experiments-bulk
+
+## 投稿用の番号とファイルの対応（2026-12-22、Bioinformatics 改訂稿）
+
+リポジトリ内のファイル名は旧番号（`Fig4A`–`D`、`FigS7`）のままにしてある（一括リネームはしない）。投稿時は次のように読み替える。
+
+| 投稿用 | 内容 | 使うファイル | 作成スクリプト |
+|---|---|---|---|
+| Fig. 5a | parasitism のスコア散布図（guided-PLS、RBH-PLS） | `plot/Figures/main/Fig4A_{guided_pls,rbh_pls,legend}.{png,pdf}`（既存のまま） | `src/plot_fig4ab.R` |
+| Fig. 5b | grafting のスコア散布図 | `plot/Figures/main/Fig4B_{guided_pls,rbh_pls,legend}.{png,pdf}`（既存のまま） | `src/plot_fig4ab.R` |
+| Fig. 5c | guided-PLS の次元 × 条件の −log10 p | `plot/Figures/main/Fig4C_heatmap_*`、`Fig4C_legend`（既存のまま） | `src/plot_fig4c.R` |
+| **Fig. 5d** | FS と CFC（index-paired）。6 手法、棒 = 全データ、細線 = LORO の min–max | **`plot/Figures/final_v131/Fig5d_{factor_specificity,concordance}_{parasitism,grafting}.{png,pdf}`、`Fig5d_legend`**（配置確認用 `Fig5d_composite_preview`）。旧版 `main/Fig4D_*` は使わない | `src/final_v131/13_plots.R` |
+| Fig. S8（旧 bulk Fig. S7） | 次元 × 条件 heatmap（4 手法） | `plot/Figures/FigS7/heatmap_*`（既存のまま。BMMC が Fig. S7 に入るため番号だけ S8 に） | 既存パイプライン |
+| 補足（範囲版） | Fig. 5d と同じ配置で、全データ値と LORO の範囲を見やすくした版 | `plot/Figures/final_v131/FigS_bulk_fig5d_loro_range.{png,pdf}` | `src/final_v131/13_plots.R` |
+| 補足（粒度） | metadata の粒度。I = 2 の guided-PLS は「not rankable」 | `plot/Figures/final_v131/RevFigS_bulk_granularity_{parasitism,grafting}.{png,pdf}`（`plot/revision/` の同名旧版を置き換える） | `src/final_v131/13_plots.R` |
+| その他の改訂用補足 | LORO ペア差、カテゴリ重み、不均衡、enrichment | `plot/revision/RevFig*`（`docs/revision_summary.md` §10） | `src/revision_summary.R` |
+
+- Fig. 5d の数値: `output/final_v131/tables/fig5d_main.csv`。grafting の 0d・graft 統合版は主図に混ぜず、`output/final_v131/tables/suppl_grafting_merged_duplicates.csv` に分けた。
+- 作成手順: `snakemake -s workflow/final_v131.smk --use-singularity -j 2`。入力・検証・旧値との対応は `docs/final_revision_v131.md`。
+- Fig. 5d の変更点（旧 `Fig4D_*` から）: aggrPCA（unit / LS）の 2 本を右に追加し、guided-PCA を全次元（7 / 11 成分）から 4 成分に揃えた。LORO の範囲を細線で加え、FS の y 軸を 0–1 に固定した。grafting の RBH-PLS は `*` をやめ、「tie」と注記した。色（Dark2 の 1–4 番）、並び、凡例の形式は変えていない。
+
+---
+
+以下は 2026-05 時点の計画メモ（当時は Fig.4 と呼んでいた）。パネルの説明は実際のファイルと合っていない部分がある。たとえば実際の Fig4A は parasitism の散布図、Fig4D は FS と concordance の棒グラフである。現行の対応は上の表を見ること。
+
 
 ## Main Figures (plot/Figures/main/)
 

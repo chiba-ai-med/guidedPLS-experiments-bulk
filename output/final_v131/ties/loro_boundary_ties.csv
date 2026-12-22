@@ -1,0 +1,13 @@
+"sample","held_out","method","what","component","identical_set","n_diff","identical_full_rank_order","first_rank_position_differing","boundary_rel_margin_old","boundary_rel_margin_new","boundary_tie_v131"
+"grafting","L1_Gra03bo1.fq.sorted.bam","aggpca_ls","Pj",4,TRUE,0,FALSE,305,0,0,TRUE
+"grafting","L1_Gra05bo1.fq.sorted.bam","guided_pls","Pj",4,TRUE,0,FALSE,2654,0,0,TRUE
+"grafting","L1_Gra00at2.fq.sorted.bam","guided_pls","At",4,FALSE,1,FALSE,200,2.09249865579803e-16,0,TRUE
+"grafting","L1_Gra05bo2.fq.sorted.bam","aggpca_ls","At",3,TRUE,0,TRUE,NA,0,0,TRUE
+"grafting","L1_Gra07bo2.fq.sorted.bam","aggpca","Pj",1,TRUE,0,TRUE,NA,0,0,TRUE
+"grafting","L1_Gra00at4.fq.sorted.bam","guided_pls","At",4,TRUE,0,FALSE,563,0,0,TRUE
+"grafting","L1_Gra01bo4.fq.sorted.bam","aggpca_ls","At",3,TRUE,0,TRUE,NA,0,0,TRUE
+"grafting","L1_Gra03bo4.fq.sorted.bam","guided_pls_classnorm","At",4,TRUE,0,FALSE,775,6.75240945632722e-17,0,TRUE
+"grafting","L1_Gra14bo1.fq.sorted.bam","aggpca","Pj",1,TRUE,0,TRUE,NA,0,0,TRUE
+"grafting","L1_Gra06bo2.fq.sorted.bam","aggpca","At",4,TRUE,0,TRUE,NA,0,0,TRUE
+"grafting","L1_Gra14bo2.fq.sorted.bam","guided_pls","At",3,FALSE,1,FALSE,184,1.37250780603329e-16,1.37250780603329e-16,TRUE
+"grafting","L1_Gra04bo4.fq.sorted.bam","aggpca","Pj",1,TRUE,0,TRUE,NA,0,0,TRUE
