@@ -1,5 +1,7 @@
 # guidedPLS-experiments-bulk
 
+[![DOI](https://zenodo.org/badge/github/1198430541.svg)](https://doi.org/10.5281/zenodo.25587093)
+
 Benchmarking of guidedPLS and comparison methods (RBH-PLS, guided-PCA, PCA) on bulk RNA-seq data from parasite-host cross-species experiments.
 
 This repository is one of four sibling repositories that together support a single manuscript on guided-PLS:
